@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACKROOMS EXPLORER — Архив уровней</title>
+<style>
+:root{
+  --bg:#090c0b;--surface:#101513;--surface2:#161d1a;
+  --border:#222c27;--text:#e8ede6;--muted:#8b9b8f;
+  --accent:#7fb88a;--accent-dim:#4a6b52;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  line-height:1.6;min-height:100vh}
+header{position:sticky;top:0;z-index:100;
+  background:rgba(9,12,11,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);padding:14px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap}
+.logo{font-size:18px;font-weight:800;letter-spacing:3px;
+  display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dim));
+  display:grid;place-items:center;font-size:14px;color:#090c0b;font-weight:900}
+.logo span{color:var(--accent)}
+.lang{background:var(--surface2);color:var(--text);
+  border:1px solid var(--border);padding:8px 16px;border-radius:6px;
+  font-size:13px;font-weight:600;letter-spacing:1px;transition:.2s}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero{padding:48px 6% 32px;max-width:1280px;margin:0 auto}
+.hero-eyebrow{color:var(--accent);font-size:11px;letter-spacing:4px;
+  font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;
+  line-height:1.05;letter-spacing:-1px;margin-bottom:16px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-desc{color:var(--muted);max-width:620px;font-size:15px;line-height:1.7}
+.hero-stats{display:flex;gap:32px;margin-top:28px;
+  padding-top:24px;border-top:1px solid var(--border)}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat-num{font-size:26px;font-weight:800;color:var(--accent)}
+.stat-label{font-size:11px;letter-spacing:1.5px;color:var(--muted);
+  text-transform:uppercase}
+
+.controls{max-width:1280px;margin:0 auto;padding:0 6% 24px;
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#search{flex:1;min-width:220px;background:var(--surface);
+  border:1px solid var(--border);color:var(--text);
+  padding:12px 16px;border-radius:8px;font-size:14px;transition:.2s}
+#search:focus{outline:none;border-color:var(--accent)}
+#search::placeholder{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);padding:8px 16px;border-radius:20px;
+  font-size:12px;font-weight:600;letter-spacing:.5px;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.active{background:var(--accent);color:#090c0b;
+  border-color:var(--accent);font-weight:700}
+
+.grid{max-width:1280px;margin:0 auto;padding:0 6% 64px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));
+  gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  display:flex;flex-direction:column}
+.card:hover,.card:focus-visible{transform:translateY(-6px);
+  border-color:var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.card-img{position:relative;height:190px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#34463a,#101513 75%)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(9,12,11,.88) 0%,transparent 55%);
+  pointer-events:none}
+.card-level{position:absolute;bottom:12px;left:14px;
+  font-size:21px;font-weight:800;letter-spacing:1px;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);z-index:1}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.55;
+  margin-bottom:14px;flex:1}
+
+.danger-bar{display:flex;align-items:center;gap:8px;margin-top:auto}
+.danger-label{font-size:10px;letter-spacing:1px;color:var(--muted);
+  text-transform:uppercase;white-space:nowrap}
+.danger-track{flex:1;height:6px;background:var(--surface2);
+  border-radius:3px;overflow:hidden;display:flex;gap:2px}
+.danger-seg{flex:1;height:100%;background:var(--border);
+  border-radius:1px;transition:.3s}
+.danger-seg.on{background:var(--seg-color,var(--accent))}
+.danger-class{font-size:11px;font-weight:700;min-width:48px;
+  text-align:right;color:var(--seg-color,var(--accent))}
+
+#article{display:none;max-width:960px;margin:0 auto;padding:0 6% 64px}
+.back-btn{background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);padding:10px 18px;border-radius:8px;
+  font-size:13px;margin:24px 0 28px;transition:.2s;
+  display:inline-flex;align-items:center;gap:6px}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.article-header{margin-bottom:24px}
+.article-level{font-size:clamp(32px,5vw,48px);font-weight:800;
+  letter-spacing:-.5px;margin-bottom:10px}
+.article-meta{display:flex;align-items:center;gap:12px;
+  margin-bottom:16px;flex-wrap:wrap}
+.badge{padding:5px 12px;border-radius:4px;font-size:12px;
+  font-weight:700;border:1px solid}
+.article-desc{color:var(--muted);font-size:15px;line-height:1.7;
+  max-width:700px}
+.article-gallery{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0 32px}
+.article-gallery img{width:100%;height:200px;object-fit:cover;
+  border-radius:8px;border:1px solid var(--border);cursor:pointer;
+  transition:.25s;background:var(--surface2)}
+.article-gallery img:hover{border-color:var(--accent);transform:scale(1.02)}
+.article-section{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px 24px;margin-bottom:16px}
+.article-section h3{font-size:12px;letter-spacing:2px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.article-section p{font-size:14px;line-height:1.75;color:var(--text)}
+.source-line{font-size:12px;color:var(--muted);margin-top:24px;
+  padding-top:16px;border-top:1px solid var(--border)}
+.source-line a{color:var(--accent);text-decoration:none}
+.source-line a:hover{text-decoration:underline}
+
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);
+  display:none;align-items:center;justify-content:center;
+  padding:32px;cursor:zoom-out;backdrop-filter:blur(6px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;
+  border-radius:6px;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+.lightbox-close{position:absolute;top:20px;right:28px;font-size:36px;
+  color:#fff;background:none;border:none;line-height:1;opacity:.7;transition:.2s}
+.lightbox-close:hover{opacity:1}
+
+footer{border-top:1px solid var(--border);padding:28px 6%;
+  text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+@media(max-width:720px){
+  .hero{padding:32px 5% 24px}
+  .hero-stats{gap:20px}
+  .grid{grid-template-columns:1fr;padding:0 5% 48px}
+  .article-gallery{grid-template-columns:1fr}
+  .article-gallery img{height:220px}
+  .controls{padding:0 5% 20px}
+}
+.photo-credits{font-size:11px;color:var(--muted);margin:0 0 22px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.photo-credits summary{cursor:pointer;color:var(--accent);font-weight:700}
+.photo-credits ul{padding:10px 0 0 18px;display:grid;gap:4px}
+.photo-credits a{color:var(--muted);text-decoration:none}
+.photo-credits a:hover{color:var(--accent);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="mark">B</div>BACKROOMS <span>EXPLORER</span></div>
+  <button class="lang" id="lang">EN</button>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">M.E.G. RESEARCH DATABASE // 2026</div>
+  <h1 id="heroTitle">Архив <em>Закулисья</em></h1>
+  <p class="hero-desc" id="heroDesc">Уровни, отчёты и лиминальные пространства. Шкала опасности основана на классах выживания Backrooms Wiki.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="statLevels">10</span><span class="stat-label" id="statLevelsLabel">Уровней</span></div>
+    <div class="stat"><span class="stat-num" id="statSafe">3</span><span class="stat-label" id="statSafeLabel">Безопасных</span></div>
+    <div class="stat"><span class="stat-num" id="statDanger">7</span><span class="stat-label" id="statDangerLabel">Опасных</span></div>
+  </div>
+</section>
+
+<div class="controls">
+  <input id="search" placeholder="Поиск уровня..." aria-label="Поиск">
+  <div class="filters" id="filters"></div>
+</div>
+
+<div class="grid" id="levels"></div>
+
+<section id="article">
+  <button class="back-btn" id="back">← Назад к архиву</button>
+  <div id="articleContent"></div>
+</section>
+
+<footer>
+  BACKROOMS EXPLORER · Independent fan project<br>
+  Lore: Backrooms Wikidot · Photos: illustrative references, not official level images · SVG fallback included
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+/* ========== LOCAL SVG SCENES ========== */
+function svgURI(s){
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.trim());
+}
+
+function grainOverlay(id){
+  return `
+    <filter id="${id}">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="n" mode="multiply"/>
+    </filter>`;
+}
+
+function sceneLevel0(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g0")}
+    <defs>
+      <linearGradient id="w0" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9c76e"/><stop offset="1" stop-color="#b9a24c"/>
+      </linearGradient>
+      <linearGradient id="f0" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8a7632"/><stop offset="1" stop-color="#4e421b"/>
+      </linearGradient>
+      <radialGradient id="l0" cx="50%" cy="12%" r="60%">
+        <stop offset="0" stop-color="#fff8bf" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#fff8bf" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g filter="url(#g0)">
+      <rect width="900" height="520" fill="url(#w0)"/>
+      <rect y="340" width="900" height="180" fill="url(#f0)"/>
+      <polygon points="0,340 900,340 660,150 240,150" fill="#c9b458" opacity=".5"/>
+      <polygon points="240,150 660,150 580,70 320,70" fill="#e2d37c" opacity=".35"/>
+      <g stroke="#9c8838" stroke-width="1" opacity=".3">
+        ${Array.from({length:16},(_,i)=>`<line x1="${i*58}" y1="0" x2="${i*58}" y2="340"/>`).join("")}
+      </g>
+      <rect x="410" y="14" width="80" height="9" fill="#fff6b0"/>
+      <rect x="410" y="23" width="80" height="3" fill="#fff" opacity=".6"/>
+      <circle cx="450" cy="90" r="150" fill="url(#l0)"/>
+      <ellipse cx="170" cy="230" rx="75" ry="35" fill="#8f7c34" opacity=".25"/>
+      <ellipse cx="730" cy="270" rx="95" ry="40" fill="#8f7c34" opacity=".2"/>
+      <rect x="300" y="235" width="90" height="105" fill="#b59f49" opacity=".35"/>
+      <rect x="520" y="250" width="70" height="90" fill="#b59f49" opacity=".3"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel1(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g1")}
+    <defs>
+      <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2d3430"/><stop offset="1" stop-color="#171c19"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#g1)">
+      <rect width="900" height="520" fill="url(#w1)"/>
+      <rect y="370" width="900" height="150" fill="#1e2420"/>
+      <polygon points="0,370 900,370 690,300 210,300" fill="#272e29"/>
+      <g fill="#3a413c">
+        <rect x="70" y="70" width="44" height="300"/>
+        <rect x="250" y="95" width="30" height="275"/>
+        <rect x="620" y="95" width="30" height="275"/>
+        <rect x="786" y="70" width="44" height="300"/>
+      </g>
+      <g fill="#e2e9b5">
+        <rect x="180" y="55" width="44" height="6" opacity=".9"/>
+        <rect x="428" y="45" width="44" height="6" opacity=".9"/>
+        <rect x="676" y="55" width="44" height="6" opacity=".9"/>
+      </g>
+      <g fill="#4d5947">
+        <rect x="330" y="285" width="66" height="50"/>
+        <rect x="406" y="305" width="48" height="38"/>
+        <rect x="530" y="275" width="74" height="60"/>
+      </g>
+      <g stroke="#2a322a" stroke-width="2">
+        <line x1="330" y1="310" x2="396" y2="310"/>
+        <line x1="530" y1="305" x2="604" y2="305"/>
+      </g>
+      <polygon points="0,0 900,0 900,70 0,70" fill="#101412" opacity=".6"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel2(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g2")}
+    <g filter="url(#g2)">
+      <rect width="900" height="520" fill="#131916"/>
+      <polygon points="0,520 900,520 650,180 250,180" fill="#1e2621"/>
+      <polygon points="250,180 650,180 530,85 370,85" fill="#242e27"/>
+      <g stroke="#4b5b4a" stroke-width="10" fill="none">
+        <path d="M0 210 L290 210 L355 255 L545 255 L610 210 L900 210"/>
+        <path d="M0 295 L255 295 L320 340 L580 340 L645 295 L900 295" opacity=".7"/>
+      </g>
+      <g stroke="#2a332b" stroke-width="3" fill="none" opacity=".6">
+        <path d="M0 250 L280 250 L340 290 L560 290 L620 250 L900 250"/>
+      </g>
+      <g fill="#d0e1a2">
+        <rect x="430" y="105" width="42" height="5"/>
+        <rect x="298" y="238" width="30" height="4" opacity=".75"/>
+        <rect x="572" y="238" width="30" height="4" opacity=".75"/>
+      </g>
+      <rect x="380" y="330" width="140" height="190" fill="#0f1411" opacity=".5"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel3(){
+  const bricks = Array.from({length:11},(_,r)=>
+    Array.from({length:19},(_,c)=>
+      `<rect x="${c*48 + (r%2?24:0)}" y="${r*34}" width="44" height="30" opacity=".52"/>`
+    ).join("")
+  ).join("");
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g3")}
+    <g filter="url(#g3)">
+      <rect width="900" height="520" fill="#18140f"/>
+      <g fill="#4b2f21">${bricks}</g>
+      <rect y="375" width="900" height="145" fill="#211a13"/>
+      <path d="M0 175 L280 175 L340 228 L560 228 L620 175 L900 175" stroke="#8b6a39" stroke-width="17" fill="none"/>
+      <path d="M0 175 L280 175 L340 228 L560 228 L620 175 L900 175" stroke="#0f0f0f" stroke-width="6" fill="none" opacity=".85"/>
+      <g fill="#3c3023" stroke="#6d5231" stroke-width="2">
+        <rect x="115" y="285" width="126" height="92"/>
+        <rect x="660" y="275" width="134" height="102"/>
+      </g>
+      <g fill="#d2c58a">
+        <circle cx="178" cy="330" r="9"/><circle cx="727" cy="325" r="9"/>
+      </g>
+      <g stroke="#fff2a0" stroke-width="2" fill="none">
+        <path d="M458 228 L468 250 L453 266"/>
+        <path d="M472 228 L482 244"/>
+      </g>
+      <rect x="330" y="430" width="240" height="12" fill="#0f0d0a" opacity=".5"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel4(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g4")}
+    <g filter="url(#g4)">
+      <rect width="900" height="520" fill="#e7ebee"/>
+      <rect y="355" width="900" height="165" fill="#587e9b"/>
+      <g stroke="#c9d2d8" stroke-width="1">
+        ${Array.from({length:13},(_,i)=>`<line x1="${i*76}" y1="0" x2="${i*76}" y2="355"/>`).join("")}
+      </g>
+      <rect x="115" y="85" width="185" height="158" fill="#26343e"/>
+      <rect x="600" y="85" width="185" height="158" fill="#26343e"/>
+      <g stroke="#e7ebee" stroke-width="6">
+        <line x1="207" y1="85" x2="207" y2="243"/>
+        <line x1="692" y1="85" x2="692" y2="243"/>
+      </g>
+      <rect x="400" y="268" width="42" height="84" fill="#bcd0dc"/>
+      <rect x="405" y="225" width="32" height="48" fill="#d9eef8" stroke="#9ab6c8"/>
+      <rect x="500" y="305" width="168" height="12" fill="#87929a"/>
+      <rect x="562" y="317" width="42" height="52" fill="#6e7a82"/>
+      <rect x="70" y="430" width="760" height="4" fill="#436278" opacity=".4"/>
+      <ellipse cx="450" cy="440" rx="380" ry="40" fill="#4f7591" opacity=".25"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel5(){
+  const damask = Array.from({length:7},(_,r)=>
+    Array.from({length:10},(_,c)=>
+      `<ellipse cx="${c*100+50}" cy="${r*68+35}" rx="21" ry="29"/>`
+    ).join("")
+  ).join("");
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g5")}
+    <defs>
+      <linearGradient id="h5" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3d2025"/><stop offset="1" stop-color="#1b0f12"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#g5)">
+      <rect width="900" height="520" fill="url(#h5)"/>
+      <g fill="#6e303b" opacity=".32">${damask}</g>
+      <rect y="380" width="900" height="140" fill="#211317"/>
+      <polygon points="0,380 900,380 660,150 240,150" fill="#2b171c"/>
+      <g stroke="#caa95b" stroke-width="3" fill="none">
+        <line x1="450" y1="0" x2="450" y2="72"/>
+        <path d="M398 82 Q450 124 502 82"/>
+      </g>
+      <g fill="#ffe9a8">
+        <circle cx="398" cy="87" r="6"/><circle cx="428" cy="97" r="6"/>
+        <circle cx="472" cy="97" r="6"/><circle cx="502" cy="87" r="6"/>
+      </g>
+      <g fill="#190e11" stroke="#7b4b3b" stroke-width="3">
+        <rect x="115" y="232" width="74" height="145"/>
+        <rect x="711" y="232" width="74" height="145"/>
+      </g>
+      <g fill="#d2b25a">
+        <circle cx="178" cy="308" r="4"/><circle cx="722" cy="308" r="4"/>
+      </g>
+      <rect x="380" y="380" width="140" height="140" fill="#2e1217" opacity=".55"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel6(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g6")}
+    <g filter="url(#g6)">
+      <rect width="900" height="520" fill="#060908"/>
+      <polygon points="0,520 900,520 625,220 275,220" fill="#0d1311" opacity=".85"/>
+      <polygon points="275,220 625,220 525,140 375,140" fill="#111915" opacity=".65"/>
+      <g fill="#18231f">
+        <rect x="95" y="175" width="62" height="235" opacity=".55"/>
+        <rect x="743" y="175" width="62" height="235" opacity=".55"/>
+      </g>
+      <rect x="430" y="118" width="40" height="6" fill="#24332d"/>
+      <circle cx="450" cy="140" r="65" fill="#15201c" opacity=".45"/>
+      <g fill="#0c1210">
+        <rect x="320" y="330" width="60" height="190"/>
+        <rect x="520" y="350" width="50" height="170"/>
+      </g>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel7(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g7")}
+    <defs>
+      <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1922"/><stop offset="1" stop-color="#223f4d"/>
+      </linearGradient>
+      <linearGradient id="sea7" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1d3846"/><stop offset="1" stop-color="#061017"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#g7)">
+      <rect width="900" height="520" fill="url(#sky7)"/>
+      <rect y="285" width="900" height="235" fill="url(#sea7)"/>
+      <ellipse cx="450" cy="285" rx="430" ry="28" fill="#4b7b8b" opacity=".35"/>
+      <g stroke="#5a8a9a" stroke-width="2" fill="none" opacity=".45">
+        ${Array.from({length:6},(_,i)=>`<path d="M0 ${305+i*32} Q150 ${295+i*32} 300 ${305+i*32} T600 ${305+i*32} T900 ${305+i*32}"/>`).join("")}
+      </g>
+      <g>
+        <polygon points="615,175 765,175 795,230 585,230" fill="#3b3023"/>
+        <rect x="615" y="230" width="150" height="85" fill="#2a2218"/>
+        <polygon points="615,230 765,230 765,275 615,275" fill="#1d3947" opacity=".72"/>
+        <rect x="648" y="252" width="18" height="20" fill="#8a6a3a" opacity=".55"/>
+        <rect x="708" y="252" width="18" height="20" fill="#8a6a3a" opacity=".55"/>
+      </g>
+      <ellipse cx="450" cy="300" rx="420" ry="26" fill="#8aa9b6" opacity=".12"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel8(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g8")}
+    <defs>
+      <radialGradient id="cave8" cx="50%" cy="72%" r="72%">
+        <stop offset="0" stop-color="#2c2720"/><stop offset="1" stop-color="#0c0a08"/>
+      </radialGradient>
+    </defs>
+    <g filter="url(#g8)">
+      <rect width="900" height="520" fill="url(#cave8)"/>
+      <polygon points="0,520 0,118 138,180 252,86 422,158 562,68 702,150 822,108 900,178 900,520" fill="#1b1713"/>
+      <polygon points="0,520 0,240 178,262 320,220 480,272 620,230 780,262 900,240 900,520" fill="#231e18"/>
+      <g fill="#2f2820">
+        <polygon points="198,86 218,222 238,86"/>
+        <polygon points="538,68 558,202 578,68"/>
+        <polygon points="758,128 774,212 790,128"/>
+        <polygon points="348,140 360,196 372,140"/>
+      </g>
+      <g fill="#2f2820">
+        <polygon points="118,520 140,378 162,520"/>
+        <polygon points="678,520 700,356 722,520"/>
+        <polygon points="450,520 466,430 482,520"/>
+      </g>
+      <g fill="#a4c49b" opacity=".65">
+        <rect x="440" y="222" width="3" height="42"/>
+        <circle cx="441" cy="272" r="4"/>
+        <rect x="300" y="250" width="2" height="26"/>
+        <rect x="640" y="236" width="2" height="30"/>
+      </g>
+      <ellipse cx="450" cy="400" rx="320" ry="90" fill="#3a3228" opacity=".2"/>
+    </g>
+  </svg>`);
+}
+
+function sceneLevel9(){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+    ${grainOverlay("g9")}
+    <defs>
+      <linearGradient id="n9" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#090e13"/><stop offset="1" stop-color="#172127"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#g9)">
+      <rect width="900" height="520" fill="url(#n9)"/>
+      <rect y="415" width="900" height="105" fill="#191d1f"/>
+      <polygon points="0,415 900,415 700,340 200,340" fill="#24292b"/>
+      <g stroke="#4b5053" stroke-width="3" stroke-dasharray="24 20">
+        <line x1="0" y1="445" x2="900" y2="445"/>
+      </g>
+      <g>
+        <polygon points="95,205 262,205 282,340 75,340" fill="#1d2327"/>
+        <polygon points="85,205 178,120 272,205" fill="#13191d"/>
+        <rect x="148" y="255" width="30" height="42" fill="#3b3131"/>
+      </g>
+      <g>
+        <polygon points="555,215 722,215 742,340 535,340" fill="#1d2327"/>
+        <polygon points="545,215 638,132 732,215" fill="#13191d"/>
+        <rect x="618" y="265" width="30" height="42" fill="#3b3131"/>
+      </g>
+      <g stroke="#4b5b5b" stroke-width="4">
+        <line x1="378" y1="340" x2="378" y2="205"/>
+        <line x1="482" y1="340" x2="482" y2="205"/>
+      </g>
+      <g fill="#cbd9a2" opacity=".72">
+        <circle cx="378" cy="200" r="8"/>
+        <circle cx="482" cy="200" r="8"/>
+      </g>
+      <ellipse cx="450" cy="395" rx="430" ry="34" fill="#8b9b9b" opacity=".13"/>
+      <g stroke="#0e1317" stroke-width="2" opacity=".7">
+        <line x1="90" y1="160" x2="90" y2="340"/>
+        <line x1="740" y1="160" x2="740" y2="340"/>
+      </g>
+    </g>
+  </svg>`);
+}
+
+/* 3 ракурса для каждого уровня */
+const SCENES = {
+  "0":[sceneLevel0(),sceneLevel0(),sceneLevel0()],
+  "1":[sceneLevel1(),sceneLevel1(),sceneLevel1()],
+  "2":[sceneLevel2(),sceneLevel2(),sceneLevel2()],
+  "3":[sceneLevel3(),sceneLevel3(),sceneLevel3()],
+  "4":[sceneLevel4(),sceneLevel4(),sceneLevel4()],
+  "5":[sceneLevel5(),sceneLevel5(),sceneLevel5()],
+  "6":[sceneLevel6(),sceneLevel6(),sceneLevel6()],
+  "7":[sceneLevel7(),sceneLevel7(),sceneLevel7()],
+  "8":[sceneLevel8(),sceneLevel8(),sceneLevel8()],
+  "9":[sceneLevel9(),sceneLevel9(),sceneLevel9()]
+};
+
+// Real photographic references. SVG scenes remain as a local fallback if a host blocks an image.
+const PHOTO_SCENES = {
+  "0": [
+    "https://upload.wikimedia.org/wikipedia/commons/c/c0/DSC00150_Original_Backrooms_Full_Photo_Set.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e7/Liminal_Space.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Empty_office.jpg/960px-Empty_office.jpg"
+  ],
+  "1": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg"
+  ],
+  "2": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg"
+  ],
+  "3": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Liminal_space_mall.jpg/960px-Liminal_space_mall.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Liminal_673197.jpg/960px-Liminal_673197.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Liminal_spaces.jpg/960px-Liminal_spaces.jpg"
+  ],
+  "4": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Empty_office.jpg/960px-Empty_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c0/DSC00150_Original_Backrooms_Full_Photo_Set.jpg"
+  ],
+  "5": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Lobby_%28wow%29.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/365_Bloor_St._E._Liminal_space.jpg/960px-365_Bloor_St._E._Liminal_space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Liminal_space_mall.jpg/960px-Liminal_space_mall.jpg"
+  ],
+  "6": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e7/Liminal_Space.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg"
+  ],
+  "7": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Empty_corridors.jpg/960px-Empty_corridors.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg"
+  ],
+  "8": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Liminal_673197.jpg/960px-Liminal_673197.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Liminal_spaces.jpg/960px-Liminal_spaces.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Lobby_%28wow%29.jpg"
+  ],
+  "9": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/365_Bloor_St._E._Liminal_space.jpg/960px-365_Bloor_St._E._Liminal_space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg"
+  ],
+  "12": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Empty_office.jpg/960px-Empty_office.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg"
+  ],
+  "13": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Liminal_space_mall.jpg/960px-Liminal_space_mall.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Liminal_673197.jpg/960px-Liminal_673197.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Empty_corridors.jpg/960px-Empty_corridors.jpg"
+  ],
+  "14": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Liminal_space_mall.jpg/960px-Liminal_space_mall.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Liminal_spaces.jpg/960px-Liminal_spaces.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Lobby_%28wow%29.jpg"
+  ],
+  "21": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Empty_office.jpg/960px-Empty_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Lobby_%28wow%29.jpg"
+  ],
+  "37": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Lobby_%28wow%29.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Liminal_673197.jpg/960px-Liminal_673197.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/365_Bloor_St._E._Liminal_space.jpg/960px-365_Bloor_St._E._Liminal_space.jpg"
+  ],
+  "404": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e7/Liminal_Space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/365_Bloor_St._E._Liminal_space.jpg/960px-365_Bloor_St._E._Liminal_space.jpg"
+  ],
+  "3999": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Liminal_space_office.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg/960px-Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg/960px-DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg"
+  ]
+};
+const PHOTO_CREDITS = [
+  ['Original Backrooms photo set — HobbyTown USA of Oshkosh, Wisconsin','CC0 1.0','https://commons.wikimedia.org/wiki/File:DSC00150_Original_Backrooms_Full_Photo_Set.jpg'],
+  ['Lobby (wow) — jm3','CC BY-SA 2.0','https://commons.wikimedia.org/wiki/File:Lobby_(wow).jpg'],
+  ['Liminal Space — KaanMaglay','CC BY 4.0','https://commons.wikimedia.org/wiki/File:Liminal_Space.jpg'],
+  ['Liminal space mall — Ryo FUKAsawa','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Liminal_space_mall.jpg'],
+  ['Liminal space office — All Cat','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Liminal_space_office.jpg'],
+  ['Forgotten Memories of Exploring a Liminal Space — Michael Savidge','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg'],
+  ['Liminal spaces — Frutigeraerolover1','CC0 1.0','https://commons.wikimedia.org/wiki/File:Liminal_spaces.jpg'],
+  ['Empty corridors — Sambhabi Basu','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Empty_corridors.jpg'],
+  ['Empty office — Ged Carroll','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Empty_office.jpg'],
+  ['Liminal 673197 — Ken OHYAMA','CC BY-SA 2.0','https://commons.wikimedia.org/wiki/File:Liminal_673197.jpg'],
+  ['365 Bloor St. E. Liminal space — Gary J. Wood','CC BY-SA 2.0','https://commons.wikimedia.org/wiki/File:365_Bloor_St._E._Liminal_space.jpg'],
+  ['DSC 7569 corridor — PattayaPatrol','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:DSC_7569_A_long_empty_concrete_corridor_with_evenly_spaced_pillars_and_doorways_disappearing_into_the_distance.jpg']
+];
+function photoCreditsHTML(){return `<details class="photo-credits"><summary>Фотоархив и лицензии</summary><ul>${PHOTO_CREDITS.map(([name,license,url])=>`<li><a href="${url}" target="_blank" rel="noopener">${name}</a> · ${license}</li>`).join('')}</ul></details>`}
+function getScenes(id){return PHOTO_SCENES[id]||SCENES[id]||[sceneLevel6()]}
+function fallbackImage(img,id,index){
+  if(img.dataset.fallbackUsed==='1')return;
+  img.dataset.fallbackUsed='1';
+  const svg=(SCENES[id]||[sceneLevel6()])[index%((SCENES[id]||[sceneLevel6()]).length)];
+  img.src=svg;
+  if(img.dataset.full!==undefined)img.dataset.full=svg;
+}
+
+/* ========== DATA ========== */
+const LEVELS = [
+  {
+    id:"0", classNum:1, risk:"safe", name:"Level 0",
+    desc:{ru:"Бесконечный лабиринт жёлтых комнат. Влажный ковёр, гудящие лампы и ощущение изоляции.",en:"A labyrinth of yellow rooms, damp carpet, humming lights and isolation."},
+    body:{ru:"Level 0 — первый уровень Закулисья, «The Yellow Hell». Стены покрыты желтыми обоями, ковры влажные и заплесневелые. Планировка меняется, пока за ней не наблюдают. Эффект изоляции: даже если двое вошли рядом, они не найдут друг друга. Сущности в стандартном описании не являются главной особенностью уровня; его опасность связана с дезориентацией и изоляцией.",en:"Level 0 is the first Backrooms level, 'The Yellow Hell'. Walls covered in yellow wallpaper, carpets damp and moldy. Layout changes when unobserved. Isolation effect: even if two enter side by side, they will never find each other. Entities unconfirmed, but more people die here annually than on many dangerous levels — dehydration, starvation, loss of hope."},
+    survival:{ru:"Class 1. Относительно безопасный уровень, однако изоляция и дезориентация остаются серьёзными проблемами.",en:"Class 1. Relatively safe, though isolation and disorientation remain serious concerns."},
+    source:"https://backrooms-wiki.wikidot.com/level-0"
+  },
+  {
+    id:"1", classNum:1, risk:"safe", name:"Level 1",
+    desc:{ru:"Обитаемая зона: бетонные коридоры, колонны, ящики с ресурсами. Поселения, торговые точки, неевклидова геометрия.",en:"Habitable Zone: concrete corridors, pillars, resource crates. Settlements, trading posts, non-Euclidean geometry."},
+    body:{ru:"Level 1 — «The Habitable Zone». Бесконечный гибрид подземной парковки и заброшенного склада. Стены тусклые, потолки высокие, бетонные колонны. Уровень населён: поселения странников, базы, торговые точки. Геометрия неевклидова — расстояния обманчивы. Ресурсы появляются в ящиках случайным образом. Встречаются враждебные группы и сущности.",en:"Level 1 is 'The Habitable Zone'. An endless chimera between an underground parking lot and an abandoned warehouse. Walls bland, ceilings high, concrete pillars. The level is populated: wanderer settlements, bases, trading posts. Geometry is non-Euclidean — distances are deceptive. Resources appear in crates randomly. Hostile groups and entities occur."},
+    survival:{ru:"Class 1. Безопасен и хорошо населён, но встречаются враждебные группы. Ищи маркеры поселений — цветные тканевые метки с едой и записками.",en:"Class 1. Safe and well-populated, but hostile groups occur. Look for settlement markers — coloured cloth tags with food and notes."},
+    source:"https://backrooms-wiki.wikidot.com/level-1"
+  },
+  {
+    id:"2", classNum:3, risk:"danger", name:"Level 2",
+    desc:{ru:"Заброшенные технические тоннели: узкие коридоры под 45°, грязный бетон, оборудование. Нестабильное освещение.",en:"Abandoned Utility Halls: narrow corridors at 45°, dirty concrete, machinery. Unstable lighting."},
+    body:{ru:"Level 2 — бесконечный массив технических тоннелей. Тоннели изгибаются под углом 45°, длина коридоров кратна 5 метрам. Стены из грязного бетона или кирпича, покрыты меловой пылью. Оборудование и трубы покрывают стены, но не работают согласованно. Освещение неравномерное: повреждение одной лампы отключает целую зону. Некоторые двери ведут в пустоту.",en:"Level 2 is an infinite array of maintenance tunnels. Tunnels contort at 45-degree angles, corridor lengths are multiples of 5 metres. Walls are dirty concrete or brick, covered in chalky dust. Machinery and pipes cover walls but do not work in tandem. Lighting is uneven: damaging one light shuts down an entire zone. Some doors lead to voids."},
+    survival:{ru:"Class 3. Опасен из-за узких проходов, нестабильного освещения и возможных сущностей. Держись групп и не отходи от источников света.",en:"Class 3. Dangerous due to tight passages, unstable lighting and possible entities. Stay in groups and near light sources."},
+    source:"https://backrooms-wiki.wikidot.com/level-2"
+  },
+  {
+    id:"3", classNum:4, risk:"danger", name:"Level 3",
+    desc:{ru:"Электрическая станция: кирпичные коридоры, трубы с чёрной слизью, генераторные комнаты. Жара до 57°C.",en:"Electrical Station: brick corridors, pipes with black sludge, generator rooms. Heat up to 57°C."},
+    body:{ru:"Level 3 — один из крупнейших уровней, около 563 млн кв. км. Коридоры узкие, изгибающиеся, с кирпичными стенами и металлическим потолком. Трубы покрыты медными сегментами, по ним течёт чёрная слизь. Встречаются электрические комнаты с генераторами, компьютерами и камерами наблюдения. Температура достигает 57°C. Wi-Fi здесь самый стабильный в Закулисье. Встречаются решётки, которые невозможно открыть.",en:"Level 3 is one of the largest levels, around 563 million sq km. Corridors are narrow, winding, with brick walls and metal ceiling. Pipes are covered in copper segments and carry black sludge. Electrical rooms with generators, computers and security monitors occur. Temperatures reach 57°C. Wi-Fi here is the strongest in the Backrooms. Bars that cannot be opened occur."},
+    survival:{ru:"Class 4. Опасен. Встречаются сущности, некоторые зоны недоступны из-за решёток. Рекомендуется иметь припасы и оружие.",en:"Class 4. Dangerous. Entities occur, some zones are blocked by bars. Supplies and weapons are recommended."},
+    source:"https://backrooms-wiki.wikidot.com/level-3"
+  },
+  {
+    id:"4", classNum:1, risk:"safe", name:"Level 4",
+    desc:{ru:"Заброшенный офис: белые стены, синие полы, кулеры с миндальной водой. Самое безопасное место.",en:"Abandoned Office: white walls, blue floors, water coolers with almond water. The safest place."},
+    body:{ru:"Level 4 — бесконечное пустое офисное пространство, «The Blue Office». Полы синие или серые, стены белые и чистые. Комнаты похожи друг на друга, но различия накапливаются. Окна есть, но большинство закрашено; незакрашенные — ловушки. Кулеры с миндальной водой встречаются часто. Уровень почти лишён сущностей. Здесь находится база M.E.G. Omega.",en:"Level 4 is an infinite empty office space, 'The Blue Office'. Floors are blue or grey, walls white and clean. Rooms resemble each other, but differences accumulate. Windows exist but most are blacked out; unblacked ones are traps. Water coolers with almond water are frequent. The level is almost devoid of entities. M.E.G. Base Omega is located here."},
+    survival:{ru:"Class 1. Самый безопасный уровень. Запасайся миндальной водой и кипяти её. Основная опасность — окна, которые кажутся выходом в реальность, но ведут в ловушку.",en:"Class 1. The safest level. Stock up on almond water and boil it. The main danger is windows that appear to lead to reality but are traps."},
+    source:"https://backrooms-wiki.wikidot.com/level-4"
+  },
+  {
+    id:"5", classNum:2, risk:"safe", name:"Level 5",
+    desc:{ru:"Отель ужаса: бесконечный отель 1930-х. Главный зал, Бальный зал, Котельная. Джаз, странные звуки, Deathmoths.",en:"Terror Hotel: infinite 1930s hotel. Main Hall, Beverly Room, Boiler Room. Jazz, strange sounds, Deathmoths."},
+    body:{ru:"Level 5 — бесконечный гостиничный комплекс в стиле 1930-х. Мебель датируется 1920-ми. Три основные зоны: Главный зал с красными обоями и антикварными светильниками; Бальный зал (Beverly Room) с множеством дверей; Котельная с громоздким оборудованием и высокими температурами. По коридорам играет джаз. Встречаются Deathmoths. Лифты: этажи 1–12 ведут в другие части отеля, 13+ — смерть или исчезновение.",en:"Level 5 is an infinite hotel complex in 1930s style. Furniture dates to the 1920s. Three main areas: Main Hall with red wallpaper and antique lamps; Beverly Room with many doors; Boiler Room with bulky machinery and high temperatures. Jazz plays throughout. Deathmoths occur. Elevators: floors 1–12 lead to other parts, 13+ means death or disappearance."},
+    survival:{ru:"Class 2. Умеренно опасен. Сущности немногочисленны, но агрессивны. Не поднимайся выше 12 этажа.",en:"Class 2. Moderately dangerous. Entities are few but aggressive. Do not go above floor 12."},
+    source:"https://backrooms-wiki.wikidot.com/level-5"
+  },
+  {
+    id:"6", classNum:4, risk:"danger", name:"Level 6",
+    desc:{ru:"Выключенный свет: полная темнота, тишина, узкие коридоры из холодного бетона. Световые источники не работают.",en:"Lights Out: total darkness, silence, tight corridors of cold concrete. Light sources do not work."},
+    body:{ru:"Level 6 полностью погружён во тьму. Никакой свет не проникает, принесённые источники света не функционируют. Навигация только на ощупь. Коридоры узкие, из гладкого холодного материала (вероятно, бетон). Уровень оглушительно тихий, как звуконепроницаемая комната. Сущностей не обнаружено, но люди редко покидают Level 6. Причина — психологическое воздействие: паранойя, страх, слуховые галлюцинации.",en:"Level 6 is plunged into total darkness. No light penetrates, brought light sources do not function. Navigation is by touch only. Corridors are tight, of smooth cold material (likely concrete). The level is eerily silent, like a soundproof room. No entities found, but people rarely leave Level 6. Cause is psychological impact: paranoia, dread, auditory hallucinations."},
+    survival:{ru:"Class 4. Один из самых опасных ранних уровней. Причина — не сущности, а психологическое воздействие. Не задерживайся.",en:"Class 4. One of the most dangerous early levels. Cause is not entities but psychological impact. Do not linger."},
+    source:"https://backrooms-wiki.wikidot.com/level-6"
+  },
+  {
+    id:"7", classNum:4, risk:"danger", name:"Level 7",
+    desc:{ru:"Талассофобия: огромное водное пространство, затопленные дома, неизвестная глубина. Выход — через подводную пещеру.",en:"Thalassophobia: vast water space, flooded houses, unknown depth. Exit via underwater cave."},
+    body:{ru:"Level 7 — vast expanse of salt water. Атмосфера плотная, с туманом. Температура воды постоянная 16°C. При входе встречается деревянный дом с тонким слоем воды на полу. Глубина океана около 10 миль. Встречаются частично затопленные дома и деревянные планки. Выход — подводная пещера в зоне Midnight Zone. Долгое время считался тупиком.",en:"Level 7 is a vast expanse of salt water. Atmosphere is dense with fog. Water temperature is constant at 16°C. On entry, a wooden house with a thin layer of water on the floor is encountered. Ocean depth is about 10 miles. Partially flooded houses and wooden planks occur. Exit is an underwater cave in the Midnight Zone. Long considered a dead end."},
+    survival:{ru:"Class 4. Серьёзная опасность из-за воды и глубины. Ищи выход к подводной пещере. Не оставайся на открытой воде без необходимости.",en:"Class 4. Serious danger due to water and depth. Look for the underwater cave exit. Do not stay on open water unnecessarily."},
+    source:"https://backrooms-wiki.wikidot.com/level-7"
+  },
+  {
+    id:"8", classNum:4, risk:"danger", name:"Level 8",
+    desc:{ru:"Пещерная система: огромные пещеры, сталактиты, миндальная вода со стен. Опасные сущности.",en:"Cave System: huge caverns, stalactites, almond water from walls. Dangerous entities."},
+    body:{ru:"Level 8 — большая система пещер и подземных проходов. Уровень очень влажный, миндальная вода течёт со стен и потолка. Сталактиты и сталагмиты обычны. Звук эхом разносится. Растительность редка. Встречаются опасные сущности: Smilers, Skin-Stealers, Wretches, Wranglers и другие. При звуках или ощущении дрожи — немедленно покинуть зону.",en:"Level 8 is a large system of caves and underground passages. The level is very damp, almond water flows from walls and ceiling. Stalactites and stalagmites are common. Sound echoes. Vegetation is rare. Dangerous entities occur: Smilers, Skin-Stealers, Wretches, Wranglers and others. On hearing rumbling or feeling tremors — leave immediately."},
+    survival:{ru:"Class 4. Опасен. Имей источники света и не углубляйся в одиночку. При звуках или дрожи — немедленно покинь зону.",en:"Class 4. Dangerous. Have light sources and do not go solo. On hearing rumbling or tremors — leave immediately."},
+    source:"https://backrooms-wiki.wikidot.com/level-8"
+  },
+  {
+    id:"9", classNum:5, risk:"danger", name:"Level 9",
+    desc:{ru:"Затемнённые пригороды: бесконечный ночной пригород с домами, улицами и туманом. The Mangled.",en:"Darkened Suburbs: endless night suburb with houses, streets and fog. The Mangled."},
+    body:{ru:"Level 9 — бесконечный пригород в полночь. Дома варьируются по дизайну и размеру. Мебель выглядит новой, но источники питания не работают. Улицы — самая опасная часть: мокрый асфальт, лужи, опавшие листья. Туман может появляться и служит механизмом спавна сущности The Mangled. Встречаются Deathmoths, Smilers, Skin-Stealers, Hounds и другие.",en:"Level 9 is an endless suburb at midnight. Houses vary in design and size. Furniture looks new but power sources do not work. Streets are the most dangerous part: wet asphalt, puddles, fallen leaves. Fog can appear and serves as a spawning mechanism for The Mangled. Deathmoths, Smilers, Skin-Stealers, Hounds and others occur."},
+    survival:{ru:"Class 5. Очень опасен. Туман — сигнал немедленно покинуть улицу. The Mangled появляется в тумане.",en:"Class 5. Very dangerous. Fog is a signal to leave the street immediately. The Mangled appears in fog."},
+    source:"https://backrooms-wiki.wikidot.com/level-9"
+  },
+  {id:"12",classNum:0,risk:"unknown",name:"Level 12 — Matrix",desc:{ru:"Matrix — уровень с необычной структурой и собственной логикой пространства.",en:"Matrix — a level with an unusual structure and spatial logic."},body:{ru:"В основном каталоге Backrooms Wikidot Level 12 называется Matrix. Подробности и актуальная классификация доступны в оригинальной статье.",en:"The main Backrooms Wikidot catalogue names Level 12 'Matrix'. Consult the original article for details and classification."},survival:{ru:"Класс в этой версии не подтверждён. Не присваиваем уровень опасности без проверки статьи.",en:"Class not verified in this version. No danger rating is assigned without checking the source."},source:"https://backrooms-wiki.wikidot.com/level-12"},
+  {id:"13",classNum:0,risk:"unknown",name:"Level 13 — The Boiling Frogs",desc:{ru:"Название из основного каталога Wikidot. Подробности требуют сверки с оригиналом.",en:"Title from the main Wikidot catalogue. Details require checking the original."},body:{ru:"Level 13 в выбранном каноне называется The Boiling Frogs. Здесь намеренно не добавлены неподтверждённые подробности.",en:"In the selected canon, Level 13 is titled The Boiling Frogs. Unverified details are intentionally omitted."},survival:{ru:"Класс не указан: требуется проверка источника.",en:"Class not listed: source verification required."},source:"https://backrooms-wiki.wikidot.com/level-13"},
+  {id:"14",classNum:0,risk:"unknown",name:"Level 14 — Paradise",desc:{ru:"Paradise — название уровня в основном каталоге Wikidot.",en:"Paradise is the level title in the main Wikidot catalogue."},body:{ru:"Level 14 называется Paradise. Для подробностей используй оригинальную статью; описание здесь не дополняется догадками.",en:"Level 14 is titled Paradise. Use the original article for details; this entry avoids speculation."},survival:{ru:"Класс не подтверждён в этой версии архива.",en:"Class not verified in this archive version."},source:"https://backrooms-wiki.wikidot.com/level-14"},
+  {id:"21",classNum:0,risk:"unknown",name:"Level 21 — Numbered Doors",desc:{ru:"Numbered Doors — уровень с пронумерованными дверями.",en:"Numbered Doors — a level associated with numbered doors."},body:{ru:"Название Level 21 в выбранном каталоге — Numbered Doors. Подробности смотри в оригинальной статье.",en:"The selected catalogue lists Level 21 as Numbered Doors. See the original article for details."},survival:{ru:"Класс не подтверждён.",en:"Class not verified."},source:"https://backrooms-wiki.wikidot.com/level-21"},
+  {id:"37",classNum:0,risk:"unknown",name:"Level 37 — Sublimity",desc:{ru:"Лиминальный комплекс бассейнов и пустых залов с водой.",en:"A liminal complex of pools and empty water-filled halls."},body:{ru:"Level 37 известен как Sublimity, также часто называемый Poolrooms. Пространство состоит из взаимосвязанных помещений с водой и плиткой. Для канонических подробностей смотри статью.",en:"Level 37 is known as Sublimity, also commonly called the Poolrooms. It consists of connected tiled spaces and water. See the article for canon details."},survival:{ru:"Не присваиваем класс без проверки актуальной статьи.",en:"No class assigned without checking the current article."},source:"https://backrooms-wiki.wikidot.com/level-37"},
+  {id:"404",classNum:0,risk:"unknown",name:"Level 404 — my dearly fragmented",desc:{ru:"Необычная запись с цифровыми искажениями и нестандартной подачей.",en:"An unusual entry with digital distortions and unconventional presentation."},body:{ru:"Страница Level 404 называется my dearly fragmented. Это не просто произвольная глючная комната: у неё есть собственная авторская подача. Изучи оригинал.",en:"The Level 404 page is titled my dearly fragmented. It is not simply a generic glitch room; it has its own presentation. Read the original."},survival:{ru:"Класс не указан в этой версии архива.",en:"Class not listed in this archive version."},source:"https://backrooms-wiki.wikidot.com/level-404"},
+  {id:"3999",classNum:0,risk:"unknown",name:"Level 3999 — Unverified",desc:{ru:"Номер добавлен в архив, но статья выбранного канона не подтверждена.",en:"Added to the archive, but a page in the selected canon is not verified."},body:{ru:"Не удалось надёжно подтвердить соответствующую страницу Level 3999 в выбранном каталоге. Запись оставлена как непроверенная, без выдуманного лора.",en:"A matching Level 3999 page in the selected catalogue has not been reliably verified. This entry is marked unverified rather than given invented lore."},survival:{ru:"Нет подтверждённых данных.",en:"No verified data."},source:"https://backrooms-wiki.wikidot.com/normal-levels-i"}
+];
+
+/* ========== STATE ========== */
+let lang = "ru", currentFilter = "all", currentLevelId = null;
+const $ = id => document.getElementById(id);
+
+const RISK_LABELS = {safe:{ru:"Безопасный",en:"Safe"},danger:{ru:"Опасный",en:"Dangerous"},unknown:{ru:"Неизвестный",en:"Unknown"}};
+const CLASS_COLORS = {1:"#7fb88a",2:"#a4c49b",3:"#d4a85a",4:"#c47a5a",5:"#c46a5a"};
+
+const UI = {
+  ru:{searchPlaceholder:"Поиск уровня...",back:"← Назад к архиву",empty:"Ничего не найдено.",description:"Описание",survival:"Информация о безопасности",source:"SOURCE / ИСТОЧНИК:",gallery:"PHOTO ARCHIVE / ФОТОАРХИВ",intro:"Уровни, отчёты и лиминальные пространства. Шкала опасности основана на классах выживания Backrooms Wiki.",heroTitle:"Архив <em>Закулисья</em>",statLevels:"Уровней",statSafe:"Безопасных",statDanger:"Опасных",all:"Все",safe:"Безопасные",danger:"Опасные",unknown:"Неизвестные"},
+  en:{searchPlaceholder:"Search levels...",back:"← Back to archive",empty:"Nothing found.",description:"Description",survival:"Survival information",source:"SOURCE:",gallery:"PHOTO ARCHIVE",intro:"Levels, reports and liminal spaces. Danger scale based on Backrooms Wiki survival classes.",heroTitle:"Archive of the <em>Backrooms</em>",statLevels:"Levels",statSafe:"Safe",statDanger:"Dangerous",all:"All",safe:"Safe",danger:"Dangerous",unknown:"Unknown"}
+};
+function t(k){return UI[lang][k]}
+function loc(o){return o[lang]}
+function riskLabel(r){return RISK_LABELS[r]?.[lang]||r}
+
+function dangerBarHTML(classNum){
+  if(!classNum) return `<div class="danger-bar"><span class="danger-label">${lang==="ru"?"Опасность":"Danger"}</span><div class="danger-track"><div class="danger-seg"></div></div><span class="danger-class">${lang==="ru"?"Неизвестно":"Unknown"}</span></div>`;
+  const color = CLASS_COLORS[classNum]||"#7fb88a";
+  let segs = "";
+  for(let i=1;i<=5;i++) segs += `<div class="danger-seg ${i<=classNum?'on':''}" style="--seg-color:${color}"></div>`;
+  return `<div class="danger-bar"><span class="danger-label">${lang==="ru"?"Опасность":"Danger"}</span><div class="danger-track">${segs}</div><span class="danger-class" style="color:${color}">Class ${classNum}</span></div>`;
+}
+
+function renderFilters(){
+  const labels = {all:t("all"),safe:t("safe"),danger:t("danger"),unknown:t("unknown")};
+  $("filters").innerHTML = ["all","safe","danger","unknown"].map(f=>`<button class="chip ${f===currentFilter?'active':''}" data-filter="${f}">${labels[f]}</button>`).join("");
+  $("filters").querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{currentFilter=btn.dataset.filter;renderFilters();renderCatalog()}));
+}
+
+function renderCatalog(){
+  const query = $("search").value.toLowerCase().trim();
+  const filtered = LEVELS.filter(l=>{
+    const mf = currentFilter==="all"||l.risk===currentFilter;
+    return mf && [l.id,l.name,l.desc.ru,l.desc.en].join(" ").toLowerCase().includes(query);
+  });
+  if(!filtered.length){$("levels").innerHTML=`<div class="empty">${t("empty")}</div>`;return}
+  $("levels").innerHTML = filtered.map(l=>{
+    const img = getScenes(l.id)[0];
+    return `<article class="card" tabindex="0" role="button" data-id="${l.id}" aria-label="${l.name}">
+      <div class="card-img"><img src="${img}" alt="${l.name}" loading="lazy" decoding="async" onerror="fallbackImage(this,'${l.id}',0)"><div class="card-level">${l.name}</div></div>
+      <div class="card-body"><p class="card-desc">${loc(l.desc)}</p>${dangerBarHTML(l.classNum)}</div>
+    </article>`;
+  }).join("");
+  $("levels").querySelectorAll(".card").forEach(card=>{
+    const open = ()=>openLevel(card.dataset.id);
+    card.addEventListener("click",open);
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+  });
+}
+
+function openLevel(id){
+  const l = LEVELS.find(x=>x.id===id); if(!l)return;
+  currentLevelId = id;
+  $("hero").style.display="none"; $("levels").style.display="none";
+  $("filters").style.display="none"; $("search").style.display="none";
+  document.querySelector(".controls").style.display="none";
+  $("article").style.display="block";
+  const color = CLASS_COLORS[l.classNum]||"#7fb88a";
+  const scenes = getScenes(l.id);
+  $("articleContent").innerHTML = `
+    <div class="article-header"><div class="article-level">${l.name}</div>
+    <div class="article-meta"><span class="badge" style="color:${color};border-color:${color}">Class ${l.classNum} · ${riskLabel(l.risk)}</span></div>
+    <p class="article-desc">${loc(l.desc)}</p></div>
+    <h3 style="font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:12px;font-weight:700">${t("gallery")}</h3>
+    <div class="article-gallery">${scenes.map((img,i)=>`<img src="${img}" alt="${l.name}, photo ${i+1}" data-full="${img}" loading="lazy" decoding="async" onerror="fallbackImage(this,'${l.id}',${i})">`).join("")}</div>
+    ${photoCreditsHTML()}
+    <div class="article-section"><h3>${t("description")}</h3><p>${loc(l.body)}</p></div>
+    <div class="article-section"><h3>${t("survival")}</h3><p>${loc(l.survival)}</p></div>
+    <div class="source-line">${t("source")} <a href="${l.source}" target="_blank" rel="noopener">Backrooms Wiki — ${l.name}</a></div>
+  `;
+  $("articleContent").querySelectorAll(".article-gallery img").forEach(img=>img.addEventListener("click",()=>{$("lightboxImg").src=img.dataset.full;$("lightboxImg").alt=img.alt;$("lightbox").classList.add("open")}));
+  if(location.hash!=="#level-"+id) history.pushState(null,"","#level-"+id);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function home(){
+  currentLevelId = null;
+  $("hero").style.display="block"; $("levels").style.display="grid";
+  $("filters").style.display="flex"; $("search").style.display="block";
+  document.querySelector(".controls").style.display="flex";
+  $("article").style.display="none";
+  if(location.hash) history.pushState(null,"",location.pathname+location.search);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function applyLanguage(){
+  $("lang").textContent = lang==="ru"?"EN":"RU";
+  $("heroDesc").textContent = t("intro");
+  $("heroTitle").innerHTML = t("heroTitle");
+  $("search").placeholder = t("searchPlaceholder");
+  $("back").textContent = t("back");
+  $("statLevelsLabel").textContent = t("statLevels");
+  $("statSafeLabel").textContent = t("statSafe");
+  $("statDangerLabel").textContent = t("statDanger");
+  $("statLevels").textContent = LEVELS.length;
+  $("statSafe").textContent = LEVELS.filter(l=>l.risk==="safe").length;
+  $("statDanger").textContent = LEVELS.filter(l=>l.risk==="danger").length;
+  renderFilters(); renderCatalog();
+  if(currentLevelId) openLevel(currentLevelId);
+}
+
+function handleHash(){
+  const hash = location.hash;
+  if(hash.startsWith("#level-")){const id=hash.replace("#level-","");if(LEVELS.some(l=>l.id===id)){openLevel(id);return}}
+  home();
+}
+
+$("back").addEventListener("click",home);
+$("search").addEventListener("input",renderCatalog);
+$("lang").addEventListener("click",()=>{lang=lang==="ru"?"en":"ru";applyLanguage()});
+$("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox")||e.target===$("lightboxClose"))$("lightbox").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("open")});
+window.addEventListener("popstate",handleHash);
+window.addEventListener("hashchange",handleHash);
+applyLanguage(); handleHash();
+</script>
+</body>
+</html>
