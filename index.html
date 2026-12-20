@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Backrooms Explorer — цифровой архив исследователей Закулисья. Уровни, отчёты, фотографии и аномалии.">
+<meta name="description" content="Backrooms Explorer — архив уровней Закулисья. Level 0, Level 1, Level 2 и другие.">
 <title>BACKROOMS EXPLORER 2.0</title>
 <style>
 :root{
@@ -127,8 +127,8 @@ footer{border-top:1px solid var(--line);padding:25px 6%;
   <h1 id="heroTitle">BACKROOMS<br>EXPLORER</h1>
   <p id="intro">Цифровой архив исследователей Закулисья. Уровни, отчёты, фотографии и обнаруженные аномалии.</p>
   <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Пустое офисное пространство">
-    <div class="hero-label">LEVEL 0 // THRESHOLD</div>
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Level 0">
+    <div class="hero-label">LEVEL 0</div>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:25px 6%;
     <div class="toolbar">
       <input id="search" placeholder="Поиск уровня..." aria-label="Поиск уровня">
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Фильтр по классу опасности"></div>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр"></div>
     <div class="grid" id="levels"></div>
   </section>
 
@@ -159,14 +159,22 @@ footer{border-top:1px solid var(--line);padding:25px 6%;
 </div>
 
 <script>
-/* ---------- DATA ---------- */
 const LEVELS = [
   {
-    id:"0", risk:"safe",
-    name:{ru:"Порог", en:"Threshold"},
-    desc:{ru:"Бесконечный лабиринт жёлтых комнат, ковров и гудящих ламп.", en:"Endless labyrinth of yellow rooms, carpets and humming lights."},
-    body:{ru:"Level 0 — первый известный уровень Закулисья. Нелинейная система помещений, похожих на служебные коридоры и задние комнаты офисов. Комнаты часто выглядят одинаково, но их расположение может меняться. Надёжная карта уровня пока не создана.", en:"Level 0 is the first known Backrooms level. A non-linear system of rooms resembling service corridors and office backrooms. Rooms often look identical, but their layout can change. No reliable map exists."},
-    survival:{ru:"Считается относительно безопасным, однако изоляция, отсутствие ориентиров и сложность навигации делают его опасным для неподготовленных.", en:"Considered relatively safe, but isolation, lack of landmarks and navigation difficulty make it dangerous for the unprepared."},
+    id:"0", risk:"danger",
+    name:"Level 0",
+    desc:{
+      ru:"Бесконечный лабиринт жёлтых комнат с влажным ковром и гудящими лампами. Изоляция не позволяет встретить других людей.",
+      en:"Endless labyrinth of yellow rooms with damp carpet and humming lights. Isolation prevents meeting other people."
+    },
+    body:{
+      ru:"Level 0 — первый уровень Закулисья. Представляет собой нелинейную систему помещений, напоминающих задние комнаты офисов или торговых центров. Стены покрыты желтыми обоями, ковры влажные и заплесневелые. Планировка постоянно меняется, пока за ней не наблюдают. Эффект изоляции: даже если два человека войдут вместе, они никогда не найдут друг друга. Сущности на уровне не подтверждены.",
+      en:"Level 0 is the first Backrooms level. A non-linear system of rooms resembling office or retail backrooms. Walls are covered in yellow wallpaper, carpets are damp and moldy. Layout constantly changes when unobserved. Isolation effect: even if two people enter together, they will never find each other. Entities are unconfirmed."
+    },
+    survival:{
+      ru:"Уровень считается относительно безопасным, но ежегодно здесь погибает больше людей, чем на многих опасных уровнях. Причина — обезвоживание, голод и потеря надежды. Около 60-70% попавших сюда не выбираются.",
+      en:"Considered relatively safe, but more people die here annually than on many dangerous levels. Cause: dehydration, starvation, loss of hope. About 60-70% of those who enter never escape."
+    },
     images:[
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
@@ -176,10 +184,19 @@ const LEVELS = [
   },
   {
     id:"1", risk:"safe",
-    name:{ru:"Обитаемая зона", en:"Habitable Zone"},
-    desc:{ru:"Тёмные бетонные помещения, склады и бесконечные коридоры.", en:"Dark concrete rooms, warehouses and endless corridors."},
-    body:{ru:"Level 1 — огромный складской комплекс с бетонными стенами, промышленными лампами и многочисленными комнатами. Встречаются открытые пространства, грузовые зоны и помещения с припасами.", en:"Level 1 is a vast warehouse complex with concrete walls, industrial lamps and numerous rooms. Open areas, cargo zones and supply rooms occur."},
-    survival:{ru:"Есть безопасные участки и места с ресурсами. Однако следует сохранять осторожность.", en:"There are safe areas and resource spots. Caution is still advised."},
+    name:"Level 1",
+    desc:{
+      ru:"Обитаемая зона: широкие бетонные коридоры, склады, колонны и редкие лампы. Здесь можно найти еду, воду и поселения.",
+      en:"Habitable Zone: wide concrete corridors, warehouses, pillars and sparse lights. Food, water and settlements can be found here."
+    },
+    body:{
+      ru:"Level 1 — второй уровень Закулисья. Описывается как «бесконечный гибрид подземной парковки и заброшенного склада». Стены тусклые, потолки высокие, встречаются бетонные колонны. Уровень населён: здесь есть поселения странников, базы и торговые точки. Геометрия неевклидова: расстояния обманчивы. Ресурсы появляются в ящиках, которые материализуются случайным образом.",
+      en:"Level 1 is the second Backrooms level. Described as an 'endless chimera between an underground parking lot and an abandoned warehouse'. Walls are bland, ceilings high, concrete pillars occur. The level is populated: wanderer settlements, bases and trading posts exist. Geometry is non-Euclidean: distances are deceptive. Resources appear in crates that materialize randomly."
+    },
+    survival:{
+      ru:"Считается безопасным и хорошо населённым. Однако встречаются враждебные группы и сущности. Рекомендуется искать маркеры поселений — цветные тканевые метки с едой и записками.",
+      en:"Considered safe and well-populated. However, hostile groups and entities occur. Looking for settlement markers — coloured cloth tags with food and notes — is recommended."
+    },
     images:[
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85",
@@ -189,10 +206,19 @@ const LEVELS = [
   },
   {
     id:"2", risk:"danger",
-    name:{ru:"Заброшенные технические коридоры", en:"Abandoned Utility Halls"},
-    desc:{ru:"Тесные технические тоннели с трубами, проводами и горячим воздухом.", en:"Tight utility tunnels with pipes, wires and hot air."},
-    body:{ru:"Level 2 состоит из длинных технических коридоров. Здесь можно встретить трубы, кабели, вентиляционные системы и старое промышленное оборудование. Некоторые помещения отличаются высокой температурой.", en:"Level 2 consists of long utility corridors. Pipes, cables, ventilation systems and old industrial equipment occur. Some rooms are extremely hot."},
-    survival:{ru:"Исследование требует осторожности. Тесные проходы и сложная планировка затрудняют перемещение.", en:"Exploration requires caution. Tight passages and complex layout hinder movement."},
+    name:"Level 2",
+    desc:{
+      ru:"Заброшенные технические тоннели: узкие коридоры, трубы, оборудование, грязный бетон. Температура и освещение нестабильны.",
+      en:"Abandoned Utility Halls: narrow corridors, pipes, machinery, dirty concrete. Temperature and lighting are unstable."
+    },
+    body:{
+      ru:"Level 2 — бесконечный массив сложных, но евклидовых технических тоннелей. Тоннели изгибаются под углом 45 градусов, длина коридоров кратна 5 метрам. Стены из грязного бетона или кирпича, покрыты меловой пылью. Оборудование и трубы покрывают стены, но не работают согласованно. Освещение неравномерное: повреждение одной лампы отключает целую зону.",
+      en:"Level 2 is an infinite array of complex yet Euclidean maintenance tunnels. Tunnels contort at 45-degree angles, corridor lengths are multiples of 5 metres. Walls are dirty concrete or brick, covered in chalky dust. Machinery and pipes cover walls but do not work in tandem. Lighting is uneven: damaging one light shuts down an entire zone."
+    },
+    survival:{
+      ru:"Уровень опасен из-за узких проходов, нестабильного освещения и возможных сущностей. Некоторые двери ведут в пустоту. Рекомендуется держаться групп и не отходить от источников света.",
+      en:"Dangerous due to tight passages, unstable lighting and possible entities. Some doors lead to voids. Staying in groups and near light sources is recommended."
+    },
     images:[
       "https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
@@ -202,10 +228,19 @@ const LEVELS = [
   },
   {
     id:"3", risk:"danger",
-    name:{ru:"Электрическая станция", en:"Electrical Station"},
-    desc:{ru:"Старая электростанция с кирпичными стенами, проводами и оборудованием.", en:"Old power station with brick walls, wires and equipment."},
-    body:{ru:"Level 3 — обширный промышленный комплекс. Коридоры окружены кирпичными стенами, кабелями и электрическими устройствами. Внутри встречаются генераторные комнаты, мастерские и технические помещения.", en:"Level 3 is an extensive industrial complex. Corridors are lined with brick walls, cables and electrical devices. Generator rooms, workshops and utility rooms occur."},
-    survival:{ru:"Уровень считается опасным. Зарегистрированы агрессивные сущности и сложные для исследования участки.", en:"The level is considered dangerous. Aggressive entities and hard-to-explore areas are recorded."},
+    name:"Level 3",
+    desc:{
+      ru:"Электрическая станция: длинные тёмные коридоры из кирпича, трубы с чёрной слизью, генераторные комнаты. Очень шумно.",
+      en:"Electrical Station: long dark brick corridors, pipes with black sludge, generator rooms. Very noisy."
+    },
+    body:{
+      ru:"Level 3 — один из крупнейших уровней, площадью около 563 млн кв. км. Коридоры узкие, изгибающиеся, с кирпичными стенами и металлическим потолком. Трубы покрыты медными сегментами, по ним течёт чёрная слизь. Встречаются электрические комнаты с генераторами, компьютерами и камерами наблюдения. Местами температура достигает 57°C. Уровень богат ресурсами, но опасен.",
+      en:"Level 3 is one of the largest levels, around 563 million sq km. Corridors are narrow, winding, with brick walls and metal ceiling. Pipes are covered in copper segments and carry black sludge. Electrical rooms with generators, computers and security monitors occur. Temperatures reach 57°C in places. The level is resource-rich but dangerous."
+    },
+    survival:{
+      ru:"Уровень считается опасным. Встречаются сущности, некоторые зоны недоступны из-за решёток. Рекомендуется иметь припасы и оружие. Wi-Fi здесь самый стабильный в Закулисье.",
+      en:"Considered dangerous. Entities occur, some zones are blocked by bars. Supplies and weapons are recommended. Wi-Fi here is the strongest in the Backrooms."
+    },
     images:[
       "https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
@@ -215,10 +250,19 @@ const LEVELS = [
   },
   {
     id:"4", risk:"safe",
-    name:{ru:"Заброшенный офис", en:"Abandoned Office"},
-    desc:{ru:"Пустое офисное здание с окнами, комнатами и коридорами.", en:"Empty office building with windows, rooms and corridors."},
-    body:{ru:"Level 4 напоминает пустое офисное здание. Здесь можно обнаружить окна, кулеры с водой, торговые автоматы и отдельные комнаты. Большинство помещений практически лишено мебели.", en:"Level 4 resembles an empty office building. Windows, water coolers, vending machines and separate rooms can be found. Most rooms are nearly devoid of furniture."},
-    survival:{ru:"На уровне относительно мало сущностей. Считается одним из более спокойных мест Закулисья.", en:"The level has relatively few entities. Considered one of the calmer Backrooms locations."},
+    name:"Level 4",
+    desc:{
+      ru:"Заброшенный офис: пустые комнаты с белыми стенами, окна, кулеры с миндальной водой. Самое безопасное место.",
+      en:"Abandoned Office: empty rooms with white walls, windows, water coolers with almond water. The safest place."
+    },
+    body:{
+      ru:"Level 4 — бесконечное пустое офисное пространство. Полы синие или серые, стены белые и чистые. Комнаты похожи друг на друга, но постепенно различия накапливаются. Окна есть, но большинство закрашено; незакрашенные считаются ловушками. Кулеры с миндальной водой встречаются часто. Уровень почти лишён сущностей.",
+      en:"Level 4 is an infinite empty office space. Floors are blue or grey, walls white and clean. Rooms resemble each other, but differences accumulate. Windows exist but most are blacked out; unblacked ones are considered traps. Water coolers with almond water are frequent. The level is almost devoid of entities."
+    },
+    survival:{
+      ru:"Считается самым безопасным уровнем. Рекомендуется запасаться миндальной водой и кипятить её. Основная опасность — окна, которые кажутся выходом в реальность, но ведут в ловушку.",
+      en:"Considered the safest level. Stocking up on almond water and boiling it is recommended. The main danger is windows that appear to lead to reality but are traps."
+    },
     images:[
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85",
@@ -228,10 +272,19 @@ const LEVELS = [
   },
   {
     id:"5", risk:"danger",
-    name:{ru:"Отель ужаса", en:"Terror Hotel"},
-    desc:{ru:"Старый роскошный отель с длинными коридорами и необычными комнатами.", en:"Old luxurious hotel with long corridors and strange rooms."},
-    body:{ru:"Level 5 напоминает большой старинный отель. В архитектуре встречаются декоративные интерьеры, залы, коридоры и помещения с необычной планировкой. Отмечают странные звуки и необъяснимые явления.", en:"Level 5 resembles a large old hotel. Decorative interiors, halls, corridors and unusually laid-out rooms occur. Strange sounds and unexplained phenomena are reported."},
-    survival:{ru:"Некоторые зоны могут быть опасными. Требуется осторожность и внимание к обстановке.", en:"Some zones may be dangerous. Caution and attention to surroundings are required."},
+    name:"Level 5",
+    desc:{
+      ru:"Отель ужаса: бесконечный отель 1930-х годов. Главный зал, бальный зал, котельная. Странные звуки и сущности.",
+      en:"Terror Hotel: infinite 1930s hotel. Main Hall, Beverly Room, Boiler Room. Strange sounds and entities."
+    },
+    body:{
+      ru:"Level 5 — бесконечный гостиничный комплекс, построенный в стиле 1930-х. Мебель датируется 1920-ми. Три основные зоны: Главный зал с красными обоями и антикварными светильниками; Бальный зал (Beverly Room) с множеством дверей; Котельная с громоздким оборудованием и высокими температурами. По коридорам играет джаз, источники звука неясны. Встречаются Deathmoths.",
+      en:"Level 5 is an infinite hotel complex built in 1930s style. Furniture dates to the 1920s. Three main areas: Main Hall with red wallpaper and antique lamps; Beverly Room with many doors; Boiler Room with bulky machinery and high temperatures. Jazz plays throughout, sources unclear. Deathmoths occur."
+    },
+    survival:{
+      ru:"Уровень опасен. Сущности немногочисленны, но агрессивны. Лифты: этажи 1-12 ведут в другие части отеля, 13+ — смерть или исчезновение.",
+      en:"Dangerous. Entities are few but aggressive. Elevators: floors 1-12 lead to other parts, 13+ means death or disappearance."
+    },
     images:[
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85",
@@ -241,10 +294,19 @@ const LEVELS = [
   },
   {
     id:"6", risk:"danger",
-    name:{ru:"Выключенный свет", en:"Lights Out"},
-    desc:{ru:"Почти полная темнота и помещения, в которых трудно ориентироваться.", en:"Near-total darkness and rooms where orientation is difficult."},
-    body:{ru:"Level 6 известен практически полной темнотой. Пространство трудно изучать: привычные ориентиры отсутствуют, а звуки создают ложное ощущение направления.", en:"Level 6 is known for near-total darkness. The space is hard to study: familiar landmarks are absent and sounds create false sense of direction."},
-    survival:{ru:"Из-за плохой видимости и неизвестной структуры уровень крайне неблагоприятен для исследования.", en:"Due to poor visibility and unknown structure, the level is extremely unfavourable for exploration."},
+    name:"Level 6",
+    desc:{
+      ru:"Выключенный свет: полная темнота, тишина, узкие коридоры из холодного бетона. Световые источники не работают.",
+      en:"Lights Out: total darkness, silence, tight corridors of cold concrete. Light sources do not work."
+    },
+    body:{
+      ru:"Level 6 полностью погружён во тьму. Никакой свет не проникает на уровень, принесённые источники света не функционируют. Навигация только на ощупь. Коридоры узкие, из гладкого холодного материала (вероятно, бетон). Уровень также оглушительно тихий, как звуконепроницаемая комната. Сущностей не обнаружено, но люди редко покидают Level 6.",
+      en:"Level 6 is plunged into total darkness. No light penetrates, brought light sources do not function. Navigation is by touch only. Corridors are tight, of smooth cold material (likely concrete). The level is also eerily silent, like a soundproof room. No entities found, but people rarely leave Level 6."
+    },
+    survival:{
+      ru:"Считается одним из самых опасных ранних уровней. Причина — не сущности, а психологическое воздействие: паранойя, страх, тревога, слуховые галлюцинации. Рекомендуется не задерживаться.",
+      en:"Considered one of the most dangerous early levels. Cause is not entities but psychological impact: paranoia, dread, anxiety, auditory hallucinations. Not lingering is recommended."
+    },
     images:[
       "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
@@ -254,10 +316,19 @@ const LEVELS = [
   },
   {
     id:"7", risk:"danger",
-    name:{ru:"Талассофобия", en:"Thalassophobia"},
-    desc:{ru:"Огромное водное пространство с неизвестной глубиной.", en:"Vast water space with unknown depth."},
-    body:{ru:"Level 7 представляет собой пространство, связанное с океаном и затопленными помещениями. Описывают большие водные пространства и участки, напоминающие внутренние комнаты.", en:"Level 7 is a space connected to the ocean and flooded rooms. Large water areas and sections resembling interior rooms are described."},
-    survival:{ru:"Из-за воды, глубины и ограниченного количества безопасных мест уровень представляет серьёзную опасность.", en:"Due to water, depth and limited safe spots, the level poses serious danger."},
+    name:"Level 7",
+    desc:{
+      ru:"Талассофобия: огромное водное пространство, затопленные помещения, неизвестная глубина.",
+      en:"Thalassophobia: vast water space, flooded rooms, unknown depth."
+    },
+    body:{
+      ru:"Level 7 связан с океаном и затопленными помещениями. Описывается как большие водные пространства с участками, напоминающими внутренние комнаты. Долгое время считался тупиком, пока не был найден выход через подводную пещеру в зоне Midnight Zone. Уровень опасен из-за глубины и ограниченного числа безопасных мест.",
+      en:"Level 7 is connected to the ocean and flooded rooms. Described as large water areas with sections resembling interior rooms. Long considered a dead end until an exit was found via an underwater cave in the Midnight Zone. Dangerous due to depth and limited safe spots."
+    },
+    survival:{
+      ru:"Серьёзная опасность из-за воды и глубины. Рекомендуется искать выход к подводной пещере. Не оставаться на открытой воде без необходимости.",
+      en:"Serious danger due to water and depth. Looking for the underwater cave exit is recommended. Not staying on open water unnecessarily."
+    },
     images:[
       "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
@@ -267,10 +338,19 @@ const LEVELS = [
   },
   {
     id:"8", risk:"danger",
-    name:{ru:"Пещерная система", en:"Cave System"},
-    desc:{ru:"Запутанные природные тоннели и огромные подземные полости.", en:"Tangled natural tunnels and huge underground cavities."},
-    body:{ru:"Level 8 представляет собой большую систему пещер и подземных проходов. Встречаются узкие тоннели, просторные полости и природные образования.", en:"Level 8 is a large system of caves and underground passages. Narrow tunnels, spacious cavities and natural formations occur."},
-    survival:{ru:"Передвижение затруднено из-за сложной структуры пещер и присутствия опасных сущностей.", en:"Movement is difficult due to complex cave structure and dangerous entities."},
+    name:"Level 8",
+    desc:{
+      ru:"Пещерная система: запутанные природные тоннели, огромные подземные полости, опасные сущности.",
+      en:"Cave System: tangled natural tunnels, huge underground cavities, dangerous entities."
+    },
+    body:{
+      ru:"Level 8 — большая система пещер и подземных проходов. Встречаются узкие тоннели, просторные полости и природные образования. Передвижение затруднено из-за сложной структуры и присутствия опасных сущностей.",
+      en:"Level 8 is a large system of caves and underground passages. Narrow tunnels, spacious cavities and natural formations occur. Movement is difficult due to complex structure and dangerous entities."
+    },
+    survival:{
+      ru:"Уровень опасен. Рекомендуется иметь источники света и не углубляться в одиночку.",
+      en:"Dangerous. Light sources and not going solo are recommended."
+    },
     images:[
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
@@ -280,215 +360,28 @@ const LEVELS = [
   },
   {
     id:"9", risk:"unknown",
-    name:{ru:"Затемнённые пригороды", en:"Darkened Suburbs"},
-    desc:{ru:"Ночной пригород с домами, улицами и отсутствием привычной жизни.", en:"Night suburb with houses, streets and no normal life."},
-    body:{ru:"Level 9 представляет собой бесконечный пригород, погружённый в ночь. Есть дороги, дома, деревья и другие элементы жилого района, однако всё пространство кажется пустым и неправильным.", en:"Level 9 is an endless suburb plunged into night. Roads, houses, trees and other residential elements exist, but the space feels empty and wrong."},
-    survival:{ru:"Уровень опасен из-за неизвестных условий, сложной навигации и встречающихся сущностей.", en:"The level is dangerous due to unknown conditions, complex navigation and encountered entities."},
+    name:"Level 9",
+    desc:{
+      ru:"Затемнённые пригороды: бесконечный ночной пригород с домами, улицами и отсутствием жизни.",
+      en:"Darkened Suburbs: endless night suburb with houses, streets and no life."
+    },
+    body:{
+      ru:"Level 9 — бесконечный пригород, погружённый в ночь. Есть дороги, дома, деревья и другие элементы жилого района, но всё пространство кажется пустым и неправильным. Уровень малоизучен.",
+      en:"Level 9 is an endless suburb plunged into night. Roads, houses, trees and other residential elements exist, but the space feels empty and wrong. The level is poorly studied."
+    },
+    survival:{
+      ru:"Опасен из-за неизвестных условий, сложной навигации и встречающихся сущностей.",
+      en:"Dangerous due to unknown conditions, complex navigation and encountered entities."
+    },
     images:[
       "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85"
     ],
     source:"https://backrooms-wiki.wikidot.com/level-9"
-  },
-  {
-    id:"10", risk:"safe",
-    name:{ru:"Урожай", en:"The Bumper Crop"},
-    desc:{ru:"Бесконечные пшеничные поля под ровным серым небом.", en:"Endless wheat fields under a flat grey sky."},
-    body:{ru:"Level 10 — обширные сельскохозяйственные угодья. Пшеница здесь выше человеческого роста, а горизонт теряется в дымке. Встречаются амбары, силосные башни и грунтовые дороги.", en:"Level 10 is vast farmland. Wheat here is taller than a person, and the horizon fades into haze. Barns, silos and dirt roads occur."},
-    survival:{ru:"Уровень относительно спокоен, но открытые пространства делают путника заметным. Рекомендуется держаться построек.", en:"The level is relatively calm, but open spaces make a wanderer visible. Staying near structures is recommended."},
-    images:[
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-10"
-  },
-  {
-    id:"11", risk:"unknown",
-    name:{ru:"Бесконечный город", en:"The Endless City"},
-    desc:{ru:"Бесконечный мегаполис с небоскрёбами, магазинами и пустыми улицами.", en:"Endless metropolis with skyscrapers, shops and empty streets."},
-    body:{ru:"Level 11 — огромный современный город. Улицы, парки, офисы и магазины выглядят обычными, но город не имеет границ. Фото- и видеосъёмка на уровне блокируется: изображения превращаются в белый шум.", en:"Level 11 is a huge modern city. Streets, parks, offices and shops look normal, but the city has no borders. Photo and video recording is blocked: images turn into white noise."},
-    survival:{ru:"Знакомая обстановка усыпляет бдительность. Уровень опасен именно своей обыденностью.", en:"Familiar surroundings dull vigilance. The level is dangerous precisely because of its ordinariness."},
-    images:[
-      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-11"
-  },
-  {
-    id:"12", risk:"danger",
-    name:{ru:"Матрица", en:"Matrix"},
-    desc:{ru:"Цифровое пространство с бесконечными рядами одинаковых комнат.", en:"Digital space with endless rows of identical rooms."},
-    body:{ru:"Level 12 напоминает компьютерную симуляцию: стены состоят из повторяющихся текстур, а планировка подчиняется алгоритму, а не архитектуре. Помещения могут перестраиваться на глазах.", en:"Level 12 resembles a computer simulation: walls consist of repeating textures, and layout follows an algorithm rather than architecture. Rooms can rearrange before your eyes."},
-    survival:{ru:"Нестабильная геометрия делает уровень опасным. Не рекомендуется углубляться без страховки.", en:"Unstable geometry makes the level dangerous. Deep exploration without a safety line is not recommended."},
-    images:[
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-12"
-  },
-  {
-    id:"20", risk:"safe",
-    name:{ru:"Склад", en:"Warehouse"},
-    desc:{ru:"Гигантские стеллажи и бесконечные ряды коробок.", en:"Giant shelving and endless rows of boxes."},
-    body:{ru:"Level 20 — складское помещение промышленного масштаба. Высота потолков достигает десятков метров, стеллажи уходят в темноту. Между рядами встречаются погрузчики и упаковочные материалы.", en:"Level 20 is an industrial-scale warehouse. Ceilings reach tens of metres, shelving disappears into darkness. Forklifts and packing materials occur between rows."},
-    survival:{ru:"Уровень считается безопасным, но легко заблудиться. Рекомендуется оставлять метки на стеллажах.", en:"The level is considered safe, but getting lost is easy. Marking shelves is recommended."},
-    images:[
-      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-20"
-  },
-  {
-    id:"21", risk:"unknown",
-    name:{ru:"Нумерованные двери", en:"Numbered Doors"},
-    desc:{ru:"Бесконечный коридор с пронумерованными дверями.", en:"Endless corridor with numbered doors."},
-    body:{ru:"Level 21 — прямой коридор, по обеим сторонам которого расположены двери с номерами. За некоторыми дверями находятся комнаты, за другими — пустота. Номера меняются, если не следить за ними.", en:"Level 21 is a straight corridor lined with numbered doors on both sides. Some doors lead to rooms, others to emptiness. Numbers change if not watched."},
-    survival:{ru:"Не открывайте двери без необходимости. Некоторые комнаты не имеют выхода.", en:"Do not open doors unnecessarily. Some rooms have no exit."},
-    images:[
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-21"
-  },
-  {
-    id:"37", risk:"safe",
-    name:{ru:"Басейны", en:"Poolrooms"},
-    desc:{ru:"Бесконечные комнаты с бассейнами, кафелем и тёплой водой.", en:"Endless rooms with pools, tiles and warm water."},
-    body:{ru:"Level 37 — один из самых узнаваемых уровней. Пространство состоит из комнат с бассейнами, облицованных белым кафелем. Вода тёплая и чистая, освещение мягкое, рассеянное. Сущности здесь не подтверждены.", en:"Level 37 is one of the most recognisable levels. The space consists of pool rooms lined with white tile. Water is warm and clean, lighting is soft and diffused. Entities are not confirmed here."},
-    survival:{ru:"Считается одним из самых безопасных уровней. Основная опасность — потеря чувства времени.", en:"Considered one of the safest levels. The main danger is losing track of time."},
-    images:[
-      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1560090995-01632a28895b?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-37"
-  },
-  {
-    id:"52", risk:"unknown",
-    name:{ru:"Школьные коридоры", en:"School Hallways"},
-    desc:{ru:"Пустая школа с длинными коридорами и рядами шкафчиков.", en:"Empty school with long corridors and rows of lockers."},
-    body:{ru:"Level 52 напоминает среднюю школу после уроков. Коридоры, классы, шкафчики и доски выглядят обычными, но звонок не звучит, а уроки не начинаются. В некоторых классах остаются вещи учеников.", en:"Level 52 resembles a middle school after classes. Corridors, classrooms, lockers and blackboards look normal, but the bell never rings and lessons never start. Students' belongings remain in some classrooms."},
-    survival:{ru:"Уровень нестабилен. Не оставайтесь в одном классе слишком долго.", en:"The level is unstable. Do not stay in one classroom for too long."},
-    images:[
-      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-52"
-  },
-  {
-    id:"94", risk:"danger",
-    name:{ru:"Тряпичная кукла", en:"Motion"},
-    desc:{ru:"Уровень в стиле кукольной анимации 1930-х годов.", en:"Level in the style of 1930s stop-motion animation."},
-    body:{ru:"Level 94 выглядит как декорация кукольного мультфильма: пластилиновые стены, игрушечные дома и приглушённые цвета. Всё движется рывками, как при покадровой съёмке. Сущности здесь напоминают ожившие куклы.", en:"Level 94 looks like a stop-motion set: clay walls, toy houses and muted colours. Everything moves in jerks, as if frame-by-frame. Entities here resemble living dolls."},
-    survival:{ru:"Уровень опасен. Движение рывками затрудняет реакцию.", en:"The level is dangerous. Jerky movement makes reaction difficult."},
-    images:[
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-94"
-  },
-  {
-    id:"188", risk:"danger",
-    name:{ru:"Двор окон", en:"The Courtyard of Windows"},
-    desc:{ru:"Внутренний двор, окружённый бесконечными окнами.", en:"Courtyard surrounded by endless windows."},
-    body:{ru:"Level 188 — замкнутый двор, со всех сторон окружённый стенами с окнами. В окнах видны силуэты, которые исчезают при попытке рассмотреть их. Не рекомендуется приближаться к окнам.", en:"Level 188 is an enclosed courtyard surrounded on all sides by walls with windows. Silhouettes are visible in the windows and disappear when examined. Approaching windows is not recommended."},
-    survival:{ru:"Уровень крайне опасен. Сущность в окнах реагирует на приближение.", en:"The level is extremely dangerous. The entity in the windows reacts to approach."},
-    images:[
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-188"
-  },
-  {
-    id:"3999", risk:"safe",
-    name:{ru:"Бесконечная аркада", en:"Endless Arcade"},
-    desc:{ru:"Бесконечный зал игровых автоматов с неоновым светом.", en:"Endless arcade hall with neon light."},
-    body:{ru:"Level 3999 — зал игровых автоматов, уходящий в бесконечность. Автоматы работают, но не требуют монет. Некоторые игры показывают на экранах сцены из других уровней Закулисья.", en:"Level 3999 is an arcade hall stretching into infinity. Machines work but require no coins. Some games show scenes from other Backrooms levels on their screens."},
-    survival:{ru:"Уровень считается безопасным. Не пытайтесь пройти игру до конца — экран может затянуть.", en:"The level is considered safe. Do not try to finish a game — the screen may pull you in."},
-    images:[
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-3999"
-  },
-  {
-    id:"!", risk:"danger",
-    name:{ru:"Беги!", en:"The Bang"},
-    desc:{ru:"Десятикилометровый коридор, из которого нужно бежать.", en:"A ten-kilometre corridor you must run through."},
-    body:{ru:"Level ! — прямой коридор длиной около десяти километров. Позади путника появляются практически все известные агрессивные сущности Закулисья. Единственный способ выжить — бежать вперёд без остановки.", en:"Level ! is a straight corridor about ten kilometres long. Almost all known aggressive Backrooms entities appear behind a wanderer. The only way to survive is to run forward without stopping."},
-    survival:{ru:"Выживание зависит только от скорости. Остановка означает смерть.", en:"Survival depends only on speed. Stopping means death."},
-    images:[
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-!"
-  },
-  {
-    id:"fun", risk:"safe",
-    name:{ru:"Веселье", en:"Level Fun"},
-    desc:{ru:"Яркие комнаты для вечеринок с шарами и конфетами.", en:"Bright party rooms with balloons and candy."},
-    body:{ru:"Level Fun выглядит как комната для детского праздника: разноцветные стены, шары, гирлянды и столы с угощением. Однако угощение не стоит пробовать, а «клоуны» на уровне не являются людьми.", en:"Level Fun looks like a children's party room: colourful walls, balloons, garlands and tables with treats. However, the treats should not be tasted, and the 'clowns' on the level are not human."},
-    survival:{ru:"Уровень обманчиво безопасен. Не ешьте предложенное и не следуйте за клоунами.", en:"The level is deceptively safe. Do not eat what is offered and do not follow the clowns."},
-    images:[
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-fun"
-  },
-  {
-    id:"974", risk:"unknown",
-    name:{ru:"Hello Kitty", en:"Hello Kitty"},
-    desc:{ru:"Уровень, оформленный в стиле Hello Kitty.", en:"Level decorated in Hello Kitty style."},
-    body:{ru:"Level 974 — пространство, полностью оформленное в эстетике Hello Kitty: розовые стены, банты, изображения кошки. Помещения выглядят милыми, но планировка хаотична и не подчиняется логике.", en:"Level 974 is a space entirely decorated in Hello Kitty aesthetics: pink walls, bows, cat images. Rooms look cute, but layout is chaotic and illogical."},
-    survival:{ru:"Уровень малоизучен. Рекомендуется не оставаться на одном месте.", en:"The level is poorly studied. Staying in one place is not recommended."},
-    images:[
-      "https://images.unsplash.com/photo-1558679908-541bcf1249ff?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-974"
-  },
-  {
-    id:"75", risk:"danger",
-    name:{ru:"Галлиевые пещеры", en:"Gallium Caves"},
-    desc:{ru:"Пещеры из металла, плавящегося при 30 °C.", en:"Caves of metal that melts at 30 °C."},
-    body:{ru:"Level 75 состоит из узких извилистых пещер, стены которых сделаны из галлия. Температура здесь колеблется от 10 до 35 °C каждые несколько часов. При нагреве металл начинает плавиться.", en:"Level 75 consists of narrow winding caves with walls made of gallium. Temperature fluctuates from 10 to 35 °C every few hours. When heated, the metal begins to melt."},
-    survival:{ru:"Один из самых смертельных уровней. Сущностей нет, но среда убивает сама по себе.", en:"One of the most lethal levels. No entities, but the environment kills on its own."},
-    images:[
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-75"
-  },
-  {
-    id:"6.2", risk:"unknown",
-    name:{ru:"Неоновый лабиринт", en:"The Neon Maze"},
-    desc:{ru:"Лабиринт с неоновой подсветкой и голосом-проводником.", en:"Maze with neon lighting and a guiding voice."},
-    body:{ru:"Level 6.2 — тёмный лабиринт, стены которого подсвечены неоном. Голос предлагает путнику идти дальше, хвалит и подбадривает. Не следует доверять голосу: он не принадлежит человеку.", en:"Level 6.2 is a dark maze with neon-lit walls. A voice offers encouragement and praise to keep walking. The voice should not be trusted: it is not human."},
-    survival:{ru:"Не следуйте за голосом. Он заводит в тупики.", en:"Do not follow the voice. It leads into dead ends."},
-    images:[
-      "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85"
-    ],
-    source:"https://backrooms-wiki.wikidot.com/level-6-2"
   }
 ];
 
-/* ---------- STATE ---------- */
 let lang = "ru";
 let currentFilter = "all";
 let currentLevelId = null;
@@ -528,21 +421,10 @@ const UI = {
   }
 };
 
-/* ---------- HELPERS ---------- */
 function t(key){ return UI[lang][key]; }
 function loc(obj){ return obj[lang]; }
+function riskLabel(risk){ return RISK_LABELS[risk]?.[lang] || risk; }
 
-function riskClass(risk){ return risk; }
-
-function riskLabel(risk){
-  return RISK_LABELS[risk]?.[lang] || risk;
-}
-
-function pad(id){
-  return /^\d+$/.test(id) ? id.padStart(2,"0") : id;
-}
-
-/* ---------- RENDER CATALOG ---------- */
 function renderFilters(){
   const labels = lang === "ru"
     ? {all:"Все", safe:"Безопасные", danger:"Опасные", unknown:"Неизвестные"}
@@ -568,11 +450,7 @@ function renderCatalog(){
 
   const filtered = LEVELS.filter(l=>{
     const matchFilter = currentFilter === "all" || l.risk === currentFilter;
-    const haystack = [
-      l.id,
-      l.name.ru, l.name.en,
-      l.desc.ru, l.desc.en
-    ].join(" ").toLowerCase();
+    const haystack = [l.id, l.name, l.desc.ru, l.desc.en].join(" ").toLowerCase();
     return matchFilter && haystack.includes(query);
   });
 
@@ -583,14 +461,14 @@ function renderCatalog(){
 
   $("levels").innerHTML = filtered.map(l=>`
     <article class="card" tabindex="0" role="button"
-      data-id="${l.id}" aria-label="Level ${l.id} — ${loc(l.name)}">
-      <img src="${l.images[0]}" alt="${loc(l.name)}" loading="lazy"
+      data-id="${l.id}" aria-label="${l.name}">
+      <img src="${l.images[0]}" alt="${l.name}" loading="lazy"
         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22175%22%3E%3Crect fill=%22%2319231e%22 width=%22900%22 height=%22175%22/%3E%3Ctext x=%22450%22 y=%2295%22 fill=%22%2391a094%22 font-family=%22Arial%22 font-size=%2218%22 text-anchor=%22middle%22%3ENo image%3C/text%3E%3C/svg%3E'">
       <div class="card-content">
-        <div class="code">LEVEL ${pad(l.id)}</div>
-        <h3>${loc(l.name)}</h3>
+        <div class="code">${l.name}</div>
+        <h3>${l.name}</h3>
         <p>${loc(l.desc)}</p>
-        <span class="tag ${riskClass(l.risk)}">${riskLabel(l.risk)}</span>
+        <span class="tag ${l.risk}">${riskLabel(l.risk)}</span>
       </div>
     </article>
   `).join("");
@@ -607,7 +485,6 @@ function renderCatalog(){
   });
 }
 
-/* ---------- OPEN LEVEL ---------- */
 function openLevel(id){
   const l = LEVELS.find(x=>x.id === id);
   if(!l) return;
@@ -620,16 +497,16 @@ function openLevel(id){
 
   $("articleContent").innerHTML = `
     <div class="article-head">
-      <div class="code">M.E.G. DATABASE / LEVEL ${pad(l.id)}</div>
-      <h2>${loc(l.name)}</h2>
-      <span class="tag ${riskClass(l.risk)}">${riskLabel(l.risk)}</span>
+      <div class="code">M.E.G. DATABASE / ${l.name}</div>
+      <h2>${l.name}</h2>
+      <span class="tag ${l.risk}">${riskLabel(l.risk)}</span>
       <p>${loc(l.desc)}</p>
     </div>
 
     <h3>${t("gallery")}</h3>
     <div class="gallery">
       ${l.images.map((img,i)=>`
-        <img src="${img}" alt="Level ${l.id}, photo ${i+1}"
+        <img src="${img}" alt="${l.name}, photo ${i+1}"
           loading="lazy" data-full="${img}"
           onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22210%22%3E%3Crect fill=%22%2319231e%22 width=%22900%22 height=%22210%22/%3E%3Ctext x=%22450%22 y=%22115%22 fill=%22%2391a094%22 font-family=%22Arial%22 font-size=%2218%22 text-anchor=%22middle%22%3ENo image%3C/text%3E%3C/svg%3E'">
       `).join("")}
@@ -648,7 +525,7 @@ function openLevel(id){
     <div class="source">
       ${t("source")}
       <a href="${l.source}" target="_blank" rel="noopener">
-        Backrooms Wiki — Level ${l.id}
+        Backrooms Wiki — ${l.name}
       </a>
     </div>
   `;
@@ -668,7 +545,6 @@ function openLevel(id){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-/* ---------- HOME ---------- */
 function home(){
   currentLevelId = null;
   $("article").style.display = "none";
@@ -682,7 +558,6 @@ function home(){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-/* ---------- LANGUAGE ---------- */
 function applyLanguage(){
   $("lang").textContent = lang === "ru" ? "EN" : "RU";
   $("intro").textContent = t("intro");
@@ -696,7 +571,6 @@ function applyLanguage(){
   if(currentLevelId) openLevel(currentLevelId);
 }
 
-/* ---------- ROUTING ---------- */
 function handleHash(){
   const hash = location.hash;
   if(hash.startsWith("#level-")){
@@ -709,7 +583,6 @@ function handleHash(){
   home();
 }
 
-/* ---------- EVENTS ---------- */
 $("back").addEventListener("click", home);
 $("search").addEventListener("input", renderCatalog);
 
@@ -733,7 +606,6 @@ document.addEventListener("keydown", e=>{
 window.addEventListener("popstate", handleHash);
 window.addEventListener("hashchange", handleHash);
 
-/* ---------- INIT ---------- */
 applyLanguage();
 handleHash();
 </script>
