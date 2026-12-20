@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .hero p{color:var(--muted);max-width:650px;line-height:1.7}
 .hero-image{height:290px;border-radius:7px;overflow:hidden;
   border:1px solid var(--line);margin-top:25px;position:relative}
-.hero-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
+.hero-image img{width:100%;height:100%;object-fit:cover}
 .hero-label{position:absolute;bottom:20px;left:22px;font-size:13px;
   letter-spacing:2px;background:#0b100fbb;padding:10px 14px;border-radius:3px}
 
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:25px 6%;
   <h1>BACKROOMS<br>EXPLORER</h1>
   <p id="intro">Цифровой архив исследователей Закулисья. Уровни, отчёты, фотографии и обнаруженные аномалии.</p>
   <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Level 0">
+    <img id="heroImg" alt="Level 0">
     <div class="hero-label">LEVEL 0</div>
   </div>
 </section>
@@ -153,10 +153,355 @@ footer{border-top:1px solid var(--line);padding:25px 6%;
 </div>
 
 <script>
+/* ---------- SVG GENERATOR ---------- */
+/* Каждая сцена рисуется в 900x500. Используем encodeURIComponent, чтобы вставить в data-URI. */
+function svgURI(svg){
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+}
+
+function sceneYellowRoom(variant=0){
+  const hues = ["#c9b458","#bfa94e","#d1bc62","#b8a24a"];
+  const base = hues[variant % hues.length];
+  const dark = "#8a7a36", light = "#e6d98a";
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${light}"/>
+        <stop offset="1" stop-color="${base}"/>
+      </linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7a6b2f"/>
+        <stop offset="1" stop-color="#4f451d"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="20%" r="70%">
+        <stop offset="0" stop-color="#fff6b0" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#fff6b0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#wall)"/>
+    <rect y="330" width="900" height="170" fill="url(#floor)"/>
+    <!-- perspective corridor -->
+    <polygon points="0,330 900,330 640,140 260,140" fill="#c7b456" opacity=".55"/>
+    <polygon points="260,140 640,140 560,60 340,60" fill="#e0d074" opacity=".35"/>
+    <!-- ceiling lamps -->
+    <rect x="410" y="10" width="80" height="10" fill="#fff3a8"/>
+    <rect x="410" y="20" width="80" height="4" fill="#fff" opacity=".6"/>
+    <circle cx="450" cy="60" r="120" fill="url(#glow)"/>
+    <!-- wallpaper lines -->
+    <g stroke="${dark}" stroke-width="1" opacity=".25">
+      ${Array.from({length:14},(_,i)=>`<line x1="${i*65}" y1="0" x2="${i*65}" y2="330"/>`).join("")}
+    </g>
+    <!-- wall stain -->
+    <ellipse cx="180" cy="220" rx="70" ry="35" fill="#8a7a36" opacity=".25"/>
+    <ellipse cx="720" cy="270" rx="90" ry="40" fill="#8a7a36" opacity=".2"/>
+  </svg>`);
+}
+
+function sceneConcreteWarehouse(variant=0){
+  const c1 = variant? "#3b423d" : "#444b45";
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2c322e"/>
+        <stop offset="1" stop-color="#1b201d"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#w)"/>
+    <!-- floor -->
+    <rect y="360" width="900" height="140" fill="#202622"/>
+    <polygon points="0,360 900,360 700,300 200,300" fill="#2a302b"/>
+    <!-- columns -->
+    <g fill="#3a413c">
+      <rect x="80" y="80" width="40" height="280"/>
+      <rect x="250" y="100" width="28" height="260"/>
+      <rect x="620" y="100" width="28" height="260"/>
+      <rect x="780" y="80" width="40" height="280"/>
+    </g>
+    <!-- lights -->
+    <g fill="#dfe7b0">
+      <rect x="180" y="60" width="40" height="6" opacity=".9"/>
+      <rect x="430" y="50" width="40" height="6" opacity=".9"/>
+      <rect x="680" y="60" width="40" height="6" opacity=".9"/>
+    </g>
+    <!-- crates -->
+    <g fill="#4e5a48">
+      <rect x="340" y="280" width="60" height="45"/>
+      <rect x="410" y="300" width="45" height="35"/>
+      <rect x="520" y="270" width="70" height="55"/>
+    </g>
+    <g stroke="#2b332b" stroke-width="2">
+      <line x1="340" y1="302" x2="400" y2="302"/>
+      <line x1="520" y1="297" x2="590" y2="297"/>
+    </g>
+  </svg>`);
+}
+
+function sceneTunnels(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <rect width="900" height="500" fill="#141a17"/>
+    <polygon points="0,500 900,500 640,180 260,180" fill="#1f2621"/>
+    <polygon points="260,180 640,180 520,90 380,90" fill="#242d27"/>
+    <!-- pipes -->
+    <g stroke="#4a5a4a" stroke-width="10" fill="none">
+      <path d="M0 220 L300 220 L360 260 L540 260 L600 220 L900 220"/>
+      <path d="M0 290 L260 290 L320 330 L580 330 L640 290 L900 290" opacity=".7"/>
+    </g>
+    <!-- lights -->
+    <g fill="#cfe0a0">
+      <rect x="430" y="110" width="40" height="5"/>
+      <rect x="300" y="240" width="30" height="4" opacity=".8"/>
+      <rect x="560" y="240" width="30" height="4" opacity=".8"/>
+    </g>
+  </svg>`);
+}
+
+function sceneElectricStation(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <rect width="900" height="500" fill="#1a1712"/>
+    <!-- brick walls -->
+    <g fill="#4a2f22">
+      ${Array.from({length:10},(_,r)=>Array.from({length:18},(_,c)=>
+        `<rect x="${c*50 + (r%2?25:0)}" y="${r*36}" width="46" height="32" opacity=".55"/>`
+      ).join("")).join("")}
+    </g>
+    <rect y="360" width="900" height="140" fill="#221c15"/>
+    <!-- pipes with black sludge -->
+    <g stroke="#8a6a3a" stroke-width="16" fill="none">
+      <path d="M0 180 L280 180 L340 230 L560 230 L620 180 L900 180"/>
+    </g>
+    <path d="M0 180 L280 180 L340 230 L560 230 L620 180 L900 180" stroke="#111" stroke-width="6" fill="none" opacity=".8"/>
+    <!-- generator boxes -->
+    <g fill="#3a2f22" stroke="#6a5030" stroke-width="2">
+      <rect x="120" y="280" width="120" height="90"/>
+      <rect x="660" y="270" width="130" height="100"/>
+    </g>
+    <g fill="#d2c58a">
+      <circle cx="180" cy="325" r="8"/>
+      <circle cx="725" cy="320" r="8"/>
+    </g>
+    <!-- sparks -->
+    <g stroke="#fff2a0" stroke-width="2">
+      <line x1="460" y1="230" x2="470" y2="250"/>
+      <line x1="470" y1="250" x2="455" y2="265"/>
+    </g>
+  </svg>`);
+}
+
+function sceneOffice(variant=0){
+  const accent = variant ? "#6f8fa8" : "#557a96";
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <rect width="900" height="500" fill="#e8ecef"/>
+    <rect y="340" width="900" height="160" fill="${accent}"/>
+    <!-- walls -->
+    <g stroke="#c9d2d8" stroke-width="1">
+      ${Array.from({length:12},(_,i)=>`<line x1="${i*80}" y1="0" x2="${i*80}" y2="340"/>`).join("")}
+    </g>
+    <!-- windows -->
+    <g>
+      <rect x="120" y="90" width="180" height="150" fill="#2c3a44"/>
+      <rect x="600" y="90" width="180" height="150" fill="#2c3a44"/>
+      <g stroke="#e8ecef" stroke-width="6">
+        <line x1="210" y1="90" x2="210" y2="240"/>
+        <line x1="690" y1="90" x2="690" y2="240"/>
+      </g>
+    </g>
+    <!-- water cooler -->
+    <g>
+      <rect x="400" y="260" width="40" height="80" fill="#bfd2de"/>
+      <rect x="405" y="220" width="30" height="45" fill="#d8eef8" stroke="#9ab6c8"/>
+    </g>
+    <!-- desk -->
+    <rect x="500" y="300" width="160" height="12" fill="#8a949c"/>
+    <rect x="560" y="312" width="40" height="50" fill="#6f7a82"/>
+  </svg>`);
+}
+
+function sceneHotel(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a1f24"/>
+        <stop offset="1" stop-color="#1c1013"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#h)"/>
+    <!-- wallpaper damask -->
+    <g fill="#6a2f39" opacity=".35">
+      ${Array.from({length:6},(_,r)=>Array.from({length:9},(_,c)=>
+        `<ellipse cx="${c*110+50}" cy="${r*70+40}" rx="22" ry="30"/>`).join("")).join("")}
+    </g>
+    <!-- floor -->
+    <rect y="370" width="900" height="130" fill="#221418"/>
+    <!-- corridor perspective -->
+    <polygon points="0,370 900,370 640,150 260,150" fill="#2a171c"/>
+    <!-- chandelier -->
+    <g stroke="#c9a85a" stroke-width="3" fill="none">
+      <line x1="450" y1="0" x2="450" y2="70"/>
+      <path d="M400 80 Q450 120 500 80"/>
+    </g>
+    <g fill="#ffe9a8">
+      <circle cx="400" cy="85" r="6"/><circle cx="430" cy="95" r="6"/>
+      <circle cx="470" cy="95" r="6"/><circle cx="500" cy="85" r="6"/>
+    </g>
+    <!-- doors -->
+    <g fill="#1a0e11" stroke="#7a4a3a" stroke-width="3">
+      <rect x="120" y="230" width="70" height="140"/>
+      <rect x="710" y="230" width="70" height="140"/>
+    </g>
+    <g fill="#d2b25a">
+      <circle cx="180" cy="305" r="4"/><circle cx="720" cy="305" r="4"/>
+    </g>
+  </svg>`);
+}
+
+function sceneDark(variant=0){
+  const tone = variant ? "#070a09" : "#0a0e0c";
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <rect width="900" height="500" fill="${tone}"/>
+    <!-- faint corridor hints -->
+    <polygon points="0,500 900,500 620,220 280,220" fill="#101614" opacity=".7"/>
+    <polygon points="280,220 620,220 520,140 380,140" fill="#141c19" opacity=".5"/>
+    <g fill="#1c2622">
+      <rect x="100" y="180" width="60" height="220" opacity=".6"/>
+      <rect x="740" y="180" width="60" height="220" opacity=".6"/>
+    </g>
+    <!-- dead light -->
+    <rect x="430" y="120" width="40" height="6" fill="#2a3a34"/>
+    <circle cx="450" cy="140" r="60" fill="#1a2622" opacity=".4"/>
+  </svg>`);
+}
+
+function sceneOcean(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0e1a24"/>
+        <stop offset="1" stop-color="#23414f"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e3a48"/>
+        <stop offset="1" stop-color="#07121a"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#sky)"/>
+    <rect y="280" width="900" height="220" fill="url(#sea)"/>
+    <!-- horizon glow -->
+    <ellipse cx="450" cy="280" rx="420" ry="30" fill="#4a7a8a" opacity=".35"/>
+    <!-- waves -->
+    <g stroke="#5a8a9a" stroke-width="2" fill="none" opacity=".5">
+      ${Array.from({length:6},(_,i)=>`<path d="M0 ${300+i*30} Q150 ${290+i*30} 300 ${300+i*30} T600 ${300+i*30} T900 ${300+i*30}"/>`).join("")}
+    </g>
+    <!-- half-submerged house -->
+    <g>
+      <polygon points="620,180 760,180 790,230 590,230" fill="#3a2f22"/>
+      <rect x="620" y="230" width="140" height="80" fill="#2a2218"/>
+      <polygon points="620,230 760,230 760,270 620,270" fill="#1e3a48" opacity=".7"/>
+      <rect x="650" y="250" width="18" height="20" fill="#8a6a3a" opacity=".6"/>
+      <rect x="700" y="250" width="18" height="20" fill="#8a6a3a" opacity=".6"/>
+    </g>
+  </svg>`);
+}
+
+function sceneCaves(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <radialGradient id="cave" cx="50%" cy="70%" r="70%">
+        <stop offset="0" stop-color="#2a2620"/>
+        <stop offset="1" stop-color="#0d0b09"/>
+      </radialGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#cave)"/>
+    <!-- rock outline -->
+    <polygon points="0,500 0,120 140,180 250,90 420,160 560,70 700,150 820,110 900,180 900,500" fill="#1c1814"/>
+    <polygon points="0,500 0,240 180,260 320,220 480,270 620,230 780,260 900,240 900,500" fill="#231e19"/>
+    <!-- stalactites -->
+    <g fill="#2e2820">
+      <polygon points="200,90 220,220 240,90"/>
+      <polygon points="540,70 560,200 580,70"/>
+      <polygon points="760,130 775,210 790,130"/>
+    </g>
+    <!-- stalagmites -->
+    <g fill="#2e2820">
+      <polygon points="120,500 140,380 160,500"/>
+      <polygon points="680,500 700,360 720,500"/>
+    </g>
+    <!-- almond water drip -->
+    <g fill="#a4c49b" opacity=".6">
+      <rect x="440" y="220" width="3" height="40"/>
+      <circle cx="441" cy="270" r="4"/>
+      <rect x="300" y="250" width="2" height="25"/>
+    </g>
+  </svg>`);
+}
+
+function sceneSuburbs(variant=0){
+  return svgURI(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+    <defs>
+      <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a0f14"/>
+        <stop offset="1" stop-color="#182228"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="500" fill="url(#night)"/>
+    <!-- road -->
+    <rect y="400" width="900" height="100" fill="#1a1e20"/>
+    <polygon points="0,400 900,400 700,330 200,330" fill="#252a2c"/>
+    <g stroke="#4a4f52" stroke-width="3" stroke-dasharray="24 20">
+      <line x1="0" y1="430" x2="900" y2="430"/>
+    </g>
+    <!-- houses -->
+    <g>
+      <polygon points="100,200 260,200 280,330 80,330" fill="#1e2428"/>
+      <polygon points="90,200 180,120 270,200" fill="#141a1e"/>
+      <rect x="150" y="250" width="30" height="40" fill="#3a3030"/>
+    </g>
+    <g>
+      <polygon points="560,210 720,210 740,330 540,330" fill="#1e2428"/>
+      <polygon points="550,210 640,130 730,210" fill="#141a1e"/>
+      <rect x="620" y="260" width="30" height="40" fill="#3a3030"/>
+    </g>
+    <!-- streetlights -->
+    <g stroke="#4a5a5a" stroke-width="4">
+      <line x1="380" y1="330" x2="380" y2="200"/>
+      <line x1="480" y1="330" x2="480" y2="200"/>
+    </g>
+    <g fill="#c9d8a0" opacity=".7">
+      <circle cx="380" cy="195" r="8"/>
+      <circle cx="480" cy="195" r="8"/>
+    </g>
+    <!-- fog -->
+    <ellipse cx="450" cy="380" rx="420" ry="30" fill="#8a9a9a" opacity=".12"/>
+  </svg>`);
+}
+
+/* ---------- MAP ---------- */
+const SCENES = {
+  "0":[sceneYellowRoom(0),sceneYellowRoom(1),sceneYellowRoom(2)],
+  "1":[sceneConcreteWarehouse(0),sceneConcreteWarehouse(1),sceneConcreteWarehouse(0)],
+  "2":[sceneTunnels(0),sceneTunnels(1),sceneTunnels(0)],
+  "3":[sceneElectricStation(0),sceneElectricStation(1),sceneElectricStation(0)],
+  "4":[sceneOffice(0),sceneOffice(1),sceneOffice(0)],
+  "5":[sceneHotel(0),sceneHotel(1),sceneHotel(0)],
+  "6":[sceneDark(0),sceneDark(1),sceneDark(0)],
+  "7":[sceneOcean(0),sceneOcean(1),sceneOcean(0)],
+  "8":[sceneCaves(0),sceneCaves(1),sceneCaves(0)],
+  "9":[sceneSuburbs(0),sceneSuburbs(1),sceneSuburbs(0)]
+};
+
+/* ---------- DATA ---------- */
 const LEVELS = [
   {
-    id:"0", risk:"danger",
-    name:"Level 0",
+    id:"0", risk:"danger", name:"Level 0",
     desc:{
       ru:"Бесконечный лабиринт жёлтых комнат с влажным ковром и гудящими лампами. Эффект изоляции: даже если двое вошли рядом, они не найдут друг друга.",
       en:"Endless labyrinth of yellow rooms with damp carpet and humming lights. Isolation effect: even if two enter side by side, they will never find each other."
@@ -169,16 +514,10 @@ const LEVELS = [
       ru:"Считается относительно безопасным, но ежегодно здесь погибает больше людей, чем на многих опасных уровнях. Причина — обезвоживание, голод и потеря надежды. Около 60–70% попавших сюда не выбираются.",
       en:"Considered relatively safe, but more people die here annually than on many dangerous levels. Cause: dehydration, starvation, loss of hope. About 60–70% of those who enter never escape."
     },
-    images:[
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-0"
   },
   {
-    id:"1", risk:"safe",
-    name:"Level 1",
+    id:"1", risk:"safe", name:"Level 1",
     desc:{
       ru:"Обитаемая зона: широкие бетонные коридоры, склады, колонны, ящики с ресурсами. Здесь есть поселения и торговые точки.",
       en:"Habitable Zone: wide concrete corridors, warehouses, pillars, resource crates. Settlements and trading posts exist here."
@@ -191,16 +530,10 @@ const LEVELS = [
       ru:"Считается безопасным и хорошо населённым. Однако встречаются враждебные группы и сущности. Рекомендуется искать маркеры поселений — цветные тканевые метки с едой и записками.",
       en:"Considered safe and well-populated. However, hostile groups and entities occur. Looking for settlement markers — coloured cloth tags with food and notes — is recommended."
     },
-    images:[
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1581092335397-9fa3411f9aaa?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-1"
   },
   {
-    id:"2", risk:"danger",
-    name:"Level 2",
+    id:"2", risk:"danger", name:"Level 2",
     desc:{
       ru:"Заброшенные технические тоннели: узкие коридоры под 45°, грязный бетон, оборудование, нестабильное освещение.",
       en:"Abandoned Utility Halls: narrow corridors at 45°, dirty concrete, machinery, unstable lighting."
@@ -213,16 +546,10 @@ const LEVELS = [
       ru:"Уровень опасен из-за узких проходов, нестабильного освещения и возможных сущностей. Некоторые двери ведут в пустоту. Рекомендуется держаться групп и не отходить от источников света.",
       en:"Dangerous due to tight passages, unstable lighting and possible entities. Some doors lead to voids. Staying in groups and near light sources is recommended."
     },
-    images:[
-      "https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-2"
   },
   {
-    id:"3", risk:"danger",
-    name:"Level 3",
+    id:"3", risk:"danger", name:"Level 3",
     desc:{
       ru:"Электрическая станция: длинные тёмные коридоры из кирпича, трубы с чёрной слизью, генераторные комнаты. Жара до 57°C.",
       en:"Electrical Station: long dark brick corridors, pipes with black sludge, generator rooms. Heat up to 57°C."
@@ -235,16 +562,10 @@ const LEVELS = [
       ru:"Уровень считается опасным. Встречаются сущности, некоторые зоны недоступны из-за решёток. Рекомендуется иметь припасы и оружие.",
       en:"Considered dangerous. Entities occur, some zones are blocked by bars. Supplies and weapons are recommended."
     },
-    images:[
-      "https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-3"
   },
   {
-    id:"4", risk:"safe",
-    name:"Level 4",
+    id:"4", risk:"safe", name:"Level 4",
     desc:{
       ru:"Заброшенный офис: пустые комнаты с белыми стенами, синие полы, кулеры с миндальной водой. Самое безопасное место.",
       en:"Abandoned Office: empty rooms with white walls, blue floors, water coolers with almond water. The safest place."
@@ -257,16 +578,10 @@ const LEVELS = [
       ru:"Считается самым безопасным уровнем. Рекомендуется запасаться миндальной водой и кипятить её. Основная опасность — окна, которые кажутся выходом в реальность, но ведут в ловушку.",
       en:"Considered the safest level. Stocking up on almond water and boiling it is recommended. The main danger is windows that appear to lead to reality but are traps."
     },
-    images:[
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-4"
   },
   {
-    id:"5", risk:"danger",
-    name:"Level 5",
+    id:"5", risk:"danger", name:"Level 5",
     desc:{
       ru:"Отель ужаса: бесконечный отель 1930-х. Главный зал, Бальный зал, Котельная. Джаз, странные звуки, Deathmoths.",
       en:"Terror Hotel: infinite 1930s hotel. Main Hall, Beverly Room, Boiler Room. Jazz, strange sounds, Deathmoths."
@@ -279,16 +594,10 @@ const LEVELS = [
       ru:"Уровень опасен. Сущности немногочисленны, но агрессивны. Лифты: этажи 1–12 ведут в другие части отеля, 13+ — смерть или исчезновение.",
       en:"Dangerous. Entities are few but aggressive. Elevators: floors 1–12 lead to other parts, 13+ means death or disappearance."
     },
-    images:[
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-5"
   },
   {
-    id:"6", risk:"danger",
-    name:"Level 6",
+    id:"6", risk:"danger", name:"Level 6",
     desc:{
       ru:"Выключенный свет: полная темнота, тишина, узкие коридоры из холодного бетона. Световые источники не работают.",
       en:"Lights Out: total darkness, silence, tight corridors of cold concrete. Light sources do not work."
@@ -301,38 +610,26 @@ const LEVELS = [
       ru:"Считается одним из самых опасных ранних уровней. Причина — не сущности, а психологическое воздействие: паранойя, страх, тревога, слуховые галлюцинации. Рекомендуется не задерживаться.",
       en:"Considered one of the most dangerous early levels. Cause is not entities but psychological impact: paranoia, dread, anxiety, auditory hallucinations. Not lingering is recommended."
     },
-    images:[
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-6"
   },
   {
-    id:"7", risk:"danger",
-    name:"Level 7",
+    id:"7", risk:"danger", name:"Level 7",
     desc:{
       ru:"Талассофобия: огромное водное пространство, затопленные дома, неизвестная глубина. Выход — через подводную пещеру.",
       en:"Thalassophobia: vast water space, flooded houses, unknown depth. Exit via underwater cave."
     },
     body:{
-      ru:"Level 7 —vast expanse of salt water. Атмосфера плотная, с туманом. Температура воды постоянная 16°C. При входе встречается деревянный дом с тонким слоем воды на полу. Глубина океана около 10 миль. Встречаются частично затопленные дома и деревянные планки. Выход — подводная пещера в зоне Midnight Zone.",
+      ru:"Level 7 — vast expanse of salt water. Атмосфера плотная, с туманом. Температура воды постоянная 16°C. При входе встречается деревянный дом с тонким слоем воды на полу. Глубина океана около 10 миль. Встречаются частично затопленные дома и деревянные планки. Выход — подводная пещера в зоне Midnight Zone.",
       en:"Level 7 is a vast expanse of salt water. Atmosphere is dense with fog. Water temperature is constant at 16°C. On entry, a wooden house with a thin layer of water on the floor is encountered. Ocean depth is about 10 miles. Partially flooded houses and wooden planks occur. Exit is an underwater cave in the Midnight Zone."
     },
     survival:{
       ru:"Серьёзная опасность из-за воды и глубины. Рекомендуется искать выход к подводной пещере. Не оставаться на открытой воде без необходимости.",
       en:"Serious danger due to water and depth. Looking for the underwater cave exit is recommended. Not staying on open water unnecessarily."
     },
-    images:[
-      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-7"
   },
   {
-    id:"8", risk:"danger",
-    name:"Level 8",
+    id:"8", risk:"danger", name:"Level 8",
     desc:{
       ru:"Пещерная система: огромные пещеры, сталактиты, миндальная вода со стен. Опасные сущности.",
       en:"Cave System: huge caverns, stalactites, almond water from walls. Dangerous entities."
@@ -345,16 +642,10 @@ const LEVELS = [
       ru:"Уровень опасен. Рекомендуется иметь источники света и не углубляться в одиночку. При звуках или ощущении дрожи — немедленно покинуть зону.",
       en:"Dangerous. Light sources and not going solo are recommended. On hearing rumbling or feeling tremors — leave the area immediately."
     },
-    images:[
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-8"
   },
   {
-    id:"9", risk:"unknown",
-    name:"Level 9",
+    id:"9", risk:"unknown", name:"Level 9",
     desc:{
       ru:"Затемнённые пригороды: бесконечный ночной пригород с домами, улицами и туманом. Малоизучен.",
       en:"Darkened Suburbs: endless night suburb with houses, streets and fog. Poorly studied."
@@ -367,11 +658,6 @@ const LEVELS = [
       ru:"Опасен из-за неизвестных условий, сложной навигации и встречающихся сущностей. Туман — сигнал немедленно покинуть улицу.",
       en:"Dangerous due to unknown conditions, complex navigation and encountered entities. Fog is a signal to leave the street immediately."
     },
-    images:[
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85"
-    ],
     source:"https://backrooms-wiki.wikidot.com/level-9"
   }
 ];
@@ -401,6 +687,7 @@ const UI = {
 function t(key){ return UI[lang][key]; }
 function loc(obj){ return obj[lang]; }
 function riskLabel(risk){ return RISK_LABELS[risk]?.[lang] || risk; }
+function getScene(id){ return SCENES[id] || [sceneDark(0)]; }
 
 function renderFilters(){
   const labels = lang === "ru"
@@ -422,18 +709,19 @@ function renderCatalog(){
     return matchFilter && haystack.includes(query);
   });
   if(!filtered.length){ $("levels").innerHTML = `<div class="empty">${t("empty")}</div>`; return; }
-  $("levels").innerHTML = filtered.map(l=>`
+  $("levels").innerHTML = filtered.map(l=>{
+    const scene = getScene(l.id)[0];
+    return `
     <article class="card" tabindex="0" role="button" data-id="${l.id}" aria-label="${l.name}">
-      <img src="${l.images[0]}" alt="${l.name}" loading="lazy"
-        onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22175%22%3E%3Crect fill=%22%2319231e%22 width=%22900%22 height=%22175%22/%3E%3Ctext x=%22450%22 y=%2295%22 fill=%22%2391a094%22 font-family=%22Arial%22 font-size=%2218%22 text-anchor=%22middle%22%3ENo image%3C/text%3E%3C/svg%3E'">
+      <img src="${scene}" alt="${l.name}">
       <div class="card-content">
         <div class="code">${l.name}</div>
         <h3>${l.name}</h3>
         <p>${loc(l.desc)}</p>
         <span class="tag ${l.risk}">${riskLabel(l.risk)}</span>
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  }).join("");
   $("levels").querySelectorAll(".card").forEach(card=>{
     const open = ()=>openLevel(card.dataset.id);
     card.addEventListener("click",open);
@@ -445,6 +733,7 @@ function openLevel(id){
   const l = LEVELS.find(x=>x.id===id);
   if(!l) return;
   currentLevelId = id;
+  const scenes = getScene(id);
   $("hero").style.display="none"; $("catalog").style.display="none"; $("article").style.display="block";
   $("articleContent").innerHTML = `
     <div class="article-head">
@@ -455,7 +744,7 @@ function openLevel(id){
     </div>
     <h3>${t("gallery")}</h3>
     <div class="gallery">
-      ${l.images.map((img,i)=>`<img src="${img}" alt="${l.name}, photo ${i+1}" loading="lazy" data-full="${img}" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22210%22%3E%3Crect fill=%22%2319231e%22 width=%22900%22 height=%22210%22/%3E%3Ctext x=%22450%22 y=%22115%22 fill=%22%2391a094%22 font-family=%22Arial%22 font-size=%2218%22 text-anchor=%22middle%22%3ENo image%3C/text%3E%3C/svg%3E'">`).join("")}
+      ${scenes.map((img,i)=>`<img src="${img}" alt="${l.name}, photo ${i+1}" data-full="${img}">`).join("")}
     </div>
     <div class="article-section"><h3>${t("description")}</h3>${loc(l.body)}</div>
     <div class="article-section"><h3>${t("survival")}</h3>${loc(l.survival)}</div>
@@ -502,6 +791,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("lightbox").clas
 window.addEventListener("popstate",handleHash);
 window.addEventListener("hashchange",handleHash);
 
+$("heroImg").src = sceneYellowRoom(0);
 applyLanguage();
 handleHash();
 </script>
