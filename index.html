@@ -3,830 +3,1207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10120f">
-<title>BACKROOMS EXPLORER — M.E.G. Archive</title>
+<meta name="theme-color" content="#11120f">
+<title>BACKROOMS EXPLORER — Archive</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root{
-  --bg:#10120f;
-  --surface:#191c17;
-  --surface2:#20251e;
-  --border:#30382d;
-  --text:#e9ecdf;
-  --muted:#969d8e;
-  --accent:#c5b879;
-  --green:#83b88a;
-  --red:#d87568;
-  --yellow:#d7ad62;
-  --radius:12px;
+  --bg:#10110f;
+  --panel:#191a16;
+  --panel2:#20211b;
+  --line:#34352c;
+  --gold:#d5bb72;
+  --text:#e9e6dc;
+  --muted:#929187;
+  --green:#83a77b;
+  --yellow:#d4bd70;
+  --orange:#d18c56;
+  --red:#c96c61;
+  --purple:#a58ac7;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
+  margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Manrope,Arial,sans-serif;
-  min-height:100vh;
-  line-height:1.6;
 }
 button,input{font:inherit}
-button{cursor:pointer}
-a{color:var(--accent)}
+button{color:inherit}
+a{color:var(--gold)}
+button:focus-visible,input:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+::selection{background:var(--gold);color:#171711}
+
+/* HEADER */
+
 header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(16,18,15,.94);
+  height:68px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#141510ed;
   backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-  padding:15px 5%;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(calc((100vw - 1200px)/2),24px);
 }
 .logo{
-  display:flex;align-items:center;gap:11px;
-  font-size:15px;font-weight:800;letter-spacing:2px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:var(--gold);
+  text-decoration:none;
 }
-.logo-mark{
-  width:34px;height:34px;
-  display:grid;place-items:center;
-  background:var(--accent);color:#171911;
-  border-radius:8px;font-size:18px;
+.header-right{display:flex;gap:9px;align-items:center}
+.small-btn{
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:6px;
+  padding:9px 13px;
+  cursor:pointer;
+  transition:.2s;
 }
-.logo span{color:var(--accent)}
-.header-right{display:flex;align-items:center;gap:12px}
-.status{
-  font:10px 'DM Mono',monospace;
-  color:var(--green);letter-spacing:1px;
-}
-.status:before{
-  content:"";display:inline-block;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--green);margin-right:7px;
-  box-shadow:0 0 10px var(--green);
-}
-.lang{
-  background:var(--surface2);color:var(--text);
-  border:1px solid var(--border);
-  padding:8px 14px;border-radius:7px;
-  font-size:12px;font-weight:700;
-}
-.lang:hover{border-color:var(--accent);color:var(--accent)}
+.small-btn:hover{border-color:var(--gold);color:var(--gold)}
 
+/* MAIN */
+
+main{max-width:1200px;margin:auto;padding:28px 22px 70px}
 .hero{
-  max-width:1250px;margin:auto;
-  padding:65px 5% 38px;
+  min-height:235px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #39382b;
+  background:
+    linear-gradient(90deg,#202119 0%,#1b1c16e8 55%,#191a16c9 100%),
+    repeating-linear-gradient(90deg,#25251c 0,#25251c 1px,transparent 1px,transparent 100px);
+  display:flex;
+  align-items:center;
+  padding:40px 42px;
 }
+.hero:after{
+  content:"";
+  position:absolute;
+  right:8%;
+  top:-90px;
+  width:300px;
+  height:400px;
+  border:1px solid #d5bb721c;
+  transform:rotate(25deg);
+  box-shadow:0 0 0 35px #d5bb7206,0 0 0 75px #d5bb7205;
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:650px}
 .eyebrow{
-  font:11px 'DM Mono',monospace;
-  letter-spacing:3px;color:var(--accent);
-  margin-bottom:18px;
+  font:11px "IBM Plex Mono",monospace;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-bottom:16px;
 }
 .hero h1{
-  font-size:clamp(38px,6vw,72px);
-  line-height:1.04;letter-spacing:-3px;
-  font-weight:800;margin-bottom:18px;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.04;
+  letter-spacing:-2px;
+  margin:0 0 17px;
+  color:var(--gold);
 }
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero-desc{
-  max-width:650px;color:var(--muted);
-  font-size:14px;line-height:1.9;
+.hero p{
+  color:#aaa99e;
+  line-height:1.8;
+  font-size:14px;
+  max-width:560px;
+  margin:0;
 }
-.hero-stats{
-  display:flex;gap:0;margin-top:35px;
-  border-top:1px solid var(--border);
-  padding-top:24px;
+.hero-meta{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:24px;
+  font:11px "IBM Plex Mono",monospace;
+  color:#aaa99e;
 }
-.stat{padding-right:40px;margin-right:40px;
-  border-right:1px solid var(--border)}
-.stat:last-child{border:0}
-.stat-num{
-  display:block;font-size:27px;
-  font-weight:800;color:var(--accent);
+.hero-meta span:before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  background:var(--green);
+  border-radius:50%;
+  margin:0 8px 1px 0;
+}
+
+/* STATUS */
+
+.status-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0 28px;
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:15px 17px;
+  min-height:78px;
 }
 .stat-label{
-  display:block;color:var(--muted);
-  font:10px 'DM Mono',monospace;
-  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);
+  font:10px "IBM Plex Mono",monospace;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.stat-value{
+  color:var(--gold);
+  font-size:21px;
+  font-weight:800;
+  margin-top:5px;
 }
 
-.catalog-title{
-  max-width:1250px;margin:0 auto;
-  padding:20px 5% 14px;
-  display:flex;align-items:center;
+/* TOOLBAR */
+
+.section-heading{
+  display:flex;
   justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin:35px 0 16px;
 }
-.catalog-title h2{font-size:20px}
-.catalog-title span{
-  font:11px 'DM Mono',monospace;color:var(--muted)
+.section-heading h2{
+  font-size:20px;
+  margin:0;
+  letter-spacing:-.5px;
 }
-.controls{
-  max-width:1250px;margin:auto;
-  padding:0 5% 25px;
-  display:flex;gap:12px;flex-wrap:wrap;
+.section-heading small{
+  color:var(--muted);
+  font:11px "IBM Plex Mono",monospace;
 }
-#search{
-  flex:1;min-width:220px;
-  padding:13px 16px;
-  background:var(--surface);
+.toolbar{
+  display:grid;
+  grid-template-columns:minmax(180px,1fr) auto auto;
+  gap:9px;
+  margin-bottom:12px;
+}
+.search-wrap{position:relative}
+.search-wrap span{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+}
+input,select{
+  width:100%;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--panel);
   color:var(--text);
-  border:1px solid var(--border);
-  border-radius:8px;outline:none;
+  padding:0 13px;
 }
-#search:focus{border-color:var(--accent)}
-#search::placeholder{color:#777e70}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.chip{
-  padding:10px 15px;border-radius:8px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  color:var(--muted);font-size:11px;
-  font-weight:700;transition:.2s;
+.search-wrap input{padding-left:39px}
+select{cursor:pointer;min-width:145px}
+input::placeholder{color:#77776d}
+.filters{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0 17px;
 }
-.chip:hover{border-color:var(--accent);color:var(--text)}
-.chip.active{
-  background:var(--accent);
-  border-color:var(--accent);color:#171911;
+.filter{
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:var(--panel);
+  padding:9px 13px;
+  color:#aaa99e;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
 }
+.filter:hover{border-color:#77745c;color:var(--text)}
+.filter.active{
+  color:var(--gold);
+  border-color:#8b7945;
+  background:#2b281c;
+}
+.filter.fav.active{color:#e2a39b;border-color:#86524b;background:#2c1e1c}
+
+/* DANGER SCALE */
+
+.scale-panel{
+  border:1px solid var(--line);
+  background:#171813;
+  padding:16px 18px;
+  margin:16px 0 23px;
+}
+.scale-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.scale-title{
+  font:11px "IBM Plex Mono",monospace;
+  letter-spacing:1.5px;
+  color:var(--gold);
+}
+.scale-note{font-size:10px;color:var(--muted)}
+.scale-legend{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:5px;
+}
+.scale-item{min-width:0}
+.scale-color{
+  height:7px;
+  border-radius:2px;
+  margin-bottom:7px;
+  background:var(--green);
+}
+.scale-item:nth-child(2) .scale-color{background:#a5b16d}
+.scale-item:nth-child(3) .scale-color{background:var(--yellow)}
+.scale-item:nth-child(4) .scale-color{background:var(--orange)}
+.scale-item:nth-child(5) .scale-color{background:#c66c58}
+.scale-item:nth-child(6) .scale-color{background:var(--red)}
+.scale-item b{
+  display:block;
+  font:11px "IBM Plex Mono",monospace;
+}
+.scale-item small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:3px;
+}
+
+/* CARDS */
 
 .grid{
-  max-width:1250px;margin:auto;
-  padding:0 5% 70px;
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-  gap:17px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
 }
 .card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;cursor:pointer;
-  transition:transform .22s,border-color .22s;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel);
+  cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  position:relative;
 }
 .card:hover{
-  transform:translateY(-5px);
-  border-color:var(--accent);
+  transform:translateY(-4px);
+  border-color:#807044;
+  box-shadow:0 12px 30px #0005;
 }
-.card-image{height:190px;position:relative;overflow:hidden;background:#272b23}
+.card-image{
+  height:190px;
+  position:relative;
+  overflow:hidden;
+  background:#24251e;
+}
 .card-image img{
-  width:100%;height:100%;object-fit:cover;
-  display:block;transition:transform .5s;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
 }
-.card:hover .card-image img{transform:scale(1.06)}
+.card:hover .card-image img{transform:scale(1.045)}
 .card-image:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(transparent 35%,rgba(0,0,0,.8));
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(transparent,#11120f80);
+  pointer-events:none;
 }
-.card-number{
-  position:absolute;z-index:2;
-  bottom:12px;left:16px;
-  font-size:24px;font-weight:800;
-  text-shadow:0 2px 8px #000;
+.card-id{
+  position:absolute;
+  top:12px;left:12px;
+  z-index:2;
+  padding:5px 8px;
+  background:#11120fd9;
+  border:1px solid #ffffff25;
+  border-radius:3px;
+  color:#eee;
+  font:10px "IBM Plex Mono",monospace;
 }
-.card-body{padding:16px}
-.card-name{font-size:14px;font-weight:800;margin-bottom:7px}
-.card-desc{
-  color:var(--muted);font-size:12px;
-  min-height:58px;line-height:1.65;
-  margin-bottom:17px;
+.favorite{
+  position:absolute;
+  top:10px;right:10px;
+  z-index:3;
+  width:32px;height:32px;
+  border-radius:50%;
+  border:1px solid #ffffff3b;
+  background:#11120fc9;
+  color:#aaa;
+  cursor:pointer;
+  font-size:16px;
 }
+.favorite.on{color:#e89b91}
+.card-body{padding:15px 16px 16px}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.risk-label{
+  font:10px "IBM Plex Mono",monospace;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.risk-label.r0,.risk-label.r1{color:var(--green)}
+.risk-label.r2{color:var(--yellow)}
+.risk-label.r3{color:var(--orange)}
+.risk-label.r4,.risk-label.r5{color:var(--red)}
+.card h3{
+  color:var(--gold);
+  font-size:19px;
+  margin:7px 0 8px;
+}
+.card p{
+  font-size:12px;
+  color:#a5a398;
+  line-height:1.65;
+  min-height:40px;
+  margin:0 0 14px;
+}
+.mini-scale{display:flex;gap:4px}
+.mini-scale i{
+  height:4px;
+  border-radius:2px;
+  flex:1;
+  background:#38392f;
+}
+.mini-scale i.filled{background:var(--risk)}
 .card-bottom{
-  border-top:1px solid var(--border);
-  padding-top:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #ffffff0d;
+  padding-top:12px;
+  margin-top:12px;
+  color:var(--muted);
+  font:10px "IBM Plex Mono",monospace;
 }
-.danger-bar{
-  display:flex;align-items:center;gap:9px;
-}
-.danger-label{
-  color:var(--muted);font:9px 'DM Mono',monospace;
-  letter-spacing:1px;white-space:nowrap;
-}
-.danger-track{display:flex;gap:3px;flex:1}
-.danger-seg{
-  height:6px;flex:1;border-radius:3px;
-  background:#30372d;
-}
-.danger-seg.on{background:var(--seg)}
-.danger-class{
-  font:10px 'DM Mono',monospace;
-  min-width:48px;text-align:right;
-  color:var(--seg);
-}
+.card-bottom span:last-child{color:var(--gold)}
 .empty{
-  grid-column:1/-1;text-align:center;
-  color:var(--muted);padding:60px 10px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);
+  grid-column:1/-1;
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:7px;
 }
 
-#article{
-  display:none;max-width:1000px;
-  margin:auto;padding:20px 5% 70px;
+/* DETAIL */
+
+.detail{
+  display:none;
+  animation:appear .25s ease;
 }
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .back-btn{
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:var(--text);padding:10px 16px;
-  border-radius:8px;font-size:12px;
-  margin-bottom:28px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:5px;
+  padding:10px 14px;
+  cursor:pointer;
+  margin-bottom:18px;
 }
-.back-btn:hover{border-color:var(--accent);color:var(--accent)}
-.article-top{
-  border-bottom:1px solid var(--border);
-  padding-bottom:25px;margin-bottom:25px;
+.back-btn:hover{border-color:var(--gold);color:var(--gold)}
+.detail-hero{
+  position:relative;
+  min-height:280px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#1b1c16;
 }
-.article-kicker{
-  font:10px 'DM Mono',monospace;
-  letter-spacing:2px;color:var(--accent);
-  margin-bottom:10px;
+.detail-hero img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.45;
 }
-.article-title{
-  font-size:clamp(36px,6vw,58px);
-  line-height:1.1;margin-bottom:15px;
+.detail-hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#10110ff5,#10110f91 65%,#10110f33);
 }
-.article-meta{display:flex;gap:10px;flex-wrap:wrap}
-.badge{
-  display:inline-flex;align-items:center;
-  border:1px solid var(--border);
-  border-radius:5px;padding:5px 10px;
-  font:10px 'DM Mono',monospace;
+.detail-title{
+  position:relative;
+  z-index:1;
+  padding:40px;
+  max-width:750px;
 }
-.article-intro{
-  color:var(--muted);font-size:15px;
-  max-width:750px;line-height:1.9;margin-top:18px;
+.detail-title h1{
+  font-size:clamp(35px,6vw,58px);
+  color:var(--gold);
+  margin:8px 0;
 }
-.section-heading{
-  font:11px 'DM Mono',monospace;
-  letter-spacing:2px;color:var(--accent);
-  margin:30px 0 13px;
+.detail-title p{color:#c3c0b4;line-height:1.7;font-size:14px}
+.detail-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:18px;
+  margin-top:18px;
 }
+.detail-main,.detail-side{
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:22px;
+}
+.detail-main h2{
+  color:var(--gold);
+  font-size:17px;
+  margin:0 0 12px;
+}
+.detail-main p{
+  color:#b5b2a7;
+  font-size:13px;
+  line-height:1.9;
+}
+.detail-side h3{
+  color:var(--gold);
+  font:12px "IBM Plex Mono",monospace;
+  letter-spacing:1px;
+  margin:0 0 15px;
+}
+.info-line{
+  padding:10px 0;
+  border-bottom:1px solid #ffffff12;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11px;
+}
+.info-line span:first-child{color:var(--muted)}
+.info-line span:last-child{text-align:right}
+.detail-scale{margin-top:16px}
+.detail-scale .mini-scale{margin:10px 0}
 .gallery{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
 }
-.gallery button{
-  padding:0;border:1px solid var(--border);
-  background:var(--surface);border-radius:8px;
-  overflow:hidden;height:220px;
-}
+.gallery figure{margin:0;min-width:0}
 .gallery img{
-  width:100%;height:100%;object-fit:cover;
-  display:block;transition:.3s;
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:4px;
+  cursor:zoom-in;
+  background:#282920;
+  transition:.2s;
 }
-.gallery button:hover img{transform:scale(1.04)}
-.info-box{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:22px;margin-top:13px;
+.gallery img:hover{filter:brightness(1.15)}
+.gallery figcaption{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
 }
-.info-box h3{
-  font-size:12px;color:var(--accent);
-  letter-spacing:1px;margin-bottom:10px;
+.source-link{
+  display:inline-block;
+  margin-top:14px;
+  font:11px "IBM Plex Mono",monospace;
+  color:var(--gold);
+  text-decoration:none;
+  border-bottom:1px solid #d5bb7255;
+  padding-bottom:3px;
 }
-.info-box p{
-  color:var(--text);font-size:13px;line-height:1.9;
-}
-.article-source{
-  border-top:1px solid var(--border);
-  padding-top:18px;margin-top:25px;
-  color:var(--muted);font:11px 'DM Mono',monospace;
-}
-.article-source a{color:var(--accent);text-decoration:none}
-.article-source a:hover{text-decoration:underline}
+.source-link:hover{color:white}
+
+/* LIGHTBOX */
 
 .lightbox{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.95);
-  display:none;align-items:center;
-  justify-content:center;padding:35px;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#050605f2;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
 }
 .lightbox.open{display:flex}
 .lightbox img{
-  max-width:95%;max-height:90%;
-  object-fit:contain;border-radius:5px;
+  max-width:95vw;
+  max-height:88vh;
+  object-fit:contain;
 }
-.lightbox-close{
-  position:absolute;right:25px;top:15px;
-  background:none;border:0;color:white;
-  font-size:38px;
+.lightbox button{
+  position:absolute;
+  top:18px;right:20px;
+  width:42px;height:42px;
+  border:1px solid #ffffff55;
+  background:#171813;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
 }
+
+/* FOOTER */
+
 footer{
-  border-top:1px solid var(--border);
-  padding:28px 5%;text-align:center;
-  color:var(--muted);font:10px 'DM Mono',monospace;
-  line-height:2;
+  border-top:1px solid var(--line);
+  padding:25px 20px;
+  text-align:center;
+  color:#77776e;
+  font:10px "IBM Plex Mono",monospace;
+  letter-spacing:1px;
 }
-footer strong{color:var(--accent)}
-@media(max-width:700px){
-  header{padding:12px 4%}
-  .status{display:none}
-  .hero{padding:42px 5% 28px}
-  .hero h1{letter-spacing:-1.5px}
-  .hero-stats{gap:0}
-  .stat{padding-right:17px;margin-right:17px}
-  .stat-num{font-size:22px}
-  .stat-label{font-size:8px;letter-spacing:.5px}
-  .controls{flex-direction:column}
-  #search{width:100%}
-  .grid{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr}
-  .gallery button{height:230px}
+footer span{color:var(--gold)}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-layout{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  header{height:58px;padding:0 15px}
+  .logo{font-size:12px;letter-spacing:2px}
+  main{padding:16px 13px 45px}
+  .hero{padding:30px 22px;min-height:230px}
+  .hero h1{font-size:38px}
+  .status-row{gap:7px;margin:12px 0 22px}
+  .stat{padding:11px 9px;min-height:68px}
+  .stat-label{font-size:8px;letter-spacing:.3px}
+  .stat-value{font-size:18px}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .search-wrap{grid-column:1/-1}
+  select{min-width:0}
+  .scale-panel{padding:13px 11px}
+  .scale-item small{font-size:8px}
+  .scale-title{font-size:10px}
+  .scale-note{font-size:8px}
+  .grid{gap:10px}
+  .card-image{height:135px}
+  .card-body{padding:11px}
+  .card h3{font-size:16px}
+  .card p{font-size:11px;min-height:55px}
+  .card-bottom{font-size:9px}
+  .detail-title{padding:28px 22px}
+  .detail-hero{min-height:250px}
+  .detail-main,.detail-side{padding:17px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery img{height:135px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="logo">
-    <div class="logo-mark">B</div>
-    BACKROOMS <span>EXPLORER</span>
-  </div>
+  <a class="logo" href="#" onclick="goHome();return false">BACKROOMS EXPLORER</a>
   <div class="header-right">
-    <span class="status">DATABASE ONLINE</span>
-    <button class="lang" id="lang">EN</button>
+    <button class="small-btn" onclick="randomLevel()" title="Случайный уровень">⤨</button>
+    <button class="small-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
   </div>
 </header>
 
-<section class="hero" id="hero">
-  <div class="eyebrow">M.E.G. RESEARCH DATABASE // 2026</div>
-  <h1 id="heroTitle">Архив <em>Закулисья</em></h1>
-  <p class="hero-desc" id="heroDesc">
-    База данных обнаруженных уровней, отчётов и лиминальных пространств.
-    Изучай неизвестные территории и их особенности.
-  </p>
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-num" id="statLevels">20</span>
-      <span class="stat-label" id="statLevelsLabel">Уровней</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num" id="statSafe">0</span>
-      <span class="stat-label" id="statSafeLabel">Безопасных</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num" id="statDanger">0</span>
-      <span class="stat-label" id="statDangerLabel">Опасных</span>
+<main>
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">M.E.G. / INDEPENDENT ARCHIVE</div>
+      <h1 id="heroTitle">BACKROOMS<br>ARCHIVE</h1>
+      <p id="heroText">
+        Независимый архив закулисья реальности. Изучай уровни,
+        сравнивай условия выживания, просматривай материалы
+        экспедиций и документируй неизвестное.
+      </p>
+      <div class="hero-meta">
+        <span>ARCHIVE ONLINE</span>
+        <span id="levelCountMeta">16 RECORDS</span>
+        <span>REVISION 2.0</span>
+      </div>
     </div>
   </div>
+
+  <div class="status-row">
+    <div class="stat">
+      <div class="stat-label" id="statLevelsLabel">УРОВНЕЙ В АРХИВЕ</div>
+      <div class="stat-value" id="statLevels">16</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" id="statSafeLabel">ОТНОСИТЕЛЬНО БЕЗОПАСНЫХ</div>
+      <div class="stat-value" id="statSafe">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" id="statFavLabel">В ИЗБРАННОМ</div>
+      <div class="stat-value" id="statFav">0</div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2 id="catalogTitle">Каталог уровней</h2>
+    <small id="resultCount">16 RECORDS</small>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input id="search" type="search" placeholder="Поиск уровня, номера или описания..." oninput="render()">
+    </div>
+    <select id="sort" onchange="render()">
+      <option value="number">По номеру</option>
+      <option value="danger">По опасности</option>
+      <option value="name">По названию</option>
+    </select>
+    <select id="view" onchange="render()">
+      <option value="all">Все записи</option>
+      <option value="fav">Избранное</option>
+    </select>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all" onclick="setFilter('all',this)">Все уровни</button>
+    <button class="filter" data-filter="safe" onclick="setFilter('safe',this)">Безопасные</button>
+    <button class="filter" data-filter="medium" onclick="setFilter('medium',this)">Средняя опасность</button>
+    <button class="filter" data-filter="danger" onclick="setFilter('danger',this)">Опасные</button>
+    <button class="filter fav" data-filter="fav" onclick="setFilter('fav',this)">♡ Избранное</button>
+  </div>
+
+  <div class="scale-panel">
+    <div class="scale-top">
+      <div class="scale-title" id="scaleTitle">ШКАЛА ОПАСНОСТИ / ARCHIVE RISK INDEX</div>
+      <div class="scale-note" id="scaleNote">0 — минимальный риск · 5 — критический</div>
+    </div>
+    <div class="scale-legend">
+      <div class="scale-item"><div class="scale-color"></div><b>0</b><small>Минимальный</small></div>
+      <div class="scale-item"><div class="scale-color"></div><b>1</b><small>Низкий</small></div>
+      <div class="scale-item"><div class="scale-color"></div><b>2</b><small>Умеренный</small></div>
+      <div class="scale-item"><div class="scale-color"></div><b>3</b><small>Высокий</small></div>
+      <div class="scale-item"><div class="scale-color"></div><b>4</b><small>Критический</small></div>
+      <div class="scale-item"><div class="scale-color"></div><b>5</b><small>Экстремальный</small></div>
+    </div>
+  </div>
+
+  <div class="grid" id="levels"></div>
 </section>
 
-<div class="catalog-title" id="catalogTitle">
-  <h2>Каталог уровней</h2>
-  <span id="catalogCount">20 RECORDS</span>
-</div>
-
-<div class="controls" id="controls">
-  <input id="search" type="search" placeholder="Поиск уровня..." autocomplete="off">
-  <div class="filters" id="filters"></div>
-</div>
-
-<main class="grid" id="levels"></main>
-
-<section id="article">
-  <button class="back-btn" id="back">← Назад к архиву</button>
-  <div id="articleContent"></div>
+<section class="detail" id="detail">
+  <button class="back-btn" onclick="goHome()">← <span id="backText">Назад к архиву</span></button>
+  <div id="detailContent"></div>
 </section>
+
+</main>
 
 <footer>
-  <strong>BACKROOMS EXPLORER</strong> · INDEPENDENT FAN PROJECT<br>
-  UNOFFICIAL DATABASE · PHOTOS ARE VISUAL REFERENCES<br>
-  Lore sources: Backrooms Wikidot
+  BACKROOMS EXPLORER 2.0 · <span>INDEPENDENT ARCHIVE</span> · NOT AN OFFICIAL ORGANIZATION
 </footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">×</button>
-  <img id="lightboxImg" src="" alt="">
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="Увеличенное изображение">
 </div>
 
 <script>
-const photo = id =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`;
-
-const LEVELS = [
+const levels = [
 {
- id:"0",name:"Level 0",classNum:1,risk:"safe",
- desc:{ru:"Жёлтые комнаты, ковровое покрытие и гудящие флуоресцентные лампы.",en:"Yellow rooms, carpet flooring and buzzing fluorescent lights."},
- body:{ru:"Level 0 — первый известный уровень Закулисья. Он состоит из множества похожих друг на друга комнат с жёлтыми стенами, ковром и потолочными лампами. Пространство кажется бесконечным, а привычная архитектура постоянно повторяется.",en:"Level 0 is the first known level of the Backrooms. It consists of many similar rooms with yellow walls, carpet and ceiling lights. The space seems endless, with familiar architecture repeating."},
- survival:{ru:"Класс 1. Относительно безопасный уровень. Главная сложность — ориентирование и поиск выхода.",en:"Class 1. Relatively safe. The main difficulty is navigation and finding an exit."},
- images:["photo-1511818966892-d7d671e672a2","photo-1497366754035-f200968a6e72","photo-1497366811353-6870744d04b2"]
+ id:0, name:"Level 0", ru:"Уровень 0",
+ risk:1, className:"Class 1", category:"safe",
+ title:"The Lobby",
+ desc:"Бесконечный лабиринт помещений с жёлтыми стенами, влажным ковровым покрытием и гудящими люминесцентными лампами.",
+ about:"Уровень 0 — нелинейное пространство, напоминающее подсобные помещения старого здания. Комнаты выглядят похожими, но их расположение постоянно меняется. Архитектура создаёт ощущение бесконечного лабиринта.",
+ conditions:"Жёлтые стены, ковровое покрытие, потолочные панели и постоянный гул освещения.",
+ danger:"Класс 1. В статье указаны безопасность и относительная стабильность, однако пространство остаётся дезориентирующим.",
+ images:[
+  "https://backrooms-wiki.wikidot.com/local--files/level-0/OGLevel0.jpg",
+  "https://backrooms-wiki.wikidot.com/local--files/level-0/3",
+  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Первое известное изображение","Вариация жёлтых комнат","Офисный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-0"
 },
 {
- id:"1",name:"Level 1",classNum:1,risk:"safe",
- desc:{ru:"Заброшенные склады, бетонные помещения и тусклое освещение.",en:"Abandoned warehouses, concrete rooms and dim lighting."},
- body:{ru:"Level 1 напоминает огромный складской комплекс. Здесь встречаются бетонные коридоры, грузовые помещения и большие открытые пространства. Освещение нестабильное, а планировка постепенно меняется.",en:"Level 1 resembles a huge warehouse complex. Concrete corridors, loading areas and large open spaces can be found here. Lighting is unstable and the layout gradually changes."},
- survival:{ru:"Класс 1. Уровень считается относительно безопасным, однако отдельные зоны могут быть непредсказуемыми.",en:"Class 1. Considered relatively safe, although individual areas can be unpredictable."},
- images:["photo-1581091226825-a6a2a5aee158","photo-1511818966892-d7d671e672a2","photo-1518005020951-eccb494ad742"]
+ id:1,name:"Level 1",ru:"Уровень 1",
+ risk:2,className:"Class 1",category:"medium",
+ title:"Habitable Zone",
+ desc:"Большое складское пространство с бетонными колоннами, грузовыми помещениями и редкими источниками света.",
+ about:"Уровень 1 представляет собой обширную систему складских и промышленных помещений. Встречаются бетонные коридоры, открытые пространства и участки с ограниченным освещением.",
+ conditions:"Бетон, кирпич, складские помещения, технические коридоры.",
+ danger:"Архивная оценка — 2 из 5. Она используется для визуального сравнения уровней, а не заменяет классификацию конкретной статьи.",
+ images:[
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1513828583688-c52646e77db8?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Промышленное помещение","Складской интерьер","Индустриальный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-1"
 },
 {
- id:"2",name:"Level 2",classNum:2,risk:"danger",
- desc:{ru:"Длинные технические тоннели, трубы и промышленные коридоры.",en:"Long maintenance tunnels, pipes and industrial corridors."},
- body:{ru:"Level 2 известен своими длинными техническими коридорами. Стены часто покрыты трубами и инженерными конструкциями. Температура в некоторых местах повышена, а пространство становится всё более сложным для исследования.",en:"Level 2 is known for its long maintenance corridors. Walls are often covered with pipes and industrial structures. Some areas are hot, and the space becomes increasingly difficult to explore."},
- survival:{ru:"Класс 2. Умеренная опасность. Встречаются сущности и труднопроходимые участки.",en:"Class 2. Moderate danger. Entities and difficult passages may be encountered."},
- images:["photo-1519608487953-e999c86e7455","photo-1518005020951-eccb494ad742","photo-1487958449943-2429e8be8625"]
+ id:2,name:"Level 2",ru:"Уровень 2",
+ risk:4,className:"Class 4",category:"danger",
+ title:"Abandoned Utility Halls",
+ desc:"Длинные технические коридоры, трубы, вентиляция и промышленное оборудование.",
+ about:"Уровень 2 известен своими узкими техническими проходами и сложной промышленной инфраструктурой. Пространство выглядит как огромная сеть служебных тоннелей.",
+ conditions:"Трубы, кабели, металлические конструкции и тусклое освещение.",
+ danger:"Высокий уровень риска. В архиве отмечен как опасная зона.",
+ images:[
+  "https://images.unsplash.com/photo-1513828583688-c52646e77db8?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Технический референс","Тёмное пространство","Архитектурный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-2"
 },
 {
- id:"3",name:"Level 3",classNum:4,risk:"danger",
- desc:{ru:"Электрические комнаты, генераторы и бесконечные технические коридоры.",en:"Electrical rooms, generators and endless maintenance corridors."},
- body:{ru:"Level 3 — большая сеть технических помещений. Здесь встречаются генераторы, кабели, трубы, металлические двери и электрические комнаты. Уровень известен высокой опасностью и присутствием различных сущностей.",en:"Level 3 is a large network of maintenance rooms. Generators, cables, pipes, metal doors and electrical rooms can be found here. The level is known for its danger and various entities."},
- survival:{ru:"Класс 4. Опасный уровень. Информация о маршрутах и безопасных участках ограничена.",en:"Class 4. Dangerous level. Information about routes and safe areas is limited."},
- images:["photo-1581092160562-40aa08e78837","photo-1518005020951-eccb494ad742","photo-1581092580497-e0d23cbdf1dc"]
+ id:3,name:"Level 3",ru:"Уровень 3",
+ risk:4,className:"Class 4",category:"danger",
+ title:"Electrical Station",
+ desc:"Сложная система электрических помещений, технических залов и запутанных коридоров.",
+ about:"Уровень 3 состоит из обширных технических пространств. Внутри встречаются машинные помещения, электрические установки и длинные коридоры.",
+ conditions:"Металлические поверхности, кабели, технические помещения.",
+ danger:"Высокий риск. Архивная оценка — 4 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Геометрия здания","Техническая архитектура","Архитектурный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-3"
 },
 {
- id:"4",name:"Level 4",classNum:1,risk:"safe",
- desc:{ru:"Пустые офисы, белые стены, синие полы и кулеры с миндальной водой.",en:"Empty offices, white walls, blue floors and almond water coolers."},
- body:{ru:"Level 4 представляет собой большое офисное пространство. Здесь встречаются пустые кабинеты, коридоры, окна и офисная мебель. Уровень считается одним из наиболее спокойных мест Закулисья.",en:"Level 4 is a large office space. Empty offices, corridors, windows and office furniture can be found here. It is considered one of the calmer places in the Backrooms."},
- survival:{ru:"Класс 1. Относительно безопасный уровень. Некоторые участки могут отличаться от привычной офисной планировки.",en:"Class 1. Relatively safe. Some areas may differ from the familiar office layout."},
- images:["photo-1497366754035-f200968a6e72","photo-1497366216548-37526070297c","photo-1497366811353-6870744d04b2"]
+ id:4,name:"Level 4",ru:"Уровень 4",
+ risk:1,className:"Class 1",category:"safe",
+ title:"Abandoned Office",
+ desc:"Пустые офисные помещения, окна, кабинеты и длинные коридоры.",
+ about:"Уровень 4 напоминает заброшенное офисное здание. Здесь встречаются рабочие пространства, пустые комнаты и окна, создающие необычное ощущение спокойствия.",
+ conditions:"Офисные помещения, окна, мебель и коридоры.",
+ danger:"Низкий риск по архивной шкале.",
+ images:[
+  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Пустой офис","Офисный коридор","Рабочее пространство"],
+ source:"https://backrooms-wiki.wikidot.com/level-4"
 },
 {
- id:"5",name:"Level 5",classNum:2,risk:"danger",
- desc:{ru:"Старый отель с красными обоями, антикварной мебелью и странной атмосферой.",en:"An old hotel with red wallpaper, antique furniture and an unsettling atmosphere."},
- body:{ru:"Level 5 известен как Terror Hotel. Это огромный гостиничный комплекс с коридорами, залами и старинными интерьерами. В некоторых помещениях можно услышать музыку, хотя источник звука неизвестен.",en:"Level 5 is known as the Terror Hotel. It is a huge hotel complex with corridors, halls and antique interiors. Music can sometimes be heard, although its source is unknown."},
- survival:{ru:"Класс 2. Умеренная опасность. Встречаются сущности и необычные зоны.",en:"Class 2. Moderate danger. Entities and unusual areas may be encountered."},
- images:["photo-1566073771259-6a8506099945","photo-1611892440504-42a792e24d32","photo-1564501049412-61c2a3083791"]
+ id:5,name:"Level 5",ru:"Уровень 5",
+ risk:3,className:"Class 3",category:"medium",
+ title:"Terror Hotel",
+ desc:"Старый отель с просторными залами, декоративными стенами и длинными коридорами.",
+ about:"Уровень 5 известен как Terror Hotel. Его интерьеры напоминают старинную гостиницу: большие комнаты, коридоры, лестницы и залы с необычной атмосферой.",
+ conditions:"Старинный интерьер, ковры, деревянные панели, большие залы.",
+ danger:"Умеренно высокий риск. Архивная оценка — 3 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Гостиничный интерьер","Старинный отель","Коридор отеля"],
+ source:"https://backrooms-wiki.wikidot.com/level-5"
 },
 {
- id:"6",name:"Level 6",classNum:4,risk:"danger",
- desc:{ru:"Почти полная темнота, тишина и неизвестные коридоры.",en:"Almost complete darkness, silence and unknown corridors."},
- body:{ru:"Level 6 — пространство, практически полностью лишённое света. Его коридоры сложно изучать, а привычные ориентиры отсутствуют. Уровень известен своей необычной атмосферой и психологическим воздействием.",en:"Level 6 is a space almost completely devoid of light. Its corridors are difficult to explore and familiar landmarks are absent. The level is known for its unusual atmosphere and psychological effects."},
- survival:{ru:"Класс 4. Очень опасный уровень. Достоверная информация о его структуре ограничена.",en:"Class 4. Very dangerous. Reliable information about its structure is limited."},
- images:["photo-1519608487953-e999c86e7455","photo-1518005020951-eccb494ad742","photo-1500530855697-b586d89ba3ee"]
+ id:6,name:"Level 6",ru:"Уровень 6",
+ risk:5,className:"Class 5",category:"danger",
+ title:"Lights Out",
+ desc:"Пространство, практически полностью погружённое в темноту.",
+ about:"Уровень 6 известен своей почти абсолютной темнотой. Отсутствие привычных ориентиров делает пространство особенно загадочным.",
+ conditions:"Темнота, ограниченная видимость, неизвестная структура помещений.",
+ danger:"Экстремальная архивная оценка — 5 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Тёмное пространство","Ночной референс","Мрачная атмосфера"],
+ source:"https://backrooms-wiki.wikidot.com/level-6"
 },
 {
- id:"7",name:"Level 7",classNum:4,risk:"danger",
- desc:{ru:"Огромное водное пространство, тёмная глубина и затопленные помещения.",en:"A vast body of water, dark depths and flooded rooms."},
- body:{ru:"Level 7 известен как Thalassophobia. Основную часть уровня занимает огромное водное пространство. На входе находится небольшое помещение, за которым открывается неизвестная водная глубина.",en:"Level 7 is known as Thalassophobia. Most of the level consists of a vast body of water. A small room can be found near the entrance, beyond which lies an unknown aquatic expanse."},
- survival:{ru:"Класс 4. Серьёзная опасность связана с водой, глубиной и неизвестной структурой уровня.",en:"Class 4. Serious danger is associated with water, depth and the unknown structure of the level."},
- images:["photo-1500375592092-40eb2168fd21","photo-1518837695005-2083093ee35b","photo-1500530855697-b586d89ba3ee"]
+ id:7,name:"Level 7",ru:"Уровень 7",
+ risk:4,className:"Class 4",category:"danger",
+ title:"Thalassophobia",
+ desc:"Необычное пространство, связанное с огромными водными областями и изолированными помещениями.",
+ about:"Уровень 7 связан с водой и странной архитектурой. Его атмосфера строится на ощущении неизвестности и огромного пространства.",
+ conditions:"Вода, тёмные участки, изолированные пространства.",
+ danger:"Высокий риск по архивной шкале.",
+ images:[
+  "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Водная поверхность","Морское пространство","Водный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-7"
 },
 {
- id:"8",name:"Level 8",classNum:4,risk:"danger",
- desc:{ru:"Большая система пещер, подземных проходов и каменных залов.",en:"A large system of caves, underground passages and stone chambers."},
- body:{ru:"Level 8 — огромная пещерная система. Здесь встречаются узкие проходы, большие залы, сталактиты и сталагмиты. В некоторых местах можно обнаружить необычные образования и следы неизвестных существ.",en:"Level 8 is a huge cave system. Narrow passages, large chambers, stalactites and stalagmites can be found here. Unusual formations and traces of unknown creatures may occur."},
- survival:{ru:"Класс 4. Опасный уровень с большим количеством неизвестных участков.",en:"Class 4. Dangerous level with many unexplored areas."},
- images:["photo-1500530855697-b586d89ba3ee","photo-1518837695005-2083093ee35b","photo-1501785888041-af3ef285b470"]
+ id:8,name:"Level 8",ru:"Уровень 8",
+ risk:4,className:"Class 4",category:"danger",
+ title:"Cave Systems",
+ desc:"Огромная система природных пещер и подземных проходов.",
+ about:"Уровень 8 представляет собой сложную сеть пещер. Пространство отличается неровными поверхностями, каменными образованиями и разветвлёнными проходами.",
+ conditions:"Каменные стены, пещеры, подземные пространства.",
+ danger:"Высокий риск по архивной шкале.",
+ images:[
+  "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Подземный референс","Тёмное пространство","Каменный ландшафт"],
+ source:"https://backrooms-wiki.wikidot.com/level-8"
 },
 {
- id:"9",name:"Level 9",classNum:5,risk:"danger",
- desc:{ru:"Ночной пригород с пустыми домами, улицами и туманом.",en:"A nighttime suburb with empty houses, streets and fog."},
- body:{ru:"Level 9 — бесконечный пригород, погружённый в ночь. Здесь встречаются жилые дома, улицы, дворы и другие элементы обычного района. Атмосфера уровня постоянно остаётся тревожной.",en:"Level 9 is an endless suburb immersed in night. Houses, streets, yards and other elements of a normal neighbourhood can be found here. Its atmosphere remains unsettling."},
- survival:{ru:"Класс 5. Один из наиболее опасных уровней. Сведения о безопасных маршрутах ограничены.",en:"Class 5. One of the most dangerous levels. Information about safe routes is limited."},
- images:["photo-1519608487953-e999c86e7455","photo-1518005020951-eccb494ad742","photo-1500530855697-b586d89ba3ee"]
+ id:9,name:"Level 9",ru:"Уровень 9",
+ risk:5,className:"Class 5",category:"danger",
+ title:"The Suburbs",
+ desc:"Ночной пригород с пустыми улицами, домами и непривычной тишиной.",
+ about:"Уровень 9 напоминает бесконечный пригород. Дома, дороги и окружающее пространство выглядят знакомо, но атмосфера остаётся тревожной и непривычной.",
+ conditions:"Жилые дома, улицы, темнота и отсутствие привычной активности.",
+ danger:"Экстремальная архивная оценка — 5 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Ночная атмосфера","Пустая архитектура","Жилой район"],
+ source:"https://backrooms-wiki.wikidot.com/level-9"
 },
 {
- id:"10",name:"Level 10",classNum:1,risk:"safe",
- desc:{ru:"Бесконечные золотистые поля с высокой травой и сельскими пейзажами.",en:"Endless golden fields with tall grass and rural landscapes."},
- body:{ru:"Level 10 представляет собой обширные сельскохозяйственные пространства. Здесь встречаются поля, трава, дороги и отдельные строения. Визуально уровень сильно отличается от многих закрытых помещений Закулисья.",en:"Level 10 consists of extensive agricultural spaces. Fields, grass, roads and isolated structures can be found here. Visually, it differs greatly from many enclosed Backrooms locations."},
- survival:{ru:"Класс 1. Считается относительно безопасным уровнем.",en:"Class 1. Considered a relatively safe level."},
- images:["photo-1500382017468-9049fed747ef","photo-1500382017468-9049fed747ef","photo-1470252649378-9c29740c9fa8"]
+ id:11,name:"Level 11",ru:"Уровень 11",
+ risk:1,className:"Class 1",category:"safe",
+ title:"The Endless City",
+ desc:"Большой городской ландшафт с улицами, зданиями и городской инфраструктурой.",
+ about:"Уровень 11 напоминает огромный город. В нём встречаются улицы, здания и пространства, похожие на привычную городскую среду.",
+ conditions:"Городские здания, дороги, улицы и помещения.",
+ danger:"Низкий риск по архивной шкале.",
+ images:[
+  "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Городская архитектура","Городской ландшафт","Здания"],
+ source:"https://backrooms-wiki.wikidot.com/level-11"
 },
 {
- id:"11",name:"Level 11",classNum:1,risk:"safe",
- desc:{ru:"Огромный пустой город с улицами, зданиями и городской инфраструктурой.",en:"A huge empty city with streets, buildings and urban infrastructure."},
- body:{ru:"Level 11 — городское пространство с большим количеством зданий и улиц. Архитектура напоминает обычный современный город. Уровень занимает особое место в исследованиях Закулисья.",en:"Level 11 is an urban space with many buildings and streets. Its architecture resembles an ordinary modern city. The level occupies a special place in Backrooms research."},
- survival:{ru:"Класс 1. Один из наиболее известных относительно безопасных уровней.",en:"Class 1. One of the best-known relatively safe levels."},
- images:["photo-1511818966892-d7d671e672a2","photo-1480714378408-67cf0d13bc1b","photo-1518005020951-eccb494ad742"]
+ id:37,name:"Level 37",ru:"Уровень 37",
+ risk:0,className:"Class 0",category:"safe",
+ title:"Sublimity / Poolrooms",
+ desc:"Огромный комплекс белых плиточных помещений и коридоров, заполненных спокойной голубовато-зелёной водой.",
+ about:"Уровень 37 — комплекс взаимосвязанных комнат и коридоров, частично заполненных тёплой водой. Поверхности покрыты белой керамической плиткой. Архитектура разнообразна: от небольших проходов до просторных залов с бассейнами.",
+ conditions:"Белая плитка, вода, арки, колонны и необычная геометрия.",
+ danger:"В оригинальной статье указана сложность 0: безопасный, незащищённый, без сущностей.",
+ images:[
+  "https://backrooms-wiki.wdfiles.com/local--files/level-37/Poolrooms-1.jpg",
+  "https://backrooms-wiki.wdfiles.com/local--files/level-37/Poolrooms-3.jpg",
+  "https://backrooms-wiki.wdfiles.com/local--files/level-37/Poolrooms-2.jpg"
+ ],
+ captions:["Poolrooms — зал","Арочные коридоры","Затопленный проход"],
+ source:"https://backrooms-wiki.wikidot.com/level-37"
 },
 {
- id:"12",name:"Level 12",classNum:0,risk:"unknown",
- desc:{ru:"Необычное пространство, известное неполными и противоречивыми описаниями.",en:"An unusual space known through incomplete and conflicting descriptions."},
- body:{ru:"Информация об этом уровне в данном архиве не подтверждена. Запись оставлена для дальнейшего исследования и сравнения источников.",en:"Information about this level in this archive has not been verified. This entry is retained for further research and source comparison."},
- survival:{ru:"Класс неизвестен. Не следует считать эту запись достоверным описанием канона.",en:"Class unknown. This entry should not be treated as a verified canon description."},
- images:["photo-1511818966892-d7d671e672a2","photo-1487958449943-2429e8be8625","photo-1500530855697-b586d89ba3ee"]
+ id:94,name:"Level 94",ru:"Уровень 94",
+ risk:2,className:"Class 2",category:"medium",
+ title:"Motion",
+ desc:"Странный пригородный мир с домами, холмами и необычной атмосферой.",
+ about:"Уровень 94 известен необычной средой, напоминающей мультяшный пригород. Его визуальный стиль сильно отличается от привычных промышленных пространств.",
+ conditions:"Дома, холмы, открытые пространства и необычная архитектура.",
+ danger:"Архивная оценка — 2 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Пригород","Открытый ландшафт","Природный референс"],
+ source:"https://backrooms-wiki.wikidot.com/level-94"
 },
 {
- id:"13",name:"Level 13",classNum:0,risk:"unknown",
- desc:{ru:"Архивная запись. Сведения о пространстве требуют дополнительной проверки.",en:"Archive entry. Information about this space requires further verification."},
- body:{ru:"В этой версии архива Level 13 отмечен как дополнительная запись. Подробное описание не добавлено, чтобы не выдавать неподтверждённые сведения за канон.",en:"In this archive version, Level 13 is marked as an additional entry. A detailed description is omitted to avoid presenting unverified information as canon."},
- survival:{ru:"Класс неизвестен. Проверь актуальную статью в источнике.",en:"Class unknown. Check the current source article."},
- images:["photo-1519608487953-e999c86e7455","photo-1487958449943-2429e8be8625","photo-1518005020951-eccb494ad742"]
+ id:399,name:"Level 399",ru:"Уровень 399",
+ risk:1,className:"Class 1",category:"safe",
+ title:"IKEA",
+ desc:"Необычайно большое пространство, напоминающее мебельный магазин с выставочными комнатами.",
+ about:"Этот уровень связан с бесконечными торговыми залами, выставочными интерьерами и мебельными экспозициями.",
+ conditions:"Магазинные залы, мебель, выставочные комнаты и указатели.",
+ danger:"Архивная оценка — 1 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Выставочная комната","Интерьер магазина","Мебельная экспозиция"],
+ source:"https://backrooms-wiki.wikidot.com/level-399"
 },
 {
- id:"14",name:"Level 14",classNum:0,risk:"unknown",
- desc:{ru:"Неизвестная территория. Архивная запись без подтверждённой классификации.",en:"Unknown territory. Archive entry without a verified classification."},
- body:{ru:"Данная запись предназначена для расширения каталога. Сведения о структуре и особенностях уровня не добавлены без проверки первоисточника.",en:"This entry is intended to expand the catalogue. Details about the level's structure have not been added without checking the original source."},
- survival:{ru:"Класс неизвестен. Требуется проверка первоисточника.",en:"Class unknown. Original source verification required."},
- images:["photo-1500530855697-b586d89ba3ee","photo-1519608487953-e999c86e7455","photo-1511818966892-d7d671e672a2"]
-},
-{
- id:"21",name:"Level 21",classNum:0,risk:"unknown",
- desc:{ru:"Дополнительная запись каталога. Подробности требуют сверки с Wiki.",en:"Additional catalogue entry. Details require verification against the Wiki."},
- body:{ru:"Запись добавлена как отдельная позиция каталога. Описание и классификация намеренно не выдумываются.",en:"This entry has been added as a separate catalogue item. Its description and classification are intentionally not invented."},
- survival:{ru:"Класс неизвестен.",en:"Class unknown."},
- images:["photo-1487958449943-2429e8be8625","photo-1518005020951-eccb494ad742","photo-1500530855697-b586d89ba3ee"]
-},
-{
- id:"37",name:"Level 37",classNum:1,risk:"safe",
- desc:{ru:"Пулрумы: тихие бассейны, голубая вода и бесконечные помещения.",en:"The Poolrooms: quiet pools, blue water and endless rooms."},
- body:{ru:"Level 37 известен как Sublimity. Это комплекс помещений с бассейнами и водой. Архитектура создаёт ощущение бесконечного пространства, а повторяющиеся коридоры и залы формируют характерную лиминальную атмосферу.",en:"Level 37 is known as Sublimity. It is a complex of rooms with pools and water. Its architecture creates a sense of endless space, while repeating corridors and halls create a distinctive liminal atmosphere."},
- survival:{ru:"Класс 1. Визуально спокойный уровень, но его структура может быть запутанной.",en:"Class 1. Visually calm, but its structure can be confusing."},
- images:["photo-1576013551627-0cc20b96c2a7","photo-1572331165267-854da2b10ccc","photo-1560090995-01632a28895b"]
-},
-{
- id:"94",name:"Level 94",classNum:2,risk:"danger",
- desc:{ru:"Сказочное пространство с домами, холмами и необычной атмосферой.",en:"A fairy-tale space with houses, hills and an unusual atmosphere."},
- body:{ru:"Level 94 известен необычной визуальной эстетикой. В описаниях встречаются элементы сказочного мира, дома и природные пространства. Уровень выглядит почти мультяшным, но его обстановка не всегда безопасна.",en:"Level 94 is known for its unusual visual aesthetic. Descriptions include fairy-tale elements, houses and natural spaces. The level looks almost cartoon-like, but its environment is not always safe."},
- survival:{ru:"Класс 2. Уровень требует осторожности. Сверяй детали с актуальной статьёй.",en:"Class 2. Caution is required. Check details against the current article."},
- images:["photo-1470252649378-9c29740c9fa8","photo-1500530855697-b586d89ba3ee","photo-1500382017468-9049fed747ef"]
-},
-{
- id:"404",name:"Level 404",classNum:0,risk:"unknown",
- desc:{ru:"Странная цифровая запись, напоминающая ошибку системы.",en:"A strange digital entry resembling a system error."},
- body:{ru:"В каталоге Level 404 отмечен как специальная запись. Номер отсылает к известной веб-ошибке, однако содержание уровня зависит от конкретной версии Backrooms Wiki.",en:"In this catalogue, Level 404 is marked as a special entry. Its number references the familiar web error, but the level's content depends on the specific Backrooms Wiki version."},
- survival:{ru:"Класс неизвестен. Содержание зависит от выбранного канона.",en:"Class unknown. Content depends on the chosen canon."},
- images:["photo-1519608487953-e999c86e7455","photo-1518005020951-eccb494ad742","photo-1487958449943-2429e8be8625"]
-},
-{
- id:"3999",name:"Level 3999",classNum:0,risk:"unknown",
- desc:{ru:"Особая архивная запись с нестандартной структурой и описанием.",en:"A special archive entry with an unusual structure and description."},
- body:{ru:"Level 3999 — известный специальный номер в Backrooms Wiki. Эта карточка содержит краткую архивную запись; для полного изучения необходимо открыть оригинальную статью.",en:"Level 3999 is a notable special entry in the Backrooms Wiki. This card contains a brief archive entry; open the original article for a full account."},
- survival:{ru:"Класс не указан в этой краткой карточке. Изучи первоисточник.",en:"Class not specified in this short entry. Consult the original source."},
- images:["photo-1519608487953-e999c86e7455","photo-1511818966892-d7d671e672a2","photo-1500530855697-b586d89ba3ee"]
+ id:!0,name:"Level !",ru:"Уровень !",
+ risk:5,className:"Class 5",category:"danger",
+ title:"Run For Your Life!",
+ desc:"Длинный красный коридор, напоминающий бесконечную больничную или техническую зону.",
+ about:"Уровень ! — известный уровень с красными стенами и длинным коридором. Он отличается напряжённой атмосферой и необычной структурой.",
+ conditions:"Красное освещение, длинные коридоры и повторяющиеся двери.",
+ danger:"Экстремальная архивная оценка — 5 из 5.",
+ images:[
+  "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=85"
+ ],
+ captions:["Тёмный коридор","Архитектурный референс","Закрытое пространство"],
+ source:"https://backrooms-wiki.wikidot.com/level-! "
 }
 ];
 
-const COLORS={
-  0:"#929b8c",
-  1:"#83b88a",
-  2:"#b1bd79",
-  3:"#d5b568",
-  4:"#d78b5f",
-  5:"#d87568"
-};
+const riskColors=["#83a77b","#a5b16d","#d4bd70","#d18c56","#c66c58","#c96c61"];
+let currentFilter="all";
+let english=false;
+let favorites=JSON.parse(localStorage.getItem("backrooms-favorites")||"[]");
+let currentLevel=null;
 
-const TEXT={
- ru:{
-  intro:"База данных обнаруженных уровней, отчётов и лиминальных пространств. Изучай неизвестные территории и их особенности.",
-  levels:"Уровней",safe:"Безопасных",danger:"Опасных",
-  catalog:"Каталог уровней",all:"Все",safeFilter:"Безопасные",
-  dangerFilter:"Опасные",unknown:"Неизвестные",
-  search:"Поиск уровня...",back:"← Назад к архиву",
-  description:"Описание",survival:"Классификация и безопасность",
-  gallery:"ФОТОАРХИВ / VISUAL REFERENCES",
-  source:"ПЕРВОИСТОЧНИК",dangerLabel:"ОПАСНОСТЬ",
-  safeLabel:"Безопасный",dangerStatus:"Опасный",
-  unknownStatus:"Неизвестный",empty:"По этому запросу ничего не найдено."
- },
- en:{
-  intro:"Database of discovered levels, reports and liminal spaces. Explore unknown territories and their features.",
-  levels:"Levels",safe:"Safe",danger:"Dangerous",
-  catalog:"Level catalogue",all:"All",safeFilter:"Safe",
-  dangerFilter:"Dangerous",unknown:"Unknown",
-  search:"Search levels...",back:"← Back to archive",
-  description:"Description",survival:"Classification and safety",
-  gallery:"PHOTO ARCHIVE / VISUAL REFERENCES",
-  source:"ORIGINAL SOURCE",dangerLabel:"DANGER",
-  safeLabel:"Safe",dangerStatus:"Dangerous",
-  unknownStatus:"Unknown",empty:"No results found."
- }
-};
-
-let lang="ru";
-let filter="all";
-let currentId=null;
-
-const $=id=>document.getElementById(id);
-const word=key=>TEXT[lang][key];
-
-function levelStatus(l){
- if(l.risk==="safe")return word("safeLabel");
- if(l.risk==="danger")return word("dangerStatus");
- return word("unknownStatus");
+function getRiskText(r){
+ const ru=["Минимальный риск","Низкий риск","Умеренный риск","Высокий риск","Критический риск","Экстремальный риск"];
+ const en=["Minimal risk","Low risk","Moderate risk","High risk","Critical risk","Extreme risk"];
+ return (english?en:ru)[r];
 }
 
-function dangerBar(l){
- const n=l.classNum;
- const color=COLORS[n]||COLORS[0];
- return `
- <div class="danger-bar">
-  <span class="danger-label">${word("dangerLabel")}</span>
-  <div class="danger-track">
-   ${[1,2,3,4,5].map(i=>`
-    <div class="danger-seg ${i<=n?"on":""}" style="--seg:${color}"></div>
-   `).join("")}
-  </div>
-  <span class="danger-class" style="--seg:${color}">
-   ${n===0?"UNKNOWN":"CLASS "+n}
-  </span>
+function getName(l){return english?l.name:l.ru}
+
+function scaleHTML(r){
+ return `<div class="mini-scale" style="--risk:${riskColors[r]}">
+ ${[0,1,2,3,4,5].map(i=>`<i class="${i<=r?'filled':''}" style="${i<=r?'background:'+riskColors[r]:''}"></i>`).join("")}
  </div>`;
 }
 
-function renderStats(){
- $("statLevels").textContent=LEVELS.length;
- $("statSafe").textContent=LEVELS.filter(l=>l.risk==="safe").length;
- $("statDanger").textContent=LEVELS.filter(l=>l.risk==="danger").length;
- $("statLevelsLabel").textContent=word("levels");
- $("statSafeLabel").textContent=word("safe");
- $("statDangerLabel").textContent=word("danger");
- $("catalogCount").textContent=LEVELS.length+" RECORDS";
+function photoError(img){
+ img.onerror=null;
+ img.style.opacity=".15";
+ img.alt="Изображение временно недоступно";
 }
 
-function renderFilters(){
- const options=[
-  ["all",word("all")],
-  ["safe",word("safeFilter")],
-  ["danger",word("dangerFilter")],
-  ["unknown",word("unknown")]
- ];
- $("filters").innerHTML=options.map(([id,label])=>`
-  <button class="chip ${filter===id?"active":""}" data-filter="${id}">
-   ${label}
-  </button>
- `).join("");
-
- $("filters").querySelectorAll("button").forEach(button=>{
-  button.onclick=()=>{
-   filter=button.dataset.filter;
-   renderFilters();
-   renderGrid();
-  };
- });
-}
-
-function renderGrid(){
- const query=$("search").value.toLowerCase().trim();
-
- const results=LEVELS.filter(l=>{
-  const matchesFilter=filter==="all"||l.risk===filter;
-  const haystack=[
-   l.id,l.name,l.desc.ru,l.desc.en,l.body.ru,l.body.en
-  ].join(" ").toLowerCase();
-  return matchesFilter&&haystack.includes(query);
+function render(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const view=document.getElementById("view").value;
+ let list=levels.filter(l=>{
+  const hay=[l.name,l.ru,l.title,l.desc,l.conditions].join(" ").toLowerCase();
+  const searchOK=hay.includes(q);
+  const filterOK=
+   currentFilter==="all"||
+   (currentFilter==="safe"&&l.risk<=1)||
+   (currentFilter==="medium"&&l.risk>=2&&l.risk<=3)||
+   (currentFilter==="danger"&&l.risk>=4)||
+   (currentFilter==="fav"&&favorites.includes(l.id));
+  const viewOK=view==="all"||(view==="fav"&&favorites.includes(l.id));
+  return searchOK&&filterOK&&viewOK;
  });
 
- if(!results.length){
-  $("levels").innerHTML=`<div class="empty">${word("empty")}</div>`;
-  return;
+ const sort=document.getElementById("sort").value;
+ if(sort==="danger")list.sort((a,b)=>b.risk-a.risk);
+ if(sort==="number")list.sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
+ if(sort==="name")list.sort((a,b)=>getName(a).localeCompare(getName(b)));
+
+ const root=document.getElementById("levels");
+ root.innerHTML="";
+
+ if(!list.length){
+  root.innerHTML=`<div class="empty">${english?"No matching records found.":"Ничего не найдено. Попробуй изменить запрос или фильтр."}</div>`;
+ }else{
+  list.forEach(l=>{
+   const card=document.createElement("article");
+   card.className="card";
+   const img=l.images[0];
+   card.innerHTML=`
+    <div class="card-image">
+     <img src="${img}" alt="${getName(l)}" loading="lazy" onerror="photoError(this)">
+     <span class="card-id">#${l.id}</span>
+     <button class="favorite ${favorites.includes(l.id)?"on":""}" aria-label="Избранное" onclick="toggleFavorite(event,${JSON.stringify(l.id)})">${favorites.includes(l.id)?"♥":"♡"}</button>
+    </div>
+    <div class="card-body">
+     <div class="card-top">
+      <span class="risk-label r${l.risk}">${getRiskText(l.risk)}</span>
+      <span class="risk-label">RISK ${l.risk}/5</span>
+     </div>
+     <h3>${getName(l)}</h3>
+     <p>${l.desc}</p>
+     ${scaleHTML(l.risk)}
+     <div class="card-bottom">
+      <span>${l.className}</span>
+      <span>${english?"OPEN FILE":"ОТКРЫТЬ ДЕЛО"} →</span>
+     </div>
+    </div>`;
+   card.addEventListener("click",()=>openLevel(l.id));
+   root.appendChild(card);
+  });
  }
 
- $("levels").innerHTML=results.map(l=>`
-  <article class="card" tabindex="0" role="button" data-id="${l.id}">
-   <div class="card-image">
-    <img src="${photo(l.images[0])}" alt="${l.name}" loading="lazy">
-    <div class="card-number">${l.name}</div>
-   </div>
-   <div class="card-body">
-    <div class="card-name">${levelStatus(l)}</div>
-    <p class="card-desc">${l.desc[lang]}</p>
-    <div class="card-bottom">${dangerBar(l)}</div>
-   </div>
-  </article>
- `).join("");
-
- $("levels").querySelectorAll(".card").forEach(card=>{
-  const open=()=>openLevel(card.dataset.id,true);
-  card.onclick=open;
-  card.onkeydown=e=>{
-   if(e.key==="Enter"||e.key===" "){
-    e.preventDefault();open();
-   }
-  };
- });
+ document.getElementById("resultCount").textContent=list.length+" RECORDS";
+ document.getElementById("statLevels").textContent=levels.length;
+ document.getElementById("statSafe").textContent=levels.filter(l=>l.risk<=1).length;
+ document.getElementById("statFav").textContent=favorites.length;
+ document.getElementById("levelCountMeta").textContent=levels.length+" RECORDS";
 }
 
-function openLevel(id,push=true){
- const l=LEVELS.find(x=>x.id===String(id));
+function setFilter(f,btn){
+ currentFilter=f;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+
+function toggleFavorite(e,id){
+ e.stopPropagation();
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ localStorage.setItem("backrooms-favorites",JSON.stringify(favorites));
+ render();
+}
+
+function openLevel(id){
+ const l=levels.find(x=>x.id===id);
  if(!l)return;
+ currentLevel=id;
+ document.getElementById("home").style.display="none";
+ const detail=document.getElementById("detail");
+ detail.style.display="block";
 
- currentId=l.id;
- $("hero").style.display="none";
- $("catalogTitle").style.display="none";
- $("controls").style.display="none";
- $("levels").style.display="none";
- $("article").style.display="block";
- $("back").textContent=word("back");
+ const title=english?l.title:l.title;
+ const about=english?l.about:l.about;
+ const conditions=english?l.conditions:l.conditions;
+ const captions=english?l.captions:l.captions;
 
- const color=COLORS[l.classNum]||COLORS[0];
-
- $("articleContent").innerHTML=`
-  <div class="article-top">
-   <div class="article-kicker">M.E.G. DATABASE / LEVEL RECORD</div>
-   <h1 class="article-title">${l.name}</h1>
-   <div class="article-meta">
-    <span class="badge" style="color:${color};border-color:${color}">
-     ${l.classNum===0?"UNKNOWN":"CLASS "+l.classNum}
-    </span>
-    <span class="badge">${levelStatus(l)}</span>
-    <span class="badge">ID: ${l.id}</span>
+ document.getElementById("detailContent").innerHTML=`
+  <div class="detail-hero">
+   <img src="${l.images[0]}" alt="" onerror="photoError(this)">
+   <div class="detail-title">
+    <div class="eyebrow">ARCHIVE RECORD / ${String(l.id).toUpperCase()}</div>
+    <h1>${getName(l)}</h1>
+    <div style="color:var(--gold);font:12px 'IBM Plex Mono',monospace">${title}</div>
+    <p>${l.desc}</p>
    </div>
-   <p class="article-intro">${l.desc[lang]}</p>
   </div>
 
-  <div class="section-heading">${word("gallery")}</div>
-  <div class="gallery">
-   ${l.images.map((img,i)=>`
-    <button data-photo="${photo(img)}" data-alt="${l.name} — ${i+1}">
-     <img src="${photo(img)}" alt="${l.name}, photo ${i+1}" loading="lazy">
+  <div class="detail-layout">
+   <div class="detail-main">
+    <h2>${english?"Description":"Описание"}</h2>
+    <p>${about}</p>
+    <h2 style="margin-top:26px">${english?"Environment":"Особенности пространства"}</h2>
+    <p>${conditions}</p>
+    <h2 style="margin-top:26px">${english?"Photo archive":"Фотоархив"}</h2>
+    <div class="gallery">
+     ${l.images.map((src,i)=>`
+      <figure>
+       <img src="${src}" alt="${getName(l)} — ${i+1}" loading="lazy"
+        onclick="openLightbox('${src.replace(/'/g,"%27")}')"
+        onerror="photoError(this)">
+       <figcaption>${captions[i]||"Reference image"}</figcaption>
+      </figure>`).join("")}
+    </div>
+    <a class="source-link" href="${l.source}" target="_blank" rel="noopener">${english?"OPEN WIKIDOT SOURCE ↗":"ОТКРЫТЬ ИСТОЧНИК WIKIDOT ↗"}</a>
+   </div>
+
+   <aside class="detail-side">
+    <h3>${english?"FILE INFORMATION":"ИНФОРМАЦИЯ О ЗАПИСИ"}</h3>
+    <div class="info-line"><span>${english?"Level":"Уровень"}</span><span>${l.name}</span></div>
+    <div class="info-line"><span>${english?"Title":"Название"}</span><span>${l.title}</span></div>
+    <div class="info-line"><span>${english?"Classification":"Классификация"}</span><span>${l.className}</span></div>
+    <div class="info-line"><span>${english?"Risk index":"Индекс риска"}</span><span>${l.risk}/5</span></div>
+    <div class="info-line"><span>${english?"Risk":"Опасность"}</span><span style="color:${riskColors[l.risk]}">${getRiskText(l.risk)}</span></div>
+    <div class="detail-scale">
+     <h3>${english?"RISK SCALE":"ШКАЛА ОПАСНОСТИ"}</h3>
+     ${scaleHTML(l.risk)}
+    </div>
+    <p style="font-size:10px;color:var(--muted);line-height:1.7;margin-top:18px">
+     ${english?"Archive risk index is an editorial comparison, not an official Wikidot classification.":"Индекс риска — редакционная оценка архива для сравнения. Это не официальная классификация Wikidot."}
+    </p>
+    <button class="small-btn" style="width:100%;margin-top:10px" onclick="toggleFavoriteFromDetail(${JSON.stringify(l.id)})">
+     ${favorites.includes(l.id)?"♥ "+(english?"Saved":"В избранном"):"♡ "+(english?"Add to favorites":"В избранное")}
     </button>
-   `).join("")}
-  </div>
-
-  <div class="info-box">
-   <h3>${word("description")}</h3>
-   <p>${l.body[lang]}</p>
-  </div>
-
-  <div class="info-box">
-   <h3>${word("survival")}</h3>
-   <p>${l.survival[lang]}</p>
-   <div style="margin-top:18px">${dangerBar(l)}</div>
-  </div>
-
-  <div class="article-source">
-   ${word("source")}: 
-   <a href="https://backrooms-wiki.wikidot.com/level-${l.id}"
-      target="_blank" rel="noopener noreferrer">
-      BACKROOMS WIKI ↗
-   </a>
-   <p style="margin-top:10px">
-    Фотографии — визуальные референсы, не официальные изображения уровней.
-   </p>
+   </aside>
   </div>
  `;
 
- $("articleContent").querySelectorAll("[data-photo]").forEach(button=>{
-  button.onclick=()=>{
-   $("lightboxImg").src=button.dataset.photo;
-   $("lightboxImg").alt=button.dataset.alt;
-   $("lightbox").classList.add("open");
-  };
+ history.pushState({level:id},"","#level-"+id);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleFavoriteFromDetail(id){
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ localStorage.setItem("backrooms-favorites",JSON.stringify(favorites));
+ openLevel(id);
+ render();
+}
+
+function goHome(){
+ document.getElementById("detail").style.display="none";
+ document.getElementById("home").style.display="block";
+ currentLevel=null;
+ history.pushState({},"","#archive");
+ window.scrollTo({top:0,behavior:"smooth"});
+ render();
+}
+
+function randomLevel(){
+ const l=levels[Math.floor(Math.random()*levels.length)];
+ openLevel(l.id);
+}
+
+function openLightbox(src){
+ const box=document.getElementById("lightbox");
+ document.getElementById("lightboxImg").src=src;
+ box.classList.add("open");
+}
+function closeLightbox(){
+ document.getElementById("lightbox").classList.remove("open");
+ document.getElementById("lightboxImg").src="";
+}
+
+function toggleLanguage(){
+ english=!english;
+ document.documentElement.lang=english?"en":"ru";
+ document.getElementById("langBtn").textContent=english?"RU":"EN";
+ document.getElementById("heroTitle").innerHTML=english?"BACKROOMS<br>ARCHIVE":"BACKROOMS<br>АРХИВ";
+ document.getElementById("heroText").textContent=english?
+  "An independent archive of the Backrooms. Explore levels, compare survival conditions and document the unknown.":
+  "Независимый архив закулисья реальности. Изучай уровни, сравнивай условия выживания, просматривай материалы экспедиций и документируй неизвестное.";
+ document.getElementById("statLevelsLabel").textContent=english?"LEVELS IN ARCHIVE":"УРОВНЕЙ В АРХИВЕ";
+ document.getElementById("statSafeLabel").textContent=english?"LOW RISK LEVELS":"ОТНОСИТЕЛЬНО БЕЗОПАСНЫХ";
+ document.getElementById("statFavLabel").textContent=english?"FAVORITES":"В ИЗБРАННОМ";
+ document.getElementById("catalogTitle").textContent=english?"Level catalogue":"Каталог уровней";
+ document.getElementById("backText").textContent=english?"Back to archive":"Назад к архиву";
+ document.getElementById("scaleTitle").textContent=english?"RISK SCALE / ARCHIVE RISK INDEX":"ШКАЛА ОПАСНОСТИ / ARCHIVE RISK INDEX";
+ document.getElementById("scaleNote").textContent=english?"0 — minimal · 5 — extreme":"0 — минимальный риск · 5 — критический";
+ document.getElementById("search").placeholder=english?"Search level, number or description...":"Поиск уровня, номера или описания...";
+ document.querySelectorAll(".filter").forEach((b,i)=>{
+  b.textContent=english?
+   ["All levels","Safe","Medium risk","Dangerous","♡ Favorites"][i]:
+   ["Все уровни","Безопасные","Средняя опасность","Опасные","♡ Избранное"][i];
  });
-
- if(push){
-  history.pushState({level:l.id},"","#level-"+l.id);
- }
- window.scrollTo({top:0,behavior:"smooth"});
+ const sort=document.getElementById("sort");
+ sort.options[0].text=english?"By number":"По номеру";
+ sort.options[1].text=english?"By risk":"По опасности";
+ sort.options[2].text=english?"By name":"По названию";
+ const view=document.getElementById("view");
+ view.options[0].text=english?"All records":"Все записи";
+ view.options[1].text=english?"Favorites":"Избранное";
+ if(currentLevel!==null)openLevel(currentLevel);
+ render();
 }
-
-function home(push=true){
- currentId=null;
- $("article").style.display="none";
- $("hero").style.display="block";
- $("catalogTitle").style.display="flex";
- $("controls").style.display="flex";
- $("levels").style.display="grid";
-
- if(push&&location.hash){
-  history.pushState({},"",location.pathname+location.search);
- }
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function setLanguage(){
- $("lang").textContent=lang==="ru"?"EN":"RU";
- $("heroTitle").innerHTML=lang==="ru"
-  ?"Архив <em>Закулисья</em>"
-  :"The <em>Backrooms</em> Archive";
- $("heroDesc").textContent=word("intro");
- $("catalogTitle").querySelector("h2").textContent=word("catalog");
- $("search").placeholder=word("search");
- renderStats();
- renderFilters();
- renderGrid();
-
- if(currentId){
-  openLevel(currentId,false);
- }
-}
-
-$("lang").onclick=()=>{
- lang=lang==="ru"?"en":"ru";
- setLanguage();
-};
-
-$("search").addEventListener("input",renderGrid);
-
-$("back").onclick=()=>home(true);
-
-$("lightboxClose").onclick=()=>{
- $("lightbox").classList.remove("open");
-};
-
-$("lightbox").onclick=e=>{
- if(e.target===$("lightbox")){
-  $("lightbox").classList.remove("open");
- }
-};
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  $("lightbox").classList.remove("open");
- }
-});
 
 window.addEventListener("popstate",()=>{
- const match=location.hash.match(/^#level-(.+)$/);
- if(match)openLevel(match[1],false);
- else home(false);
+ document.getElementById("detail").style.display="none";
+ document.getElementById("home").style.display="block";
+ currentLevel=null;
+ render();
 });
 
-setLanguage();
+window.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeLightbox();
+});
 
-if(location.hash.startsWith("#level-")){
- const id=location.hash.replace("#level-","");
- openLevel(id,false);
-}
+render();
 </script>
 </body>
 </html>
