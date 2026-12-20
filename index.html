@@ -1,91 +1,319 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101918">
-<title>BACKROOMS EXPLORER</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACKROOMS EXPLORER 2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1413;--panel:#172321;--panel2:#202e2a;--line:#354740;--ink:#e7e9df;--muted:#aab7aa;--gold:#d8b779;--mint:#a9c8b0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}
-header{position:sticky;top:0;z-index:10;background:#101a19ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.head{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:1.5px;font-size:15px}.brand i{font-style:normal;color:var(--gold)}.live{margin-left:auto;color:var(--mint);font:10px ui-monospace,monospace;letter-spacing:1px}.live:before{content:"";display:inline-block;width:7px;height:7px;background:#8fc49a;border-radius:50%;margin-right:7px}.lang{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px}
-.wrap{max-width:1100px;margin:auto;padding:0 18px}.hero{padding:27px 0 18px}.heroimg{min-height:290px;border:1px solid #536050;border-radius:13px;overflow:hidden;position:relative;display:flex;align-items:end;padding:25px;background:linear-gradient(90deg,#090f0edb,#090f0e2b),linear-gradient(0deg,#080d0dd9,transparent 65%),repeating-linear-gradient(90deg,#817e50 0 3px,#aaa16c 3px 8px,#777348 8px 11px)}.heroimg:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 55px,#ffffff08 56px 57px)}.heroText{position:relative;max-width:650px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:2px;color:var(--gold)}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-1.5px;margin:9px 0}.hero p{color:#d5dbd0;max-width:570px;margin:0}.statsline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.statbox{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 13px}.statbox b{display:block;color:var(--gold);font:18px ui-monospace,monospace}.statbox small{font-size:10px;color:var(--muted)}
-main{padding:17px 0 55px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:15px}.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;border-radius:8px;white-space:nowrap;font-size:13px}.tab.active{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:inset 0 -2px var(--gold)}.search{display:block;width:min(270px,40%);background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:9px 11px;outline:none}.search:focus{border-color:var(--gold)}.sectiontitle{display:flex;align-items:end;justify-content:space-between;margin:9px 0 14px}.sectiontitle h2{margin:0;font-size:24px}.sectiontitle p{margin:2px 0 0;color:var(--muted);font-size:12px}.counter{font:11px ui-monospace,monospace;color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:border-color .15s,transform .15s}.card:active{transform:scale(.99)}.card:hover{border-color:#788d79}.art{height:105px;position:relative;overflow:hidden;background:linear-gradient(135deg,#59614b,#202c29)}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#172321,transparent 90%)}.art.level0{background:repeating-linear-gradient(90deg,#827d50 0 3px,#aaa16b 3px 8px,#777348 8px 11px)}.art.level1{background:linear-gradient(135deg,#1d3540,#617078 48%,#19252b)}.art.level2{background:repeating-linear-gradient(0deg,#252e2b 0 20px,#56615a 21px 23px)}.art.level3{background:linear-gradient(135deg,#222b2e,#796052 50%,#202827)}.art.level4{background:linear-gradient(135deg,#75836b,#2d453c 60%,#192a26)}.art.level5{background:linear-gradient(135deg,#403631,#a1835f 50%,#272a28)}.art.level11{background:linear-gradient(135deg,#9aa49a,#52685f 55%,#263b35)}.art.level37{background:linear-gradient(135deg,#b6b5a9,#5b7c7c 50%,#243c40)}.art.entity{background:radial-gradient(ellipse at 68% 42%,#596052,#1b2926 58%,#101817)}.art.object{background:linear-gradient(135deg,#788266,#283b30 55%,#17241f)}.art.report{background:repeating-linear-gradient(0deg,#2c3c35 0 2px,#1b2925 3px 6px)}.art span{position:absolute;z-index:1;left:13px;bottom:9px;color:#eee8d6;font:11px ui-monospace,monospace;letter-spacing:1px}.cardbody{padding:13px 14px 14px}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.tag{border:1px solid #43564a;border-radius:5px;padding:2px 7px;color:#b9cbb9;font:10px ui-monospace,monospace}
-.article{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:clamp(17px,3vw,30px)}.back{border:0;background:none;color:var(--gold);padding:0 0 16px}.article h2{font-size:clamp(27px,4vw,37px);line-height:1.12;margin:7px 0}.lead{font-size:16px;color:#cbd5c9}.article h3{color:var(--gold);font-size:17px;margin:24px 0 6px}.article p,.article li{color:#c4cec2}.article ul{padding-left:20px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:19px 0}.fact{background:#101a18;border:1px solid var(--line);border-radius:8px;padding:9px}.fact small{display:block;color:var(--muted);font-size:9px}.fact b{font-size:12px;color:var(--mint)}.paper{background:#e8e2d4;color:#292d28;border-radius:5px;padding:15px;margin-top:10px;font:12px/1.7 ui-monospace,monospace;box-shadow:3px 4px #070b0a88}.paper strong{color:#805b39}.notice{border-left:3px solid var(--gold);background:#26332d;padding:12px 14px;margin-top:22px;font-size:12px;color:#d5ddcf}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}footer{border-top:1px solid var(--line);padding:19px 0 30px;color:#8e9b90;font-size:11px}
-@media(max-width:680px){.head{padding:11px 13px}.live{display:none}.wrap{padding:0 13px}.hero{padding-top:18px}.heroimg{min-height:285px;padding:19px}.statsline{grid-template-columns:repeat(2,1fr)}.toolbar{display:block}.tabs{margin-bottom:10px}.search{width:100%}.grid{grid-template-columns:1fr}.art{height:105px}.sectiontitle h2{font-size:22px}.facts{gap:5px}.fact{padding:8px 6px}}
+:root{
+ --bg:#0b100f;--panel:#131b18;--panel2:#19231e;
+ --line:#2c3b32;--text:#e3e9df;--muted:#91a094;
+ --green:#a4c49b;--yellow:#d2c58a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif}
+header{background:#101714;border-bottom:1px solid var(--line);
+ padding:17px 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+button,input{font:inherit}
+button{cursor:pointer}
+.lang{background:var(--panel2);color:var(--text);
+ border:1px solid var(--line);padding:9px 14px;border-radius:5px}
+.hero{padding:55px 6% 40px;max-width:1250px;margin:auto}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px}
+.hero h1{font-size:clamp(34px,7vw,68px);margin:13px 0}
+.hero p{color:var(--muted);max-width:650px;line-height:1.7}
+.hero-image{height:290px;border-radius:8px;overflow:hidden;
+ border:1px solid var(--line);margin-top:25px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
+.hero-label{position:absolute;bottom:20px;left:22px;font-size:13px;
+ letter-spacing:2px;background:#0b100fbb;padding:10px 14px}
+main{max-width:1250px;margin:auto;padding:0 6% 60px}
+.toolbar{display:flex;gap:10px;margin:15px 0 25px;flex-wrap:wrap}
+#search{background:var(--panel);color:var(--text);border:1px solid var(--line);
+ padding:13px 15px;border-radius:5px;flex:1;min-width:190px}
+.section-title{font-size:21px;margin:25px 0 17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:7px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--green)}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.card-content{padding:16px}
+.code{font-size:11px;color:var(--green);letter-spacing:2px}
+.card h3{margin:8px 0;font-size:19px}
+.card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.tag{display:inline-block;margin-top:12px;font-size:10px;
+ padding:5px 8px;border:1px solid var(--line);color:var(--yellow)}
+#article{display:none}
+.back{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+ padding:10px 15px;border-radius:5px;margin:20px 0}
+.article-head{padding:25px 0}
+.article-head h2{font-size:clamp(30px,6vw,48px);margin:10px 0}
+.article-head p{color:var(--muted);line-height:1.7;max-width:800px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 35px}
+.gallery img{width:100%;height:210px;object-fit:cover;border-radius:6px;
+ border:1px solid var(--line);cursor:pointer}
+.article-section{background:var(--panel);border:1px solid var(--line);
+ border-radius:6px;padding:20px;margin:14px 0;line-height:1.75}
+.article-section h3{color:var(--green);margin-top:0}
+.source{color:var(--muted);font-size:12px;margin-top:25px}
+.source a{color:var(--green)}
+footer{border-top:1px solid var(--line);padding:25px 6%;
+ color:var(--muted);font-size:12px;text-align:center}
+.empty{color:var(--muted);padding:30px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){
+ .grid{grid-template-columns:1fr}
+ .card img{height:205px}
+ .gallery{grid-template-columns:1fr}
+ .gallery img{height:220px}
+ .hero{padding-top:35px}
+ .hero-image{height:220px}
+}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">BACKROOMS <i>EXPLORER</i></div><div class="live" id="live">АРХИВ ДОСТУПЕН</div><button class="lang" id="language" type="button">EN</button></div></header>
-<div class="wrap">
-<section class="hero"><div class="heroimg"><div class="heroText"><div class="eyebrow" data-ru="НЕЗАВИСИМЫЙ ИССЛЕДОВАТЕЛЬСКИЙ АРХИВ" data-en="INDEPENDENT RESEARCH ARCHIVE">НЕЗАВИСИМЫЙ ИССЛЕДОВАТЕЛЬСКИЙ АРХИВ</div><h1 data-ru="За пределами привычного." data-en="Beyond the familiar.">За пределами привычного.</h1><p data-ru="Собственная база знаний о Закулисье: уровни, сущности, предметы и полевые материалы. Собирай сведения. Проверяй факты. Не теряй ориентиры." data-en="An independent knowledge base about the Backrooms: levels, entities, objects and field records. Gather evidence. Check facts. Keep your bearings.">Собственная база знаний о Закулисье: уровни, сущности, предметы и полевые материалы. Собирай сведения. Проверяй факты. Не теряй ориентиры.</p></div></div>
-<div class="statsline"><div class="statbox"><b>08</b><small data-ru="УРОВНЕЙ" data-en="LEVELS">УРОВНЕЙ</small></div><div class="statbox"><b>04</b><small data-ru="СУЩНОСТИ" data-en="ENTITIES">СУЩНОСТИ</small></div><div class="statbox"><b>03</b><small data-ru="ПРЕДМЕТА" data-en="OBJECTS">ПРЕДМЕТА</small></div><div class="statbox"><b>03</b><small data-ru="ОТЧЁТА" data-en="REPORTS">ОТЧЁТА</small></div></div></section>
-<main><div class="toolbar"><nav class="tabs" aria-label="Разделы"><button class="tab active" data-section="levels" type="button">▦ <span data-ru="Уровни" data-en="Levels">Уровни</span></button><button class="tab" data-section="entities" type="button">◉ <span data-ru="Сущности" data-en="Entities">Сущности</span></button><button class="tab" data-section="objects" type="button">◇ <span data-ru="Предметы" data-en="Objects">Предметы</span></button><button class="tab" data-section="reports" type="button">▤ <span data-ru="Отчёты" data-en="Reports">Отчёты</span></button></nav><input id="search" class="search" type="search" placeholder="Поиск по архиву…" autocomplete="off"></div><div id="content" aria-live="polite"></div></main>
-</div>
-<footer><div class="wrap">BACKROOMS EXPLORER · независимый фанатский архив · Материалы и полевые записи — авторская художественная подача.</div></footer>
+
+<header>
+ <div class="logo">BACKROOMS <span>EXPLORER</span> <small>2.0</small></div>
+ <button class="lang" id="lang">EN</button>
+</header>
+
+<section class="hero" id="hero">
+ <div class="eyebrow" id="eyebrow">M.E.G. RESEARCH DATABASE // 2026</div>
+ <h1>BACKROOMS<br>EXPLORER</h1>
+ <p id="intro">Цифровой архив исследователей Закулисья. Уровни, отчёты, фотографии и обнаруженные аномалии.</p>
+ <div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Пустое офисное пространство">
+  <div class="hero-label">LEVEL 0 // THRESHOLD</div>
+ </div>
+</section>
+
+<main>
+ <section id="catalog">
+  <h2 class="section-title" id="catalogTitle">Каталог уровней</h2>
+  <div class="toolbar">
+   <input id="search" placeholder="Поиск уровня...">
+  </div>
+  <div class="grid" id="levels"></div>
+ </section>
+
+ <section id="article">
+  <button class="back" id="back">← Назад к каталогу</button>
+  <div id="articleContent"></div>
+ </section>
+</main>
+
+<footer>
+ BACKROOMS EXPLORER 2.0 · INDEPENDENT FAN PROJECT<br>
+ Not an official M.E.G. database. Images are loaded from external sources.
+</footer>
+
 <script>
-(function(){
-"use strict";
-const DB={
-levels:[
-["0","LEVEL 0","Лобби","The Lobby","Бесконечный лабиринт комнат с жёлтыми обоями, ковром и гудящими лампами.","Переменный","Сложно",["Level 0 — нестабильное пространство, которое чаще всего становится первой точкой попадания в Закулисье. Помещения похожи друг на друга, но точные повторения встречаются редко.","Главная опасность — потеря направления и постепенное истощение. Попытки идти по прямой не гарантируют возвращения к прежнему месту."],[["Среда","Стены обычно покрыты выцветшими жёлтыми обоями. На полу лежит влажный ковёр, а потолочные лампы издают ровный электрический гул. Иногда встречаются пустые комнаты, широкие залы и участки с необычно низким потолком."],["Рекомендации","Сохраняйте спокойствие, отмечайте пройденные участки и не полагайтесь только на память. Если встретили другого путешественника, заранее договоритесь о понятных сигналах и не разделяйтесь без необходимости."],["Заметка исследователя","Самая странная особенность Level 0 — ощущение знакомого места, которое невозможно вспомнить. Не путайте чувство узнавания с реальным ориентиром."]],"ФРАГМЕНТ ПОЛЕВОГО ЖУРНАЛА / L-0|«Гул не меняется. Я прошёл мимо одной и той же лампы трижды, но на потолке нет никаких отметок. Записал номер комнаты на бумаге. Через десять минут бумага была чистой».|Статус: источник не подтверждён."],
-["1","LEVEL 1","Обитаемая зона","Habitable Zone","Большие бетонные помещения, склады и коридоры с тусклым освещением.","Средний","Умеренно",["Level 1 заметно отличается от стартового уровня: здесь чаще встречаются складские пространства, бетонные стены и следы человеческого присутствия.","В некоторых секторах можно обнаружить припасы и временные стоянки. Однако одинаковая планировка не означает, что помещения соединены привычным образом."],[["Среда","Пространство напоминает огромный подземный склад. Встречаются колонны, погрузочные зоны, металлические двери и участки с протекающими трубами."],["Рекомендации","Проверяйте помещение прежде, чем устраивать стоянку. Не расходуйте найденные припасы без учёта запасов и отмечайте безопасные маршруты."],["Заметка исследователя","На Level 1 легче поверить, что ты нашёл выход. Проверяйте любые двери и переходы осторожно."]],"СВОДКА ПО СЕКТОРУ 1-B|Обнаружены следы недавнего лагеря: пустая упаковка, ткань и самодельная карта. Людей на месте не оказалось.|Вывод: сектор мог использоваться как временная стоянка."],
-["2","LEVEL 2","Трубопровод","Pipe Dreams","Длинные технические тоннели, трубы и жаркие механические помещения.","Высокий","Сложно",["Level 2 состоит из протяжённых технических коридоров. Здесь заметно жарче, чем на предыдущих уровнях, а шум оборудования может мешать ориентированию.","Маршруты нередко сужаются, а некоторые проходы заканчиваются тупиками или закрытыми техническими секциями."],[["Среда","Вдоль стен проходят трубы разного диаметра. Встречаются клапаны, металлические решётки, кабельные каналы и участки с повышенной влажностью."],["Рекомендации","Избегайте неисправного оборудования и не пытайтесь самостоятельно открывать неизвестные технические системы. Делайте перерывы в прохладных местах."],["Заметка исследователя","Записывайте не только повороты, но и характер звука. В этом месте шум иногда помогает понять, что за стеной есть другое помещение."]],"ТЕХНИЧЕСКАЯ ЗАПИСКА|Температура в восточном коридоре нестабильна. Источник тепла не установлен. Повторный осмотр отложен.|"],
-["3","LEVEL 3","Электрическая станция","Electrical Station","Сложная сеть комнат с электрооборудованием, кабелями и генераторами.","Высокий","Сложно",["Level 3 — разветвлённая техническая зона с множеством помещений, напоминающих машинные залы и служебные коридоры.","Основной риск связан с нестабильной инфраструктурой. Даже если оборудование выглядит выключенным, это не означает, что оно безопасно."],[["Среда","Металлические шкафы, кабельные лотки, панели управления и гулкие коридоры. Освещение может меняться от яркого до аварийного."],["Рекомендации","Не касайтесь проводов, панелей и неизвестных устройств. Держитесь обозначенных проходов и не исследуйте технические шахты в одиночку."],["Заметка исследователя","Звуки щелчков и коротких сигналов часто повторяются с одинаковым интервалом. Не каждое изменение звука означает приближение опасности."]],"ЖУРНАЛ ОБСЛУЖИВАНИЯ|Секция C: освещение восстановлено частично. Доступ к двум боковым помещениям закрыт до повторной проверки.|"],
-["4","LEVEL 4","Заброшенный офис","Abandoned Office","Тихие офисные помещения, коридоры и комнаты отдыха.","Низкий","Относительно легко",["Level 4 выглядит как пустой офисный комплекс. Здесь встречаются кабинеты, переговорные, кухни и длинные коридоры с окнами.","По сравнению с рядом других уровней это место считается более спокойным, хотя отсутствие очевидной угрозы не делает его полностью безопасным."],[["Среда","Офисная мебель, компьютеры без понятного подключения, кулеры, шкафы и большие окна. За окнами не всегда виден узнаваемый внешний мир."],["Рекомендации","Используйте помещения как временную точку отдыха, но сохраняйте запас воды и не оставляйте вещи без присмотра."],["Заметка исследователя","Тишина здесь обманчива: иногда слышны шаги из соседних кабинетов, хотя коридор остаётся пустым."]],"ЗАПИСЬ ИЗ БЛОКНОТА|«Нашли комнату отдыха. На столе лежали чистые листы и чашка. Впервые за долгое время место выглядело почти нормальным».|"],
-["5","LEVEL 5","Отель","Terror Hotel","Старомодный гостиничный интерьер с залами, номерами и длинными коридорами.","Средний","Умеренно",["Level 5 напоминает старый роскошный отель. Его пространство включает холлы, коридоры, лестницы и комнаты с мебелью из другой эпохи.","Внешняя респектабельность уровня не должна вводить в заблуждение: планировка может быть запутанной, а некоторые зоны отличаются друг от друга."],[["Среда","Тёмное дерево, ковровые дорожки, декоративные панели, приглушённый свет и старые предметы интерьера."],["Рекомендации","Запоминайте отличительные детали комнат. Не следуйте за голосами из закрытых помещений, если не можете установить их источник."],["Заметка исследователя","В холлах иногда слышна музыка, но найти работающий источник звука не удаётся."]],"ГОСТИНИЧНАЯ КАРТОЧКА|Номер: не указан / Гость: не зарегистрирован / Ключ найден на стойке регистрации. Назначение неизвестно.|"],
-["11","LEVEL 11","Бесконечный город","The Endless City","Городская среда с улицами, зданиями и привычной инфраструктурой.","Переменный","Умеренно",["Level 11 представляет собой обширную городскую среду. В ней можно встретить улицы, здания, магазины и другие элементы знакомого города.","Масштаб уровня затрудняет исследование: даже при наличии дорог и ориентиров невозможно гарантировать, что движение приведёт к нужному району."],[["Среда","Застройка разнообразна: от жилых домов до крупных общественных зданий. Улицы могут выглядеть обычными, но привычные городские закономерности работают не всегда."],["Рекомендации","Отмечайте места, где уже были, и не считайте знакомую вывеску доказательством того, что вы вернулись в прежний район."],["Заметка исследователя","Некоторые здания выглядят обжитыми, но внутри не обнаруживается ни одного человека."]],"КАРТА РАЙОНА / ФРАГМЕНТ|Три улицы нанесены на схему. После повторного обхода одна из них оказалась длиннее, чем при первом измерении.|"],
-["37","LEVEL 37","Вода и свет","Sublimity","Тихое пространство с бассейнами, голубой водой и пустыми залами.","Низкий","Относительно легко",["Level 37 известен спокойной атмосферой и архитектурой, напоминающей огромный водный комплекс. Пространство состоит из залов, бассейнов и переходов.","Несмотря на визуальное спокойствие, исследователям важно помнить о глубине воды, скользких поверхностях и сложности навигации."],[["Среда","Голубая вода, светлые плиточные поверхности, арки и помещения с отражениями. Звуки шагов и воды могут разноситься далеко."],["Рекомендации","Не заходите в незнакомые бассейны и держитесь сухих проходов. Следите за направлением движения и отмечайте лестницы."],["Заметка исследователя","Уровень кажется бесконечным, но некоторые помещения создают ощущение замкнутого пространства."]],"ПОЛЕВАЯ ЗАМЕТКА|«Вода была неподвижной. На поверхности отражались арки, которых не было за моей спиной».|"]
-],
-entities:[
-["smiler","ENTITY 03","Смайлер","Smiler","Сущность, которую обычно замечают по светящимся глазам и широкой улыбке в темноте.","Высокий","",["Смайлеры чаще всего описываются как фигуры, скрывающиеся в тёмных пространствах. Наблюдатели могут заметить только светящиеся глаза и очертания улыбки.","Из-за ограниченности наблюдений точный внешний вид сущности остаётся предметом споров."],[["Признаки","Характерный признак — пара светящихся точек и светлая линия, напоминающая улыбку. Обычно наблюдение происходит на расстоянии."],["Поведение","По полевым сообщениям, сущность предпочитает тёмные участки. Достоверных данных о её поведении недостаточно."],["Протокол","Не приближайтесь к неизвестной фигуре. Спокойно отступите в освещённую зону и сообщите о наблюдении."]]],
-["hounds","ENTITY 08","Гончие","Hounds","Четвероногие сущности с поведением, напоминающим поведение хищных животных.","Высокий","",["Гончих описывают как быстрых и непредсказуемых существ, которые могут передвигаться на четырёх конечностях. Их силуэты иногда путают с людьми, движущимися на четвереньках."],[["Признаки","Необычная походка, резкие движения и низкое положение корпуса."],["Поведение","Наблюдения указывают на территориальность и реакцию на движение или шум, но сведения различаются."],["Протокол","Не пытайтесь приблизиться ради фотографии. Увеличьте дистанцию и ищите безопасное помещение."]]],
-["facelings","ENTITY 09","Безликие","Facelings","Гуманоидные сущности без различимых черт лица.","Переменный","",["Безликие внешне напоминают людей, однако у них отсутствуют обычные черты лица. Некоторые ведут себя спокойно и могут находиться рядом с путешественниками."],[["Признаки","Человеческий силуэт и гладкая поверхность лица без глаз, носа и рта."],["Поведение","Поведение сильно различается. Не все встречи сопровождаются угрозой."],["Протокол","Сохраняйте дистанцию и оценивайте ситуацию по действиям сущности, а не только по внешности."]]],
-["partygoers","ENTITY 67","Partygoers","Partygoers","Опасные сущности, связанные с праздничной символикой и заманчивыми приглашениями.","Критический","",["Partygoers известны по сообщениям о ярких декорациях, праздничных помещениях и попытках заманить путешественников внутрь.","Данные о них часто поступают из неполных свидетельств, поэтому архив отделяет подтверждённые признаки от слухов."],[["Признаки","Праздничные украшения в неподходящем месте, странные приглашения и сообщения о жёлтых фигурах."],["Поведение","Считаются крайне опасными. Неизвестные приглашения и обещания безопасности нельзя принимать за достоверную информацию."],["Протокол","Не входите в подозрительные помещения и не следуйте за неизвестными существами."]]]
-],
-objects:[
-["almond","OBJECT 01","Миндальная вода","Almond Water","Один из наиболее известных ресурсов Закулисья; встречается в бутылках и других ёмкостях.","Обычно безопасно","",["Миндальная вода — распространённый предмет в сообществах исследователей. Её часто описывают как полезный запас для путешественников.","Не каждая найденная ёмкость обязательно содержит миндальную воду. Проверяйте маркировку и не употребляйте неизвестные жидкости."],[["Описание","Чаще всего выглядит как обычная питьевая вода в бутылке. В отдельных отчётах упоминаются необычные этикетки."],["Применение","Используется как питьевой запас, если происхождение ёмкости не вызывает сомнений."],["Заметка","Надпись на бутылке не является гарантией содержимого."]]],
-["lantern","OBJECT 06","Фонарик","Flashlight","Обычный источник света, особенно полезный в плохо освещённых помещениях.","Низкий","",["Фонарики помогают осматривать тёмные коридоры и отмечать ориентиры. Состояние батареи и надёжность устройства могут сильно различаться."],[["Описание","Встречаются простые ручные модели, аварийные фонари и устройства неизвестного происхождения."],["Применение","Используйте свет для осмотра пространства, не направляя его постоянно в глаза другим людям."],["Заметка","Не рассчитывайте на один источник света: фиксируйте остаток заряда и сохраняйте запасной вариант."]]],
-["key","OBJECT 12","Неизвестный ключ","Unidentified Key","Ключи встречаются в самых разных местах, но их назначение редко удаётся установить.","Неизвестно","",["В архивах описано множество ключей, найденных в коридорах, комнатах и возле дверей. Их внешний вид не позволяет надёжно определить назначение."],[["Описание","Металлический ключ без понятной маркировки. Форма и размер могут различаться."],["Применение","Не пытайтесь открывать им случайные двери: неизвестно, куда ведёт проход и безопасно ли помещение."],["Заметка","Фотография и описание места находки полезнее, чем поспешная попытка использовать предмет."]]]
-],
-reports:[
-["r17","FIELD REPORT 017","Повторяющийся коридор","The Repeating Corridor","Фрагмент отчёта о маршруте, который не удалось воспроизвести.","Непроверено","",["Группа из двух исследователей сообщила о коридоре, который, по их словам, повторялся после каждого поворота. Координаты и точная схема не сохранились.","Отчёт не подтверждён независимым наблюдением. Он включён в архив как пример неполных полевых данных."],[["Обстоятельства","Запись сделана после возвращения группы в безопасную зону. Время и точное местоположение не указаны."],["Наблюдения","На стенах якобы повторялись одинаковые таблички. Фотоматериалы отсутствуют."],["Оценка архива","Статус: неподтверждённое сообщение. Требуется независимая проверка."]]],
-["r22","FIELD REPORT 022","Свет за дверью","Light Behind the Door","Наблюдение необычного освещения в закрытом помещении.","Низкий","",["Исследователь отметил тонкую полосу света под закрытой дверью. После повторной проверки помещение оказалось пустым, а источник освещения установить не удалось."],[["Обстоятельства","Наблюдение произошло в офисном секторе. Дверь не открывали."],["Наблюдения","Свет исчез после того, как исследователь отошёл на несколько метров."],["Оценка архива","Возможны ошибки восприятия и отражение света из соседнего помещения."]]],
-["r31","FIELD REPORT 031","Тихий бассейн","The Silent Pool","Заметка о необычно тихом зале с водой.","Низкий","",["В отчёте описан зал с бассейном, в котором почти не было слышно эха. Исследователь отметил, что звук шагов исчезал сразу после соприкосновения с плиткой."],[["Обстоятельства","Запись сделана во время одиночного осмотра водного комплекса."],["Наблюдения","На поверхности воды не было заметного движения, несмотря на сквозняк."],["Оценка архива","Свидетельство единичное. Необычные акустические свойства не подтверждены измерениями."]]]
-]};
-const labels={levels:["Уровни","Levels"],entities:["Сущности","Entities"],objects:["Предметы","Objects"],reports:["Полевые отчёты","Field reports"]};
-const el=id=>document.getElementById(id);
-let section="levels",lang="ru",current=null;
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function title(x){return lang==="ru"?x[2]:x[3]}
-function desc(x){return x[4]}
-function setLanguage(){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-ru]").forEach(n=>n.textContent=n.dataset[lang]);
- el("language").textContent=lang==="ru"?"EN":"RU";
- el("live").textContent=lang==="ru"?"АРХИВ ДОСТУПЕН":"ARCHIVE ONLINE";
- el("search").placeholder=lang==="ru"?"Поиск по архиву…":"Search the archive…";
- render();
+const levels=[
+{
+id:"0",name:"Threshold",ru:"Порог",risk:"Класс 1 · Безопасный",
+desc:"Бесконечный лабиринт жёлтых комнат, ковров и гудящих ламп.",
+body:"Level 0 — первый известный уровень Закулисья. Он представляет собой нелинейную систему помещений, похожих на служебные коридоры и задние комнаты офисов. Комнаты часто выглядят одинаково, но их расположение может меняться. Надёжная карта уровня пока не создана.",
+survival:"Уровень считается относительно безопасным, однако изоляция, отсутствие ориентиров и сложность навигации делают его опасным для неподготовленных исследователей.",
+images:[
+"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-0"
+},
+{
+id:"1",name:"Habitable Zone",ru:"Обитаемая зона",risk:"Класс 1 · Обычно безопасный",
+desc:"Тёмные бетонные помещения, склады и бесконечные коридоры.",
+body:"Level 1 представляет собой огромный складской комплекс с бетонными стенами, промышленными лампами и многочисленными комнатами. Здесь встречаются открытые пространства, грузовые зоны и помещения с различными припасами.",
+survival:"Встречаются безопасные участки и места, где можно найти ресурсы. Однако исследователям следует сохранять осторожность.",
+images:[
+"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1581092335397-9fa3411f9aaa?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-1"
+},
+{
+id:"2",name:"Abandoned Utility Halls",ru:"Заброшенные технические коридоры",risk:"Класс 3 · Небезопасный",
+desc:"Тесные технические тоннели с трубами, проводами и горячим воздухом.",
+body:"Level 2 состоит из длинных технических коридоров. Здесь можно встретить трубы, кабели, вентиляционные системы и старое промышленное оборудование. Некоторые помещения отличаются высокой температурой.",
+survival:"Исследование требует осторожности. Тесные проходы и сложная планировка затрудняют перемещение.",
+images:[
+"https://backrooms-wiki.wdfiles.com/local--files/level-2/2first.jpg",
+"https://backrooms-wiki.wdfiles.com/local--files/level-2/2piping.jpg",
+"https://backrooms-wiki.wdfiles.com/local--files/level-2/2fluorescent.jpg"
+],source:"https://backrooms-wiki.wikidot.com/level-2"
+},
+{
+id:"3",name:"Electrical Station",ru:"Электрическая станция",risk:"Класс 4 · Опасный",
+desc:"Старая электростанция с кирпичными стенами, проводами и оборудованием.",
+body:"Level 3 — обширный промышленный комплекс. Его коридоры окружены кирпичными стенами, кабелями и электрическими устройствами. Внутри встречаются генераторные комнаты, мастерские и другие технические помещения.",
+survival:"Уровень считается опасным. Здесь зарегистрированы агрессивные сущности и сложные для исследования участки.",
+images:[
+"https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-3"
+},
+{
+id:"4",name:"Abandoned Office",ru:"Заброшенный офис",risk:"Класс 1 · Безопасный",
+desc:"Пустое офисное здание с окнами, комнатами и коридорами.",
+body:"Level 4 напоминает пустое офисное здание. Здесь можно обнаружить окна, кулеры с водой, торговые автоматы и отдельные комнаты. Большинство помещений практически лишено мебели.",
+survival:"На уровне относительно мало сущностей. Он считается одним из более спокойных мест Закулисья.",
+images:[
+"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-4"
+},
+{
+id:"5",name:"Terror Hotel",ru:"Отель ужаса",risk:"Класс 4 · Опасный",
+desc:"Старый роскошный отель с длинными коридорами и необычными комнатами.",
+body:"Level 5 напоминает большой старинный отель. В его архитектуре встречаются декоративные интерьеры, залы, коридоры и помещения с необычной планировкой. Исследователи отмечают странные звуки и необъяснимые явления.",
+survival:"Некоторые зоны могут быть опасными. Исследование требует осторожности и внимания к окружающей обстановке.",
+images:[
+"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-5"
+},
+{
+id:"6",name:"Lights Out",ru:"Выключенный свет",risk:"Класс 4 · Опасный",
+desc:"Почти полная темнота и помещения, в которых трудно ориентироваться.",
+body:"Level 6 известен практически полной темнотой. Окружающее пространство трудно изучать: привычные ориентиры отсутствуют, а звуки могут создавать ложное ощущение направления.",
+survival:"Из-за плохой видимости и неизвестной структуры уровень считается крайне неблагоприятным для исследования.",
+images:[
+"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1518005020951-ecc8e7b6e3d5?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-6"
+},
+{
+id:"7",name:"Thalassophobia",ru:"Талассофобия",risk:"Класс 4 · Опасный",
+desc:"Огромное водное пространство с неизвестной глубиной.",
+body:"Level 7 представляет собой пространство, связанное с океаном и затопленными помещениями. Исследователи описывают большие водные пространства и отдельные участки, напоминающие внутренние комнаты.",
+survival:"Из-за воды, глубины и ограниченного количества безопасных мест уровень представляет серьёзную опасность.",
+images:[
+"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-7"
+},
+{
+id:"8",name:"Cave System",ru:"Пещерная система",risk:"Класс 4 · Опасный",
+desc:"Запутанные природные тоннели и огромные подземные полости.",
+body:"Level 8 представляет собой большую систему пещер и подземных проходов. Здесь встречаются узкие тоннели, просторные полости и различные природные образования.",
+survival:"Передвижение затруднено из-за сложной структуры пещер и присутствия опасных сущностей.",
+images:[
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-8"
+},
+{
+id:"9",name:"Darkened Suburbs",ru:"Затемнённые пригороды",risk:"Класс 5 · Неизвестный",
+desc:"Ночной пригород с домами, улицами и отсутствием привычной жизни.",
+body:"Level 9 представляет собой бесконечный пригород, погружённый в ночь. Здесь есть дороги, дома, деревья и другие элементы обычного жилого района, однако всё пространство кажется пустым и неправильным.",
+survival:"Уровень опасен из-за неизвестных условий, сложной навигации и встречающихся сущностей.",
+images:[
+"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85"
+],source:"https://backrooms-wiki.wikidot.com/level-9"
 }
+];
+
+let english=false;
+const $=id=>document.getElementById(id);
+
 function render(){
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.section===section));
- const root=el("content");
- if(current){renderArticle(root,current);return;}
- const q=el("search").value.trim().toLocaleLowerCase();
- const records=DB[section].filter(x=>[x[1],x[2],x[3],x[4]].join(" ").toLocaleLowerCase().includes(q));
- root.innerHTML=`<div class="sectiontitle"><div><h2>${labels[section][lang==="ru"?0:1]}</h2><p>${lang==="ru"?"Материалы внутреннего архива · редакция 01":"Internal archive records · edition 01"}</p></div><div class="counter">${String(records.length).padStart(2,"0")} / ${String(DB[section].length).padStart(2,"0")} FILES</div></div><div class="grid">${records.map(x=>`<button class="card" type="button" data-id="${safe(x[0])}"><div class="art ${section==="levels"?"level"+safe(x[0]):section==="entities"?"entity":section==="objects"?"object":"report"}"><span>${safe(x[1])}</span></div><div class="cardbody"><h3>${safe(title(x))}</h3><p>${safe(desc(x))}</p><div class="tags"><span class="tag">${safe(x[5]||"—")}</span><span class="tag">${lang==="ru"?"ОТКРЫТЬ ДОСЬЕ":"OPEN FILE"}</span></div></div></button>`).join("")||`<div class="empty">${lang==="ru"?"Ничего не найдено. Измени запрос.":"No records found. Try another search."}</div>`}</div>`;
- root.querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{current=DB[section].find(x=>x[0]===b.dataset.id)||null;render();window.scrollTo({top:0,behavior:"smooth"});}));
+ const query=$("search").value.toLowerCase();
+ const filtered=levels.filter(l=>
+  (l.id+" "+l.name+" "+l.ru+" "+l.desc).toLowerCase().includes(query)
+ );
+ $("levels").innerHTML=filtered.map(l=>`
+  <article class="card" data-id="${l.id}">
+   <img src="${l.images[0]}" alt="${l.name}" loading="lazy"
+    onerror="this.style.opacity='.15'">
+   <div class="card-content">
+    <div class="code">LEVEL ${l.id.padStart(2,"0")}</div>
+    <h3>${english?l.name:l.ru}</h3>
+    <p>${l.desc}</p>
+    <span class="tag">${l.risk}</span>
+   </div>
+  </article>
+ `).join("")||'<div class="empty">Ничего не найдено.</div>';
+
+ document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("click",()=>openLevel(card.dataset.id));
+ });
 }
-function renderArticle(root,x){
- const category=labels[section][lang==="ru"?0:1].replace(/ы$/,"");
- root.innerHTML=`<article class="article"><button class="back" id="back" type="button">← ${lang==="ru"?"Назад в архив":"Back to archive"}</button><div class="eyebrow">${safe(x[1])} · ${lang==="ru"?"АРХИВНАЯ ЗАПИСЬ":"ARCHIVE RECORD"}</div><h2>${safe(title(x))}</h2><p class="lead">${safe(desc(x))}</p><div class="facts"><div class="fact"><small>${lang==="ru"?"КАТЕГОРИЯ":"CATEGORY"}</small><b>${safe(category)}</b></div><div class="fact"><small>${lang==="ru"?"ОЦЕНКА РИСКА":"RISK ASSESSMENT"}</small><b>${safe(x[5]||"—")}</b></div><div class="fact"><small>${lang==="ru"?"СТАТУС":"STATUS"}</small><b>${lang==="ru"?"В архиве":"Archived"}</b></div></div><h3>${lang==="ru"?"Обзор":"Overview"}</h3>${x[7].map(p=>`<p>${safe(p)}</p>`).join("")}${x[8].map(s=>`<h3>${safe(s[0])}</h3><p>${safe(s[1])}</p>`).join("")}${x[9]?`<h3>${lang==="ru"?"Материал из полевого журнала":"Field journal excerpt"}</h3><div class="paper"><strong>${safe(x[9].split("|")[0])}</strong><hr>${safe(x[9].split("|")[1]||"")}${x[9].split("|")[2]?`<hr>${safe(x[9].split("|")[2])}`:""}</div>`:""}<div class="notice">${lang==="ru"?"ПРИМЕЧАНИЕ АРХИВА: Это авторская справочная запись фанатского проекта. Полевые документы и заметки — художественные материалы, а не подтверждённые реальные свидетельства.":"ARCHIVE NOTE: This is an original reference entry for a fan project. Field documents and notes are fictional materials, not verified real-world evidence."}</div></article>`;
- el("back").addEventListener("click",()=>{current=null;render();});
+
+function openLevel(id){
+ const l=levels.find(x=>x.id===id);
+ if(!l)return;
+ $("hero").style.display="none";
+ $("catalog").style.display="none";
+ $("article").style.display="block";
+ $("articleContent").innerHTML=`
+  <div class="article-head">
+   <div class="code">M.E.G. DATABASE / LEVEL ${l.id.padStart(2,"0")}</div>
+   <h2>${english?l.name:l.ru}</h2>
+   <div class="tag">${l.risk}</div>
+   <p>${l.desc}</p>
+  </div>
+  <h3>PHOTO ARCHIVE / ФОТОАРХИВ</h3>
+  <div class="gallery">
+   ${l.images.map((img,i)=>`
+    <img src="${img}" alt="Level ${l.id}, photograph ${i+1}"
+     loading="lazy" onerror="this.style.opacity='.15'">
+   `).join("")}
+  </div>
+  <div class="article-section">
+   <h3>${english?"Description":"Описание"}</h3>
+   ${l.body}
+  </div>
+  <div class="article-section">
+   <h3>${english?"Survival information":"Информация о безопасности"}</h3>
+   ${l.survival}
+  </div>
+  <div class="source">
+   SOURCE / ИСТОЧНИК:
+   <a href="${l.source}" target="_blank" rel="noopener">Backrooms Wiki — Level ${l.id}</a>
+  </div>
+ `;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{section=b.dataset.section;current=null;el("search").value="";render();}));
-el("search").addEventListener("input",()=>{current=null;render();});
-el("language").addEventListener("click",()=>{lang=lang==="ru"?"en":"ru";setLanguage();});
+
+function home(){
+ $("article").style.display="none";
+ $("catalog").style.display="block";
+ $("hero").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("back").addEventListener("click",home);
+$("search").addEventListener("input",render);
+
+$("lang").addEventListener("click",()=>{
+ english=!english;
+ $("lang").textContent=english?"RU":"EN";
+ $("eyebrow").textContent=english?
+  "M.E.G. RESEARCH DATABASE // 2026":"M.E.G. RESEARCH DATABASE // 2026";
+ $("intro").textContent=english?
+  "Digital archive of Backrooms researchers. Levels, reports, photographs and discovered anomalies.":
+  "Цифровой архив исследователей Закулисья. Уровни, отчёты, фотографии и обнаруженные аномалии.";
+ $("catalogTitle").textContent=english?"Level directory":"Каталог уровней";
+ $("search").placeholder=english?"Search levels...":"Поиск уровня...";
+ $("back").textContent=english?"← Back to directory":"← Назад к каталогу";
+ render();
+});
+
 render();
-})();
 </script>
-</body></html>
+</body>
+</html>
