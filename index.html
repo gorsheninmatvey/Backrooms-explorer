@@ -1,0 +1,2334 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11130f">
+<meta name="description" content="Backrooms Explorer — интерактивная энциклопедия Backrooms">
+<title>Backrooms Explorer 3.0</title>
+
+<style>
+/* =====================================
+   BE 3.0 — DESIGN SYSTEM
+===================================== */
+
+:root{
+  color-scheme:dark;
+  --bg:#10130f;
+  --surface:#181d17;
+  --surface2:#20271e;
+  --surface3:#293126;
+  --border:#343e31;
+  --text:#e7eadf;
+  --muted:#9ba492;
+  --accent:#c4d69a;
+  --accent2:#8ca36c;
+  --danger:#d77e72;
+  --warning:#d4b77a;
+  --radius:13px;
+  --shadow:0 12px 40px #0005;
+  --max:1450px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+  font-size:14px;line-height:1.55;
+}
+button,input,textarea,select{font:inherit}
+button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+img{max-width:100%}
+a{color:var(--accent)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+
+/* HEADER */
+
+.header{
+  position:sticky;top:0;z-index:30;
+  background:#10130ff2;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(18px);
+}
+.header-inner{
+  max-width:var(--max);margin:auto;
+  min-height:66px;padding:10px 22px;
+  display:flex;align-items:center;gap:22px;
+}
+.brand{
+  display:flex;align-items:center;gap:9px;
+  font-weight:900;letter-spacing:-.7px;
+  font-size:19px;white-space:nowrap;
+}
+.brand-mark{
+  width:31px;height:31px;border:1px solid var(--accent2);
+  border-radius:8px;display:grid;place-items:center;
+  color:var(--accent);font-size:16px;
+}
+.brand span{color:var(--accent)}
+.nav{
+  display:flex;align-items:center;gap:4px;
+  flex:1;overflow-x:auto;scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  flex-shrink:0;background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);padding:9px 11px;
+  border-radius:8px;white-space:nowrap;
+}
+.nav button:hover,.nav button.active{
+  background:var(--surface2);
+  color:var(--text);border-color:var(--border);
+}
+.header-actions{display:flex;gap:7px;align-items:center}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;padding:10px 14px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface2);
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--accent2);background:var(--surface3)}
+.btn-primary{
+  color:#182015;background:var(--accent);
+  border-color:var(--accent);font-weight:750;
+}
+.btn-primary:hover{background:#d2e3a8}
+.btn-danger{color:var(--danger)}
+.btn-small{padding:6px 9px;font-size:12px}
+.btn-icon{width:38px;height:38px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* LAYOUT */
+
+.container{
+  max-width:var(--max);margin:auto;
+  padding:25px 22px 75px;min-height:75vh;
+}
+.page{animation:pageIn .2s ease}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-title{
+  font-size:29px;letter-spacing:-.7px;
+  margin:0 0 7px;
+}
+.page-description{color:var(--muted);margin:0 0 23px}
+.section{margin-top:32px}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-bottom:15px;
+}
+.section-head h2{font-size:20px;margin:0}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:19px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
+  gap:15px;
+}
+.grid-2{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+/* HERO */
+
+.hero{
+  min-height:335px;position:relative;overflow:hidden;
+  border:1px solid var(--border);border-radius:17px;
+  padding:clamp(24px,5vw,55px);
+  display:flex;flex-direction:column;justify-content:center;
+  background:
+    linear-gradient(90deg,#10130ff5 0%,#10130fc9 55%,#10130f55),
+    radial-gradient(ellipse at 75% 30%,#596b3c 0%,transparent 55%),
+    linear-gradient(130deg,#303a28,#131911);
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"";position:absolute;right:9%;top:10%;
+  width:220px;height:220px;border-radius:50%;
+  border:1px solid #d2e3a822;
+  box-shadow:0 0 90px #b6d28c12,inset 0 0 70px #b6d28c0c;
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  font-size:11px;letter-spacing:3px;
+  color:var(--accent);text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(37px,6vw,67px);
+  line-height:1.05;letter-spacing:-2px;
+  margin:17px 0 12px;
+}
+.hero p{max-width:620px;color:#c0c9b8;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+
+/* CARDS */
+
+.card{
+  overflow:hidden;background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;transition:.18s;
+}
+.card:hover{transform:translateY(-3px);border-color:#71845c}
+.card-media{
+  position:relative;height:155px;
+  background:var(--surface3);overflow:hidden;
+}
+.card-media img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform .35s;
+}
+.card:hover .card-media img{transform:scale(1.035)}
+.card-media .image-fallback{
+  position:absolute;inset:0;display:grid;
+  place-items:center;color:var(--accent2);
+  font-size:30px;background:
+  radial-gradient(circle at center,#3b4930,#20271e 70%);
+}
+.card-body{padding:15px}
+.card h3{margin:8px 0 5px;font-size:16px}
+.card p{color:var(--muted);font-size:12px;line-height:1.65}
+.card-meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:4px 8px;border-radius:5px;
+  background:var(--surface3);color:var(--accent);
+  font-size:10px;font-weight:650;
+}
+.tag-danger{color:var(--danger)}
+.tag-warning{color:var(--warning)}
+
+/* FORMS */
+
+.field{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:9px;padding:11px 13px;
+  min-width:0;width:100%;
+}
+.field:focus{border-color:var(--accent2)}
+textarea.field{resize:vertical;min-height:110px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.toolbar .search{flex:1;min-width:190px}
+.toolbar select{width:auto;min-width:140px}
+label{color:var(--muted)}
+input[type=checkbox]{accent-color:var(--accent)}
+
+/* PROGRESS */
+
+.progress{
+  height:8px;border-radius:20px;
+  background:var(--surface3);overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0;background:var(--accent);
+  border-radius:20px;transition:width .3s;
+}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.stat-number{font-size:29px;font-weight:800;letter-spacing:-1px}
+.stat-label{font-size:12px;color:var(--muted)}
+
+/* LEVEL DETAIL */
+
+.detail-hero{
+  position:relative;min-height:290px;overflow:hidden;
+  border-radius:14px;border:1px solid var(--border);
+  background:var(--surface2);
+}
+.detail-hero img{
+  width:100%;height:320px;object-fit:cover;
+  display:block;opacity:.65;
+}
+.detail-overlay{
+  position:absolute;inset:0;padding:27px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(0deg,#10130ff5,transparent 95%);
+}
+.detail-overlay h1{font-size:clamp(28px,5vw,45px);margin:8px 0}
+.detail-text{font-size:14px;line-height:1.9;max-width:850px}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.gallery-item{
+  height:180px;border-radius:9px;overflow:hidden;
+  background:var(--surface2);cursor:zoom-in;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-item img:hover{filter:brightness(1.12)}
+
+/* MAP */
+
+.map-wrap{
+  overflow:auto;border:1px solid var(--border);
+  background:var(--surface);border-radius:13px;padding:15px;
+}
+.map-svg{width:100%;min-width:650px;display:block}
+.map-node{cursor:pointer}
+.map-node rect{fill:#283225;stroke:#71845c;stroke-width:1.5}
+.map-node:hover rect{fill:#46553b}
+.map-node text{fill:var(--text);font-size:13px;text-anchor:middle}
+
+/* IMMERSION */
+
+body.immersive .header{opacity:.2;transition:opacity .2s}
+body.immersive .header:hover{opacity:1}
+body.immersive .container{max-width:1050px}
+body.immersive .detail-hero{min-height:400px}
+body.immersive .detail-hero img{height:430px}
+
+/* MODALS */
+
+.modal{
+  position:fixed;inset:0;z-index:100;
+  background:#000d;display:flex;
+  align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;width:min(760px,100%);
+  max-height:92vh;overflow:auto;padding:21px;
+}
+.modal-full{
+  width:100%;height:100%;max-height:100%;
+  border:0;border-radius:0;background:#080a08;
+  display:flex;flex-direction:column;
+}
+.modal-full img{
+  max-width:100%;max-height:78vh;
+  object-fit:contain;margin:auto;
+}
+
+/* TOASTS */
+
+.toast-area{
+  position:fixed;right:17px;bottom:17px;
+  z-index:150;display:grid;gap:8px;
+  width:min(340px,calc(100vw - 34px));
+}
+.toast{
+  background:var(--surface2);border:1px solid var(--border);
+  padding:13px 15px;border-radius:10px;
+  box-shadow:var(--shadow);animation:pageIn .2s;
+}
+.toast.success{border-left:3px solid var(--accent)}
+.toast.error{border-left:3px solid var(--danger)}
+
+/* ONBOARDING / LOADER */
+
+.loader{
+  position:fixed;inset:0;z-index:300;
+  background:#10130f;display:grid;place-items:center;
+  text-align:center;
+}
+.loader-inner{width:min(300px,80vw)}
+.loader-logo{font-size:30px;font-weight:900;letter-spacing:-1px}
+.loader-logo span{color:var(--accent)}
+.loader-bar{height:3px;background:var(--surface3);margin-top:22px;overflow:hidden}
+.loader-bar div{
+  height:100%;width:40%;background:var(--accent);
+  animation:loading 1.1s infinite ease-in-out;
+}
+@keyframes loading{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(300%)}
+}
+.onboarding{
+  position:fixed;inset:0;z-index:200;
+  background:#090c09ed;display:grid;place-items:center;
+  padding:18px;
+}
+.onboarding-box{
+  width:min(560px,100%);background:var(--surface);
+  border:1px solid var(--border);border-radius:17px;
+  padding:30px;box-shadow:var(--shadow);
+}
+.onboarding-box h1{font-size:35px;margin:12px 0}
+.onboarding-mark{
+  width:48px;height:48px;border:1px solid var(--accent2);
+  display:grid;place-items:center;border-radius:12px;
+  color:var(--accent);font-size:23px;
+}
+
+/* FOOTER */
+
+.footer{
+  border-top:1px solid var(--border);
+  padding:26px 15px;text-align:center;
+  color:var(--muted);font-size:12px;
+}
+.footer strong{color:var(--accent)}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .header-inner{flex-wrap:wrap;gap:8px;padding:10px 13px}
+  .brand{margin-right:auto}
+  .nav{order:3;flex-basis:100%}
+  .header-actions{margin-left:auto}
+}
+@media(max-width:650px){
+  .container{padding:17px 12px 55px}
+  .hero{min-height:300px;padding:24px}
+  .hero h1{letter-spacing:-1.3px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .grid-2{grid-template-columns:1fr}
+  .card-media{height:115px}
+  .card-body{padding:10px}
+  .card h3{font-size:14px}
+  .card p{font-size:11px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-item{height:130px}
+  .page-title{font-size:25px}
+  .panel{padding:14px}
+  .toolbar select{flex:1}
+  .detail-hero img{height:300px}
+}
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">BACKROOMS <span>EXPLORER</span></div>
+    <p class="muted small">INITIALIZING EXPLORATION SYSTEM</p>
+    <div class="loader-bar"><div></div></div>
+    <p id="loaderStatus" class="small muted">Загрузка базы данных...</p>
+  </div>
+</div>
+
+<div id="app">
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>BACKROOMS <span>EXPLORER</span></div>
+    </div>
+    <nav class="nav" id="navigation">
+      <button data-page="home">Главная</button>
+      <button data-page="levels">Уровни</button>
+      <button data-page="map">Переходы</button>
+      <button data-page="entities">Сущности</button>
+      <button data-page="items">Предметы</button>
+      <button data-page="research">Исследование</button>
+      <button data-page="diary">Дневник</button>
+      <button data-page="favorites">Избранное</button>
+      <button data-page="about">О проекте</button>
+      <button data-page="settings">Настройки</button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-icon" id="randomBtn" title="Случайный уровень">?</button>
+      <button class="btn btn-icon" id="immersionBtn" title="Погружение">◉</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="content"></main>
+
+<footer class="footer">
+  BACKROOMS EXPLORER · <strong>BE 3.0 PRE-RELEASE</strong><br>
+  Independent Backrooms exploration project.<br>
+  Created with curiosity by Matvey.
+</footer>
+</div>
+
+<div id="toastArea" class="toast-area" aria-live="polite"></div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="modalContent" class="modal-box"></div>
+</div>
+<div id="onboarding" class="onboarding hidden">
+  <div class="onboarding-box">
+    <div class="onboarding-mark">B</div>
+    <div class="eyebrow" style="margin-top:20px">WELCOME TO THE BACKROOMS</div>
+    <h1>Ты уже здесь.</h1>
+    <p class="muted">Backrooms Explorer — интерактивный архив уровней, сущностей и предметов. Исследуй неизвестное, сохраняй открытия и прокладывай собственный путь.</p>
+    <p class="small muted">Небольшой проект Матвея. Сделан с интересом к загадочным пространствам.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="startExploring">Начать исследование</button>
+      <button class="btn" id="skipIntro">Пропустить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   BE 3.0 — CORE
+========================================= */
+
+const BE = {
+  version:"3.0.0-pre",
+  page:"home",
+  language:"ru",
+  immersion:false,
+  levels:[],
+  entities:[],
+  items:[],
+  state:{
+    favorites:[],
+    discovered:[],
+    completed:[],
+    recent:[],
+    diary:[],
+    achievements:[],
+    reviews:[],
+    suggestions:[],
+    settings:{
+      language:"ru",
+      animations:true,
+      sound:false,
+      performance:"balanced",
+      showDescriptions:true
+    }
+  }
+};
+
+const STORAGE_KEY="backrooms_explorer_30";
+const $=selector=>document.querySelector(selector);
+const $$=selector=>Array.from(document.querySelectorAll(selector));
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function save(silent=false){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(BE.state));
+    if(!silent)toast(t("saved"),"success");
+    return true;
+  }catch(error){
+    console.error(error);
+    toast(t("saveError"),"error");
+    return false;
+  }
+}
+
+function load(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=="object")return;
+    BE.state={...BE.state,...data};
+    BE.state.settings={
+      ...BE.state.settings,...(data.settings||{})
+    };
+  }catch(error){
+    console.warn("BE: сохранение повреждено",error);
+  }
+}
+
+function toast(message,type="success"){
+  const node=document.createElement("div");
+  node.className="toast "+type;
+  node.textContent=message;
+  $("#toastArea").append(node);
+  setTimeout(()=>node.remove(),3500);
+}
+
+function modal(content,full=false){
+  $("#modalContent").className=full?
+    "modal-box modal-full":"modal-box";
+  $("#modalContent").innerHTML=content;
+  $("#modal").classList.remove("hidden");
+}
+
+function closeModal(){
+  $("#modal").classList.add("hidden");
+}
+
+$("#modal").addEventListener("click",event=>{
+  if(event.target.id==="modal")closeModal();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeModal();
+});
+
+/* =========================================
+   BE 3.0 — TRANSLATIONS
+========================================= */
+
+const translations={
+  ru:{
+    home:"Главная",levels:"Уровни",map:"Переходы",
+    entities:"Сущности",items:"Предметы",
+    research:"Исследование",diary:"Дневник",
+    favorites:"Избранное",about:"О проекте",
+    settings:"Настройки",search:"Поиск...",
+    saved:"Прогресс сохранён",
+    saveError:"Ошибка сохранения",
+    random:"Случайный уровень",
+    explore:"Исследовать",
+    allLevels:"Все уровни",
+    recent:"Недавно просмотренные",
+    continue:"Продолжить исследование",
+    progress:"Твой прогресс",
+    discovered:"Обнаружено",
+    completed:"Изучено",
+    achievements:"Достижения",
+    noResults:"Ничего не найдено",
+    favorite:"В избранное",
+    removeFavorite:"Убрать из избранного",
+    back:"Назад",
+    description:"Описание",
+    gallery:"Галерея",
+    connections:"Связанные уровни",
+    unknown:"Информация отсутствует",
+    diaryPlaceholder:"Запиши наблюдения...",
+    add:"Добавить",
+    delete:"Удалить",
+    language:"Язык",
+    performance:"Производительность",
+    animations:"Анимации",
+    sound:"Звуковые эффекты",
+    saveSettings:"Сохранить настройки",
+    export:"Экспорт сохранения",
+    import:"Импорт сохранения",
+    reset:"Сбросить прогресс",
+    intro:"Краткое знакомство",
+    aboutText:"Интерактивная энциклопедия Backrooms.",
+    reviews:"Отзывы",
+    suggestions:"Предложения",
+    localOnly:"Сейчас записи видны только в этом браузере. Для публичной публикации нужна серверная база.",
+    first:"Первый шаг",
+    five:"Исследователь",
+    ten:"Опытный исследователь",
+    twenty:"Следопыт",
+    all:"Картограф",
+    diaryEmpty:"Записей пока нет.",
+    favoritesEmpty:"Избранное пока пусто.",
+    noConnections:"Известные переходы отсутствуют.",
+    reviewPlaceholder:"Напиши отзыв о проекте...",
+    suggestionPlaceholder:"Предложи новую функцию или уровень...",
+    welcome:"Добро пожаловать в Backrooms Explorer",
+    levelFound:"Обнаружен новый уровень!",
+    levelCompleted:"Уровень отмечен как изученный",
+    immersionOn:"Погружение включено",
+    immersionOff:"Погружение выключено"
+  },
+  en:{
+    home:"Home",levels:"Levels",map:"Connections",
+    entities:"Entities",items:"Items",
+    research:"Research",diary:"Diary",
+    favorites:"Favorites",about:"About",
+    settings:"Settings",search:"Search...",
+    saved:"Progress saved",
+    saveError:"Save error",
+    random:"Random level",
+    explore:"Explore",
+    allLevels:"All levels",
+    recent:"Recently viewed",
+    continue:"Continue exploring",
+    progress:"Your progress",
+    discovered:"Discovered",
+    completed:"Studied",
+    achievements:"Achievements",
+    noResults:"Nothing found",
+    favorite:"Add to favorites",
+    removeFavorite:"Remove from favorites",
+    back:"Back",
+    description:"Description",
+    gallery:"Gallery",
+    connections:"Connected levels",
+    unknown:"Information unavailable",
+    diaryPlaceholder:"Write your observations...",
+    add:"Add",
+    delete:"Delete",
+    language:"Language",
+    performance:"Performance",
+    animations:"Animations",
+    sound:"Sound effects",
+    saveSettings:"Save settings",
+    export:"Export save",
+    import:"Import save",
+    reset:"Reset progress",
+    intro:"Introduction",
+    aboutText:"Interactive Backrooms encyclopedia.",
+    reviews:"Reviews",
+    suggestions:"Suggestions",
+    localOnly:"Currently stored only in this browser. Public publishing requires a server database.",
+    first:"First Step",
+    five:"Explorer",
+    ten:"Experienced Explorer",
+    twenty:"Pathfinder",
+    all:"Cartographer",
+    diaryEmpty:"No entries yet.",
+    favoritesEmpty:"No favorites yet.",
+    noConnections:"No known connections.",
+    reviewPlaceholder:"Write a review...",
+    suggestionPlaceholder:"Suggest a feature or level...",
+    welcome:"Welcome to Backrooms Explorer",
+    levelFound:"New level discovered!",
+    levelCompleted:"Level marked as studied",
+    immersionOn:"Immersion enabled",
+    immersionOff:"Immersion disabled"
+  }
+};
+
+function t(key){
+  return translations[BE.state.settings.language]?.[key]
+    ??translations.ru[key]??key;
+}
+
+/* =========================================
+   BE 3.0 — IMAGE DATABASE
+========================================= */
+
+const FALLBACK_IMAGE=
+"data:image/svg+xml;charset=UTF-8,"+
+encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+<linearGradient id="g" x2="1" y2="1">
+<stop stop-color="#343e2c"/>
+<stop offset="1" stop-color="#141a12"/>
+</linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<path d="M0 300L400 190 800 300" fill="none" stroke="#82976a" opacity=".3"/>
+<text x="400" y="215" fill="#c4d69a" text-anchor="middle"
+font-family="Arial" font-size="35">BE ARCHIVE</text>
+<text x="400" y="260" fill="#9ba492" text-anchor="middle"
+font-family="Arial" font-size="17">IMAGE UNAVAILABLE</text>
+</svg>`);
+
+function imageHTML(src,alt,extra=""){
+  const safe=escapeHTML(src||"");
+  return `<img src="${safe}" alt="${escapeHTML(alt)}"
+    loading="lazy" ${extra}
+    onerror="this.onerror=null;this.src=FALLBACK_IMAGE">`;
+}
+
+/* =========================================
+   BE 3.0 — LEVEL DATABASE
+========================================= */
+
+BE.levels=[
+{
+id:"0",name:"Level 0 — Tutorial",
+class:"Class 1",danger:"Низкая",
+category:"Классические",
+description:"Бесконечные жёлтые помещения с влажными коврами, обоями и гудящими люминесцентными лампами. Один из самых известных уровней Backrooms.",
+details:"Level 0 представляет собой пространство с архитектурой, напоминающей пустые офисные помещения. Его планировка кажется нелогичной, а комнаты могут выглядеть почти одинаково. Найти устойчивый ориентир здесь непросто.",
+image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200",
+gallery:[],
+tags:["Классика","Лабиринт","Офис"],
+connections:["1"],
+dangerLevel:1
+},
+{
+id:"1",name:"Level 1 — Habitable Zone",
+class:"Class 1",danger:"Умеренная",
+category:"Классические",
+description:"Большое пространство складских помещений с бетонными стенами, туманом и редкими источниками света.",
+details:"Level 1 отличается индустриальной архитектурой, складскими помещениями и многочисленными коридорами. Встречаются комнаты с оборудованием и различными предметами.",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+gallery:[],
+tags:["Склад","Туман","Индустриальный"],
+connections:["0","2"],
+dangerLevel:2
+},
+{
+id:"2",name:"Level 2 — Pipe Dreams",
+class:"Class 2",danger:"Высокая",
+category:"Классические",
+description:"Технические коридоры, заполненные трубами и промышленным оборудованием.",
+details:"Пространство состоит из длинных технических проходов. Здесь встречаются трубы, вентиляционные системы и участки с высокой температурой.",
+image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200",
+gallery:[],
+tags:["Туннели","Трубы"],
+connections:["1","3"],
+dangerLevel:3
+},
+{
+id:"3",name:"Level 3 — Electrical Station",
+class:"Class 3",danger:"Высокая",
+category:"Классические",
+description:"Большой технический комплекс с электрическими системами, оборудованием и длинными коридорами.",
+details:"Level 3 напоминает энергетическую станцию. Пространство заполнено кабелями, техническими помещениями и оборудованием.",
+image:"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200",
+gallery:[],
+tags:["Электричество","Комплекс"],
+connections:["2","4"],
+dangerLevel:3
+},
+{
+id:"4",name:"Level 4 — Abandoned Office",
+class:"Class 1",danger:"Низкая",
+category:"Классические",
+description:"Пустые офисные помещения, освещённые холодным светом.",
+details:"Уровень состоит из офисных комнат, коридоров и помещений, напоминающих заброшенное административное здание.",
+image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
+gallery:[],
+tags:["Офис","Тишина"],
+connections:["3","5"],
+dangerLevel:1
+},
+{
+id:"5",name:"Level 5 — Terror Hotel",
+class:"Class 4",danger:"Очень высокая",
+category:"Классические",
+description:"Старый отель с длинными коридорами, декоративными помещениями и закрытыми комнатами.",
+details:"Level 5 имеет атмосферу старинного гостиничного здания. Внутренние помещения отличаются сложной архитектурой и необычными деталями.",
+image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200",
+gallery:[],
+tags:["Отель","Аномалии"],
+connections:["4","6"],
+dangerLevel:4
+},
+{
+id:"6",name:"Level 6 — Lights Out",
+class:"Class 5",danger:"Критическая",
+category:"Классические",
+description:"Практически полная темнота и необычная структура пространства.",
+details:"Один из наиболее известных тёмных уровней. Его особенности делают исследование особенно сложным.",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+gallery:[],
+tags:["Темнота","Опасность"],
+connections:["5"],
+dangerLevel:5
+},
+{
+id:"7",name:"Level 7 — Thalassophobia",
+class:"Class 4",danger:"Очень высокая",
+category:"Классические",
+description:"Необычное пространство, связанное с глубокой водой и морской тематикой.",
+details:"Level 7 известен своей водной атмосферой и изолированностью.",
+image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200",
+gallery:[],
+tags:["Вода","Море"],
+connections:["6","8"],
+dangerLevel:4
+},
+{
+id:"8",name:"Level 8 — Cave Systems",
+class:"Class 4",danger:"Очень высокая",
+category:"Классические",
+description:"Обширные пещерные пространства с естественными и необычными проходами.",
+details:"Сложная система пещер и подземных пространств. Уровень отличается неровной структурой и ограниченной видимостью.",
+image:"https://images.unsplash.com/photo-1511497584788-876760111969?w=1200",
+gallery:[],
+tags:["Пещеры","Подземелье"],
+connections:["7","9"],
+dangerLevel:4
+},
+{
+id:"9",name:"Level 9 — Darkened Suburbs",
+class:"Class 4",danger:"Очень высокая",
+category:"Классические",
+description:"Бесконечный пригород с домами, улицами и отсутствием привычной городской жизни.",
+details:"Level 9 напоминает жилой пригород в ночное время. Дома, дороги и дворы создают обманчивое ощущение знакомого места.",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+gallery:[],
+tags:["Пригород","Ночь"],
+connections:["8","10"],
+dangerLevel:4
+},
+{
+id:"10",name:"Level 10 — Bumper Crop",
+class:"Class 1",danger:"Низкая",
+category:"Классические",
+description:"Большие поля и сельская местность с необычным бесконечным пространством.",
+details:"Level 10 представляет собой сельскохозяйственные территории с полями и постройками.",
+image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
+gallery:[],
+tags:["Поля","Природа"],
+connections:["9"],
+dangerLevel:1
+},
+{
+id:"11",name:"Level 11 — The Endless City",
+class:"Class 1",danger:"Низкая",
+category:"Классические",
+description:"Огромный город с улицами, зданиями и городской инфраструктурой.",
+details:"Level 11 выглядит как бесконечный город. В нём встречаются здания, дороги, помещения и различные городские объекты.",
+image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+gallery:[],
+tags:["Город","Улицы"],
+connections:["10","12"],
+dangerLevel:1
+},
+{
+id:"37",name:"Level 37 — Sublimity",
+class:"Class 1",danger:"Низкая",
+category:"Особые",
+description:"Знаменитые бесконечные бассейны, заполненные чистой водой. Тихое, необычное и атмосферное место.",
+details:"Poolrooms — популярное направление визуальной эстетики Backrooms. Пространства состоят из бассейнов, лестниц, колонн и комнат с водой. Архитектура может создавать ощущение бесконечности.",
+image:"https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=1200",
+gallery:[],
+tags:["Poolrooms","Вода","Атмосфера"],
+connections:["0","36"],
+dangerLevel:1
+},
+{
+id:"188",name:"Level 188 — The Windows",
+class:"Class 2",danger:"Умеренная",
+category:"Особые",
+description:"Необычное пространство с окнами и повторяющимися архитектурными элементами.",
+details:"Один из атмосферных уровней, ассоциирующихся с повторяющимися помещениями и необычной архитектурой.",
+image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200",
+gallery:[],
+tags:["Окна","Архитектура"],
+connections:["37"],
+dangerLevel:2
+},
+{
+id:"974",name:"Level 974 — Kitty's House",
+class:"Class 0",danger:"Безопасная",
+category:"Особые",
+description:"Необычное и уютное пространство, известное своим отличающимся от многих уровней характером.",
+details:"Уровень известен своей необычной атмосферой и контрастом с традиционными опасными пространствами Backrooms.",
+image:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1200",
+gallery:[],
+tags:["Уют","Особые"],
+connections:["11"],
+dangerLevel:0
+},
+{
+id:"3999",name:"Level 3999 — The True Final Level",
+class:"Class 5",danger:"Критическая",
+category:"Особые",
+description:"Необычное пространство, связанное с мета-тематикой Backrooms.",
+details:"Уровень относится к известным концепциям поздних частей вселенной Backrooms.",
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200",
+gallery:[],
+tags:["Мета","Необычное"],
+connections:[],
+dangerLevel:5
+}
+];
+
+/* =========================================
+   BE 3.0 — ENTITIES
+========================================= */
+
+BE.entities=[
+{
+id:"smiler",name:"Smiler",category:"Враждебная",
+description:"Сущность, которую обычно изображают как светящуюся улыбку в темноте.",
+image:"",
+tags:["Темнота","Наблюдение"]
+},
+{
+id:"hounds",name:"Hounds",category:"Враждебная",
+description:"Существа с поведением, напоминающим поведение хищников.",
+image:"",
+tags:["Существа"]
+},
+{
+id:"facelings",name:"Facelings",category:"Нейтральная",
+description:"Гуманоидные сущности с отсутствующими или нечёткими чертами лица.",
+image:"",
+tags:["Гуманоидные"]
+},
+{
+id:"deathmoths",name:"Deathmoths",category:"Враждебная",
+description:"Крупные мотыльки, встречающиеся в некоторых описаниях Backrooms.",
+image:"",
+tags:["Летающие"]
+},
+{
+id:"partygoers",name:"Partygoers",category:"Враждебная",
+description:"Известные сущности с необычной праздничной тематикой.",
+image:"",
+tags:["Аномальные"]
+},
+{
+id:"clumps",name:"Clumps",category:"Неизвестная",
+description:"Необычные объединённые формы, встречающиеся в материалах Backrooms.",
+image:"",
+tags:["Аномальные"]
+}
+];
+
+/* =========================================
+   BE 3.0 — ITEMS
+========================================= */
+
+BE.items=[
+{
+id:"almond-water",name:"Миндальная вода",
+category:"Расходники",
+description:"Один из наиболее известных предметов Backrooms. Часто описывается как полезный ресурс.",
+rarity:"Обычный"
+},
+{
+id:"liquid-pain",name:"Liquid Pain",
+category:"Необычные",
+description:"Аномальная жидкость, известная по материалам Backrooms.",
+rarity:"Редкий"
+},
+{
+id:"flashlight",name:"Фонарик",
+category:"Инструменты",
+description:"Обычный источник света, который может пригодиться в тёмных помещениях.",
+rarity:"Обычный"
+},
+{
+id:"radio",name:"Рация",
+category:"Инструменты",
+description:"Средство связи между исследователями.",
+rarity:"Обычный"
+},
+{
+id:"fire-salt",name:"Fire Salt",
+category:"Необычные",
+description:"Особый материал, упоминаемый в некоторых каталогах Backrooms.",
+rarity:"Редкий"
+},
+{
+id:"memory-juice",name:"Memory Juice",
+category:"Необычные",
+description:"Аномальный предмет из материалов Backrooms.",
+rarity:"Необычный"
+},
+{
+id:"keys",name:"Необычные ключи",
+category:"Предметы",
+description:"Ключи и другие предметы, связанные с различными помещениями.",
+rarity:"Обычный"
+}
+];
+
+/* =========================================
+   BE 3.0 — ACHIEVEMENTS
+========================================= */
+
+const achievements=[
+{id:"first",name:"Первый шаг",description:"Открой свой первый уровень",target:1,type:"discovered"},
+{id:"five",name:"Исследователь",description:"Открой пять уровней",target:5,type:"discovered"},
+{id:"ten",name:"Опытный исследователь",description:"Открой десять уровней",target:10,type:"discovered"},
+{id:"twenty",name:"Следопыт",description:"Открой двадцать уровней",target:20,type:"discovered"},
+{id:"all",name:"Картограф",description:"Открой все уровни каталога",target:BE.levels.length,type:"discovered"},
+{id:"diary",name:"Хронист",description:"Создай пять записей в дневнике",target:5,type:"diary"},
+{id:"favorite",name:"Коллекционер",description:"Добавь пять уровней в избранное",target:5,type:"favorites"},
+{id:"complete",name:"Завершённое исследование",description:"Изучи пять уровней",target:5,type:"completed"}
+];
+
+function checkAchievements(){
+  achievements.forEach(item=>{
+    const amount=BE.state[item.type]?.length||0;
+    if(amount>=item.target&&!BE.state.achievements.includes(item.id)){
+      BE.state.achievements.push(item.id);
+      toast("Получено достижение: "+item.name);
+      save(true);
+    }
+  });
+}
+
+/* =========================================
+   BE 3.0 — LEVEL OPERATIONS
+========================================= */
+
+function getLevel(id){
+  return BE.levels.find(level=>level.id===String(id));
+}
+
+function discoverLevel(id){
+  if(!BE.state.discovered.includes(id)){
+    BE.state.discovered.push(id);
+    toast(t("levelFound"));
+    checkAchievements();
+    save(true);
+  }
+}
+
+function addRecent(id){
+  BE.state.recent=[
+    id,
+    ...BE.state.recent.filter(item=>item!==id)
+  ].slice(0,12);
+  save(true);
+}
+
+function openLevel(id){
+  const level=getLevel(id);
+  if(!level)return;
+  discoverLevel(id);
+  addRecent(id);
+  BE.page="level:"+id;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleFavorite(id){
+  const index=BE.state.favorites.indexOf(id);
+  if(index>=0){
+    BE.state.favorites.splice(index,1);
+    toast(t("removeFavorite"));
+  }else{
+    BE.state.favorites.push(id);
+    toast(t("favorite"));
+  }
+  checkAchievements();
+  save(true);
+  render();
+}
+
+function completeLevel(id){
+  if(!BE.state.completed.includes(id)){
+    BE.state.completed.push(id);
+    toast(t("levelCompleted"));
+    checkAchievements();
+    save(true);
+    render();
+  }else{
+    toast(t("levelCompleted"));
+  }
+}
+
+function randomLevel(){
+  const undiscovered=BE.levels.filter(
+    level=>!BE.state.discovered.includes(level.id)
+  );
+  const pool=undiscovered.length?undiscovered:BE.levels;
+  const level=pool[Math.floor(Math.random()*pool.length)];
+  openLevel(level.id);
+}
+
+/* =========================================
+   BE 3.0 — PROGRESS HELPERS
+========================================= */
+
+function progressPercent(){
+  return Math.round(
+    BE.state.discovered.length/BE.levels.length*100
+  );
+}
+
+function isFavorite(id){
+  return BE.state.favorites.includes(id);
+}
+
+function levelCard(level){
+  const found=BE.state.discovered.includes(level.id);
+  const favorite=isFavorite(level.id);
+  return `
+  <article class="card">
+    <div class="card-media">
+      ${imageHTML(level.image,level.name)}
+      <span class="tag" style="position:absolute;left:9px;top:9px">
+        ${escapeHTML(level.class)}
+      </span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="tag">${escapeHTML(level.category)}</span>
+        ${found?'<span class="tag">Обнаружен</span>':""}
+      </div>
+      <h3>${escapeHTML(level.name)}</h3>
+      <p>${escapeHTML(level.description.slice(0,125))}${level.description.length>125?"…":""}</p>
+      <div class="actions">
+        <button class="btn btn-primary btn-small"
+          onclick="openLevel('${escapeHTML(level.id)}')">
+          ${t("explore")}
+        </button>
+        <button class="btn btn-small"
+          onclick="toggleFavorite('${escapeHTML(level.id)}')"
+          aria-label="Избранное">
+          ${favorite?"★":"☆"}
+        </button>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* =========================================
+   BE 3.0 — ENTITY / ITEM CARDS
+========================================= */
+
+function entityCard(item){
+  return `
+  <article class="card">
+    <div class="card-media">
+      ${imageHTML(item.image,item.name)}
+    </div>
+    <div class="card-body">
+      <span class="tag">${escapeHTML(item.category)}</span>
+      <h3>${escapeHTML(item.name)}</h3>
+      <p>${escapeHTML(item.description)}</p>
+    </div>
+  </article>`;
+}
+
+function itemCard(item){
+  return `
+  <article class="card">
+    <div class="card-body">
+      <span class="tag">${escapeHTML(item.category)}</span>
+      <h3>${escapeHTML(item.name)}</h3>
+      <p>${escapeHTML(item.description)}</p>
+      <span class="small muted">Редкость: ${escapeHTML(item.rarity)}</span>
+    </div>
+  </article>`;
+}
+
+/* =========================================
+   BE 3.0 — RANDOM EVENT HELPERS
+========================================= */
+
+function applyPerformance(){
+  const mode=BE.state.settings.performance;
+  if(mode==="low"){
+    document.documentElement.style.setProperty("--shadow","none");
+    document.body.classList.add("low-performance");
+  }else{
+    document.documentElement.style.setProperty("--shadow","0 12px 40px #0005");
+    document.body.classList.remove("low-performance");
+  }
+  if(!BE.state.settings.animations){
+    document.body.classList.add("no-animations");
+  }else{
+    document.body.classList.remove("no-animations");
+  }
+}
+
+</script>
+
+<script>
+/* =========================================
+   BE 3.0 — HOME PAGE
+========================================= */
+
+function homePage(){
+  const recent=BE.state.recent
+    .map(getLevel).filter(Boolean).slice(0,4);
+  const favorites=BE.state.favorites
+    .map(getLevel).filter(Boolean).slice(0,3);
+
+  return `
+  <div class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">BACKROOMS EXPLORATION SYSTEM · 3.0</div>
+        <h1>Не каждый выход<br>ведёт наружу.</h1>
+        <p>Исследуй бесконечные пространства, находи новые уровни, изучай сущности и сохраняй собственную историю путешествия.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="navigate('levels')">
+            Начать исследование
+          </button>
+          <button class="btn" onclick="randomLevel()">
+            Случайный уровень
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Исследовательский статус</h2>
+        <button class="btn btn-small" onclick="navigate('research')">Подробнее →</button>
+      </div>
+      <div class="panel">
+        <div class="stat-grid">
+          <div>
+            <div class="stat-number">${BE.state.discovered.length}</div>
+            <div class="stat-label">Обнаружено</div>
+          </div>
+          <div>
+            <div class="stat-number">${BE.state.completed.length}</div>
+            <div class="stat-label">Изучено</div>
+          </div>
+          <div>
+            <div class="stat-number">${BE.state.favorites.length}</div>
+            <div class="stat-label">Избранное</div>
+          </div>
+          <div>
+            <div class="stat-number">${BE.state.achievements.length}</div>
+            <div class="stat-label">Достижения</div>
+          </div>
+        </div>
+        <hr>
+        <div class="section-head">
+          <strong>Общий прогресс</strong>
+          <strong>${progressPercent()}%</strong>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" style="width:${progressPercent()}%"></div>
+        </div>
+        <p class="small muted">${BE.state.discovered.length} из ${BE.levels.length} уровней обнаружено.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Рекомендуемые уровни</h2>
+        <button class="btn btn-small" onclick="navigate('levels')">Все уровни →</button>
+      </div>
+      <div class="grid">
+        ${BE.levels.slice(0,4).map(levelCard).join("")}
+      </div>
+    </section>
+
+    ${recent.length?`
+    <section class="section">
+      <div class="section-head">
+        <h2>Продолжить исследование</h2>
+        <button class="btn btn-small" onclick="navigate('levels')">Каталог</button>
+      </div>
+      <div class="grid">${recent.map(levelCard).join("")}</div>
+    </section>`:""}
+
+    ${favorites.length?`
+    <section class="section">
+      <div class="section-head"><h2>Избранное</h2></div>
+      <div class="grid">${favorites.map(levelCard).join("")}</div>
+    </section>`:""}
+
+    <section class="section">
+      <div class="section-head"><h2>Быстрый доступ</h2></div>
+      <div class="grid-2">
+        <button class="panel" onclick="navigate('entities')">
+          <strong>Каталог сущностей</strong>
+          <p class="muted small">Изучи известных обитателей Backrooms.</p>
+        </button>
+        <button class="panel" onclick="navigate('items')">
+          <strong>Каталог предметов</strong>
+          <p class="muted small">Инструменты, ресурсы и необычные предметы.</p>
+        </button>
+        <button class="panel" onclick="navigate('map')">
+          <strong>Карта переходов</strong>
+          <p class="muted small">Посмотри связи между уровнями.</p>
+        </button>
+        <button class="panel" onclick="navigate('diary')">
+          <strong>Дневник</strong>
+          <p class="muted small">Записывай свои наблюдения.</p>
+        </button>
+      </div>
+    </section>
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — LEVEL CATALOG
+========================================= */
+
+function levelsPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("levels")}</h1>
+    <p class="page-description">Каталог обнаруженных и ещё неизученных пространств.</p>
+    <div class="toolbar">
+      <input id="levelSearch" class="field search"
+        placeholder="${t("search")}">
+      <select id="levelFilter" class="field">
+        <option value="all">Все уровни</option>
+        <option value="found">Обнаруженные</option>
+        <option value="new">Не исследованные</option>
+        <option value="favorites">Избранное</option>
+        <option value="completed">Изученные</option>
+      </select>
+      <select id="levelSort" class="field">
+        <option value="default">По умолчанию</option>
+        <option value="number">По номеру</option>
+        <option value="name">По названию</option>
+        <option value="danger">По опасности</option>
+      </select>
+    </div>
+    <div class="small muted" id="levelCount"></div>
+    <div class="grid" id="levelResults" style="margin-top:13px"></div>
+  </div>`;
+}
+
+function setupLevelFilters(){
+  const search=$("#levelSearch");
+  if(!search)return;
+
+  const filter=$("#levelFilter");
+  const sort=$("#levelSort");
+
+  function update(){
+    let list=[...BE.levels];
+    const query=search.value.toLowerCase().trim();
+
+    list=list.filter(level=>
+      [
+        level.name,level.id,level.description,
+        level.details,level.category,...level.tags
+      ].join(" ").toLowerCase().includes(query)
+    );
+
+    if(filter.value==="found"){
+      list=list.filter(l=>BE.state.discovered.includes(l.id));
+    }
+    if(filter.value==="new"){
+      list=list.filter(l=>!BE.state.discovered.includes(l.id));
+    }
+    if(filter.value==="favorites"){
+      list=list.filter(l=>isFavorite(l.id));
+    }
+    if(filter.value==="completed"){
+      list=list.filter(l=>BE.state.completed.includes(l.id));
+    }
+
+    if(sort.value==="number"){
+      list.sort((a,b)=>(parseFloat(a.id)||0)-(parseFloat(b.id)||0));
+    }
+    if(sort.value==="name"){
+      list.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+    if(sort.value==="danger"){
+      list.sort((a,b)=>a.dangerLevel-b.dangerLevel);
+    }
+
+    $("#levelCount").textContent=`Найдено: ${list.length}`;
+    $("#levelResults").innerHTML=list.length?
+      list.map(levelCard).join(""):`<p class="muted">${t("noResults")}</p>`;
+  }
+
+  search.addEventListener("input",update);
+  filter.addEventListener("change",update);
+  sort.addEventListener("change",update);
+  update();
+}
+
+/* =========================================
+   BE 3.0 — LEVEL DETAIL
+========================================= */
+
+function detailPage(id){
+  const level=getLevel(id);
+  if(!level)return `<h1>Уровень не найден</h1>`;
+
+  const connections=level.connections
+    .map(getLevel).filter(Boolean);
+  const completed=BE.state.completed.includes(id);
+
+  return `
+  <div class="page">
+    <button class="btn btn-small" onclick="navigate('levels')">← ${t("back")}</button>
+
+    <section class="section detail-hero">
+      ${imageHTML(level.image,level.name)}
+      <div class="detail-overlay">
+        <div class="card-meta">
+          <span class="tag">${escapeHTML(level.class)}</span>
+          <span class="tag">${escapeHTML(level.category)}</span>
+          ${completed?'<span class="tag">Изучен</span>':""}
+        </div>
+        <h1>${escapeHTML(level.name)}</h1>
+        <span class="muted">Опасность: ${escapeHTML(level.danger)}</span>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="panel">
+        <h2>${t("description")}</h2>
+        <p class="detail-text">${escapeHTML(level.description)}</p>
+        <hr>
+        <p class="detail-text">${escapeHTML(level.details)}</p>
+      </div>
+      <div class="panel">
+        <h2>Характеристики</h2>
+        <p><span class="muted">Номер:</span> ${escapeHTML(level.id)}</p>
+        <p><span class="muted">Класс:</span> ${escapeHTML(level.class)}</p>
+        <p><span class="muted">Опасность:</span> ${escapeHTML(level.danger)}</p>
+        <p><span class="muted">Категория:</span> ${escapeHTML(level.category)}</p>
+        <hr>
+        <strong>Особенности</strong>
+        <div class="card-meta">
+          ${level.tags.map(tag=>`<span class="tag">${escapeHTML(tag)}</span>`).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="actions">
+        <button class="btn btn-primary"
+          onclick="completeLevel('${escapeHTML(id)}')">
+          ${completed?"Уровень изучен":"Отметить изученным"}
+        </button>
+        <button class="btn"
+          onclick="toggleFavorite('${escapeHTML(id)}')">
+          ${isFavorite(id)?"★ В избранном":"☆ В избранное"}
+        </button>
+        <button class="btn" onclick="toggleImmersion()">
+          ◉ Погружение
+        </button>
+        <button class="btn" onclick="shareLevel('${escapeHTML(id)}')">
+          Поделиться
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>${t("gallery")}</h2>
+        <span class="muted small">${1+level.gallery.length} изображений</span>
+      </div>
+      <div class="gallery">
+        ${[level.image,...level.gallery].map((src,index)=>`
+          <div class="gallery-item"
+            onclick="openGallery('${escapeHTML(id)}',${index})">
+            ${imageHTML(src,level.name)}
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>${t("connections")}</h2></div>
+      ${connections.length?
+        `<div class="grid">${connections.map(levelCard).join("")}</div>`:
+        `<p class="muted">${t("noConnections")}</p>`}
+    </section>
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — GALLERY VIEWER
+========================================= */
+
+function openGallery(id,index){
+  const level=getLevel(id);
+  if(!level)return;
+
+  const images=[level.image,...level.gallery];
+  let current=index;
+  let zoomed=false;
+
+  function draw(){
+    const src=images[current];
+    modal(`
+      <div class="section-head">
+        <strong>${escapeHTML(level.name)}</strong>
+        <button class="btn btn-icon" onclick="closeModal()">✕</button>
+      </div>
+      <div style="overflow:auto;text-align:center">
+        ${imageHTML(src,level.name,
+          `style="max-width:100%;max-height:67vh;object-fit:contain;cursor:zoom-in;transform:scale(${zoomed?1.5:1})" id="galleryImage"`)}
+      </div>
+      <div class="section-head" style="margin-top:15px">
+        <button class="btn" id="galleryPrev">←</button>
+        <span class="muted">${current+1} / ${images.length}</span>
+        <button class="btn" id="galleryNext">→</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="galleryZoom">${zoomed?"Уменьшить":"Увеличить"}</button>
+      </div>
+    `,true);
+
+    $("#galleryPrev").onclick=()=>{
+      current=(current-1+images.length)%images.length;
+      zoomed=false;draw();
+    };
+    $("#galleryNext").onclick=()=>{
+      current=(current+1)%images.length;
+      zoomed=false;draw();
+    };
+    $("#galleryZoom").onclick=()=>{
+      zoomed=!zoomed;draw();
+    };
+  }
+  draw();
+}
+
+function shareLevel(id){
+  const level=getLevel(id);
+  if(!level)return;
+  const url=location.href.split("#")[0]+"#level-"+encodeURIComponent(id);
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(url)
+      .then(()=>toast("Ссылка скопирована"))
+      .catch(()=>toast(url));
+  }else{
+    toast(url);
+  }
+}
+
+/* =========================================
+   BE 3.0 — MAP
+========================================= */
+
+function mapPage(){
+  const positions={
+    "0":[90,110],
+    "1":[250,110],
+    "2":[410,110],
+    "3":[570,110],
+    "4":[250,270],
+    "5":[410,270],
+    "6":[570,270],
+    "7":[90,430],
+    "8":[250,430],
+    "9":[410,430],
+    "10":[570,430],
+    "11":[730,430],
+    "37":[730,110],
+    "188":[890,110],
+    "974":[890,270],
+    "3999":[730,270]
+  };
+
+  const edges=[];
+  BE.levels.forEach(level=>{
+    level.connections.forEach(target=>{
+      const a=level.id;
+      const b=target;
+      if(!positions[a]||!positions[b])return;
+      const key=[a,b].sort().join("-");
+      if(!edges.some(edge=>edge.key===key)){
+        edges.push({key,a,b});
+      }
+    });
+  });
+
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("map")}</h1>
+    <p class="page-description">Условная схема известных связей. Нажми на узел, чтобы открыть уровень.</p>
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 1000 520"
+        xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#71845c" stroke-width="2" opacity=".7">
+          ${edges.map(edge=>{
+            const a=positions[edge.a],b=positions[edge.b];
+            return `<line x1="${a[0]}" y1="${a[1]}"
+              x2="${b[0]}" y2="${b[1]}"/>`;
+          }).join("")}
+        </g>
+        ${BE.levels.filter(l=>positions[l.id]).map(level=>{
+          const [x,y]=positions[level.id];
+          const found=BE.state.discovered.includes(level.id);
+          return `
+          <g class="map-node" onclick="openLevel('${level.id}')">
+            <rect x="${x-43}" y="${y-22}" width="86" height="44" rx="8"
+              style="${found?'stroke:#c4d69a;':''}"/>
+            <text x="${x}" y="${y+5}">${escapeHTML(level.id)}</text>
+          </g>`;
+        }).join("")}
+      </svg>
+    </div>
+    <p class="small muted">Карта схематичная. Линии показывают связи, заданные в каталоге, а не гарантированные маршруты.</p>
+    <section class="section">
+      <h2>Все уровни на карте</h2>
+      <div class="grid">${BE.levels.map(levelCard).join("")}</div>
+    </section>
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — ENTITIES
+========================================= */
+
+function entitiesPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("entities")}</h1>
+    <p class="page-description">Справочник известных сущностей Backrooms.</p>
+    <div class="toolbar">
+      <input class="field search" id="entitySearch" placeholder="${t("search")}">
+      <select class="field" id="entityFilter">
+        <option value="all">Все категории</option>
+        <option value="Враждебная">Враждебные</option>
+        <option value="Нейтральная">Нейтральные</option>
+        <option value="Неизвестная">Неизвестные</option>
+      </select>
+    </div>
+    <div class="grid" id="entityResults"></div>
+  </div>`;
+}
+
+function setupEntityFilters(){
+  const search=$("#entitySearch");
+  if(!search)return;
+  const filter=$("#entityFilter");
+  function update(){
+    const query=search.value.toLowerCase();
+    const list=BE.entities.filter(item=>
+      (item.name+" "+item.description).toLowerCase().includes(query)&&
+      (filter.value==="all"||item.category===filter.value)
+    );
+    $("#entityResults").innerHTML=list.length?
+      list.map(entityCard).join(""):`<p class="muted">${t("noResults")}</p>`;
+  }
+  search.addEventListener("input",update);
+  filter.addEventListener("change",update);
+  update();
+}
+
+/* =========================================
+   BE 3.0 — ITEMS
+========================================= */
+
+function itemsPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("items")}</h1>
+    <p class="page-description">Предметы, ресурсы и необычные объекты.</p>
+    <div class="toolbar">
+      <input id="itemSearch" class="field search" placeholder="${t("search")}">
+      <select id="itemFilter" class="field">
+        <option value="all">Все категории</option>
+        ${[...new Set(BE.items.map(i=>i.category))]
+          .map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="grid" id="itemResults"></div>
+  </div>`;
+}
+
+function setupItemFilters(){
+  const search=$("#itemSearch");
+  if(!search)return;
+  const filter=$("#itemFilter");
+  function update(){
+    const query=search.value.toLowerCase();
+    const list=BE.items.filter(item=>
+      (item.name+" "+item.description).toLowerCase().includes(query)&&
+      (filter.value==="all"||item.category===filter.value)
+    );
+    $("#itemResults").innerHTML=list.length?
+      list.map(itemCard).join(""):`<p class="muted">${t("noResults")}</p>`;
+  }
+  search.addEventListener("input",update);
+  filter.addEventListener("change",update);
+  update();
+}
+
+/* =========================================
+   BE 3.0 — RESEARCH
+========================================= */
+
+function researchPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("research")}</h1>
+    <p class="page-description">Твоя личная статистика путешествия.</p>
+    <div class="stat-grid">
+      <div class="panel">
+        <div class="stat-number">${BE.state.discovered.length}</div>
+        <div class="stat-label">Обнаружено</div>
+      </div>
+      <div class="panel">
+        <div class="stat-number">${BE.state.completed.length}</div>
+        <div class="stat-label">Изучено</div>
+      </div>
+      <div class="panel">
+        <div class="stat-number">${BE.state.diary.length}</div>
+        <div class="stat-label">Записей</div>
+      </div>
+      <div class="panel">
+        <div class="stat-number">${BE.state.achievements.length}</div>
+        <div class="stat-label">Наград</div>
+      </div>
+    </div>
+    <section class="section panel">
+      <div class="section-head">
+        <h2>Прогресс исследования</h2>
+        <strong>${progressPercent()}%</strong>
+      </div>
+      <div class="progress">
+        <div class="progress-fill" style="width:${progressPercent()}%"></div>
+      </div>
+      <p class="muted small">${BE.state.discovered.length} / ${BE.levels.length} уровней обнаружено</p>
+    </section>
+    <section class="section">
+      <h2>${t("achievements")}</h2>
+      <div class="grid">
+        ${achievements.map(a=>{
+          const unlocked=BE.state.achievements.includes(a.id);
+          return `
+          <div class="panel">
+            <div class="section-head">
+              <strong>${unlocked?"✓ ":"◈ "}${escapeHTML(a.name)}</strong>
+              <span class="tag">${unlocked?"Получено":"Закрыто"}</span>
+            </div>
+            <p class="muted small">${escapeHTML(a.description)}</p>
+              <div class="progress">
+                <div class="progress-fill"
+                style="width:${Math.min(100,
+                  ((BE.state[a.type]?.length||0)/a.target)*100)}%"></div>
+              </div>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — DIARY
+========================================= */
+
+function diaryPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("diary")}</h1>
+    <p class="page-description">Личные заметки исследователя. Сохраняются в браузере.</p>
+    <div class="panel">
+      <textarea class="field" id="diaryInput"
+        maxlength="5000" placeholder="${t("diaryPlaceholder")}"></textarea>
+      <div class="section-head" style="margin-top:10px">
+        <span class="small muted">До 5000 символов</span>
+        <button class="btn btn-primary" onclick="addDiary()">${t("add")}</button>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-head">
+        <h2>Записи (${BE.state.diary.length})</h2>
+      </div>
+      ${BE.state.diary.map((entry,index)=>`
+        <article class="panel" style="margin-bottom:11px">
+          <div class="section-head">
+            <span class="small muted">${escapeHTML(entry.date)}</span>
+            <button class="btn btn-small btn-danger"
+              onclick="deleteDiary(${index})">${t("delete")}</button>
+          </div>
+          <p style="white-space:pre-wrap">${escapeHTML(entry.text)}</p>
+        </article>
+      `).join("")||`<p class="muted">${t("diaryEmpty")}</p>`}
+    </section>
+  </div>`;
+}
+
+function addDiary(){
+  const input=$("#diaryInput");
+  const value=input.value.trim();
+  if(!value)return toast("Сначала напиши заметку","error");
+  BE.state.diary.unshift({
+    id:Date.now().toString(),
+    text:value,
+    date:new Date().toLocaleString()
+  });
+  checkAchievements();
+  save(true);
+  render();
+  toast("Запись добавлена");
+}
+
+function deleteDiary(index){
+  if(!confirm("Удалить эту запись?"))return;
+  BE.state.diary.splice(index,1);
+  save(true);
+  render();
+  toast("Запись удалена");
+}
+
+/* =========================================
+   BE 3.0 — FAVORITES
+========================================= */
+
+function favoritesPage(){
+  const list=BE.state.favorites.map(getLevel).filter(Boolean);
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("favorites")}</h1>
+    <p class="page-description">Уровни, к которым ты хочешь вернуться.</p>
+    <div class="grid">
+      ${list.map(levelCard).join("")}
+    </div>
+    ${list.length?"":`<p class="muted">${t("favoritesEmpty")}</p>`}
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — SETTINGS
+========================================= */
+
+function settingsPage(){
+  const s=BE.state.settings;
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("settings")}</h1>
+    <p class="page-description">Настрой BE под своё устройство.</p>
+
+    <section class="panel">
+      <h2>Язык интерфейса</h2>
+      <select id="settingLanguage" class="field">
+        <option value="ru" ${s.language==="ru"?"selected":""}>Русский</option>
+        <option value="en" ${s.language==="en"?"selected":""}>English</option>
+      </select>
+
+      <hr>
+      <h2>Производительность</h2>
+      <select id="settingPerformance" class="field">
+        <option value="balanced" ${s.performance==="balanced"?"selected":""}>Сбалансированная</option>
+        <option value="high" ${s.performance==="high"?"selected":""}>Максимальная графика</option>
+        <option value="low" ${s.performance==="low"?"selected":""}>Экономия ресурсов</option>
+      </select>
+      <p class="small muted">Экономия ресурсов уменьшает визуальные эффекты. Изображения по-прежнему загружаются по мере необходимости.</p>
+
+      <hr>
+      <h2>Анимации</h2>
+      <label>
+        <input id="settingAnimations" type="checkbox" ${s.animations?"checked":""}>
+        Включить анимации
+      </label>
+
+      <hr>
+      <h2>Звук</h2>
+      <label>
+        <input id="settingSound" type="checkbox" ${s.sound?"checked":""}>
+        Разрешить звуковые эффекты
+      </label>
+
+      <hr>
+      <h2>Отображение</h2>
+      <label>
+        <input id="settingDescriptions" type="checkbox" ${s.showDescriptions?"checked":""}>
+        Показывать описания в каталогах
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="saveSettings()">${t("saveSettings")}</button>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Резервное копирование</h2>
+      <p class="muted small">Экспортируй свои данные в JSON, чтобы сохранить их отдельно от браузера.</p>
+      <div class="actions">
+        <button class="btn" onclick="exportSave()">Экспортировать сохранение</button>
+        <button class="btn" onclick="importSave()">Импортировать сохранение</button>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Управление данными</h2>
+      <p class="muted small">Сброс удалит сохранённый прогресс, дневник, отзывы, предложения и настройки.</p>
+      <button class="btn btn-danger" onclick="resetSave()">Сбросить данные BE</button>
+      <p class="small muted">Версия ${BE.version}</p>
+    </section>
+  </div>`;
+}
+
+function saveSettings(){
+  const s=BE.state.settings;
+  s.language=$("#settingLanguage").value;
+  s.performance=$("#settingPerformance").value;
+  s.animations=$("#settingAnimations").checked;
+  s.sound=$("#settingSound").checked;
+  s.showDescriptions=$("#settingDescriptions").checked;
+  BE.language=s.language;
+  save(true);
+  applyPerformance();
+  render();
+  toast(s.language==="ru"?"Настройки сохранены":"Settings saved");
+}
+
+function applyPerformance(){
+  const settings=BE.state.settings;
+  document.body.classList.toggle(
+    "no-animations",!settings.animations
+  );
+  document.body.classList.toggle(
+    "low-performance",settings.performance==="low"
+  );
+  if(settings.performance==="low"){
+    document.documentElement.style.setProperty("--shadow","none");
+  }else{
+    document.documentElement.style.setProperty(
+      "--shadow","0 12px 40px #0005"
+    );
+  }
+}
+
+/* =========================================
+   BE 3.0 — EXPORT / IMPORT
+========================================= */
+
+function exportSave(){
+  const payload={
+    version:BE.version,
+    exportedAt:new Date().toISOString(),
+    state:BE.state
+  };
+  const blob=new Blob(
+    [JSON.stringify(payload,null,2)],
+    {type:"application/json"}
+  );
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="BE-3.0-backup.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Резервная копия создана");
+}
+
+function importSave(){
+  const input=document.createElement("input");
+  input.type="file";
+  input.accept=".json,application/json";
+  input.onchange=async()=>{
+    const file=input.files?.[0];
+    if(!file)return;
+    try{
+      const payload=JSON.parse(await file.text());
+      const data=payload.state||payload;
+      if(!data||typeof data!=="object"||Array.isArray(data)){
+        throw Error("Invalid save");
+      }
+      const allowed=[
+        "favorites","discovered","completed","recent",
+        "diary","achievements","reviews","suggestions","settings"
+      ];
+      const next={...BE.state};
+      allowed.forEach(key=>{
+        if(data[key]!==undefined)next[key]=data[key];
+      });
+      if(!Array.isArray(next.favorites)||
+         !Array.isArray(next.discovered)||
+         !Array.isArray(next.completed)||
+         !Array.isArray(next.diary)){
+        throw Error("Invalid data");
+      }
+      if(!confirm("Заменить сохранённые данные импортированными?"))return;
+      BE.state=next;
+      save(true);
+      applyPerformance();
+      render();
+      toast("Сохранение импортировано");
+    }catch(error){
+      console.error(error);
+      toast("Не удалось прочитать файл сохранения","error");
+    }
+  };
+  input.click();
+}
+
+function resetSave(){
+  if(!confirm("Точно сбросить все сохранённые данные BE?"))return;
+  if(!confirm("Последнее подтверждение: данные будут удалены из этого браузера."))return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+/* =========================================
+   BE 3.0 — REVIEWS
+========================================= */
+
+function reviewsMarkup(){
+  return `
+  <section class="section">
+    <h2>${t("reviews")}</h2>
+    <div class="panel">
+      <p class="muted small">${t("localOnly")}</p>
+      <textarea id="reviewInput" class="field"
+        maxlength="1500" placeholder="${t("reviewPlaceholder")}"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="addReview()">Опубликовать отзыв</button>
+      </div>
+    </div>
+    <div class="section">
+      ${BE.state.reviews.map((item,index)=>`
+        <article class="panel" style="margin-bottom:10px">
+          <div class="section-head">
+            <span class="small muted">${escapeHTML(item.date)}</span>
+            <button class="btn btn-small btn-danger"
+              onclick="deleteReview(${index})">Удалить</button>
+          </div>
+          <p style="white-space:pre-wrap">${escapeHTML(item.text)}</p>
+        </article>
+      `).join("")||'<p class="muted">Отзывов пока нет.</p>'}
+    </div>
+  </section>`;
+}
+
+function addReview(){
+  const input=$("#reviewInput");
+  const value=input.value.trim();
+  if(!value)return toast("Напиши отзыв","error");
+  BE.state.reviews.unshift({
+    text:value,
+    date:new Date().toLocaleString()
+  });
+  save(true);
+  render();
+  toast("Отзыв сохранён");
+}
+
+function deleteReview(index){
+  if(!confirm("Удалить отзыв?"))return;
+  BE.state.reviews.splice(index,1);
+  save(true);
+  render();
+}
+
+/* =========================================
+   BE 3.0 — SUGGESTIONS
+========================================= */
+
+function suggestionsMarkup(){
+  return `
+  <section class="section">
+    <h2>${t("suggestions")}</h2>
+    <div class="panel">
+      <p class="muted small">${t("localOnly")}</p>
+      <textarea id="suggestionInput" class="field"
+        maxlength="1500" placeholder="${t("suggestionPlaceholder")}"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="addSuggestion()">Отправить предложение</button>
+      </div>
+    </div>
+    <div class="section">
+      ${BE.state.suggestions.map((item,index)=>`
+        <article class="panel" style="margin-bottom:10px">
+          <div class="section-head">
+            <span class="small muted">${escapeHTML(item.date)}</span>
+            <button class="btn btn-small btn-danger"
+              onclick="deleteSuggestion(${index})">Удалить</button>
+          </div>
+          <p style="white-space:pre-wrap">${escapeHTML(item.text)}</p>
+        </article>
+      `).join("")||'<p class="muted">Предложений пока нет.</p>'}
+    </div>
+  </section>`;
+}
+
+function addSuggestion(){
+  const input=$("#suggestionInput");
+  const value=input.value.trim();
+  if(!value)return toast("Напиши предложение","error");
+  BE.state.suggestions.unshift({
+    text:value,
+    date:new Date().toLocaleString()
+  });
+  save(true);
+  render();
+  toast("Предложение сохранено");
+}
+
+function deleteSuggestion(index){
+  if(!confirm("Удалить предложение?"))return;
+  BE.state.suggestions.splice(index,1);
+  save(true);
+  render();
+}
+
+/* =========================================
+   BE 3.0 — ABOUT PAGE
+========================================= */
+
+function aboutPage(){
+  return `
+  <div class="page">
+    <h1 class="page-title">${t("about")}</h1>
+    <section class="panel">
+      <div class="eyebrow">PROJECT INFORMATION</div>
+      <h2 style="font-size:29px;margin:10px 0">Backrooms Explorer</h2>
+      <span class="tag">VERSION ${BE.version.toUpperCase()}</span>
+      <p class="detail-text">${t("aboutText")}</p>
+      <p><strong>Создатель:</strong> Матвей</p>
+      <p class="muted small">Самостоятельный фанатский проект, посвящённый исследованию Backrooms.</p>
+      <hr>
+      <h3>История обновлений</h3>
+      <div class="panel">
+        <strong>BE 3.0 PRE-RELEASE</strong>
+        <p class="muted small">Новая система каталогов, галерея, исследование, сохранения, настройки и адаптивный интерфейс.</p>
+      </div>
+      <div class="panel" style="margin-top:10px">
+        <strong>BE 2.x</strong>
+        <p class="muted small">Предыдущая версия проекта.</p>
+      </div>
+    </section>
+    ${reviewsMarkup()}
+    ${suggestionsMarkup()}
+  </div>`;
+}
+
+/* =========================================
+   BE 3.0 — IMMERSION
+========================================= */
+
+function toggleImmersion(){
+  BE.immersion=!BE.immersion;
+  document.body.classList.toggle("immersive",BE.immersion);
+  $("#immersionBtn").classList.toggle("active",BE.immersion);
+  toast(BE.immersion?t("immersionOn"):t("immersionOff"));
+}
+
+/* =========================================
+   BE 3.0 — NAVIGATION
+========================================= */
+
+const pageNames=[
+  "home","levels","map","entities","items",
+  "research","diary","favorites","about","settings"
+];
+
+function navigate(page){
+  if(!pageNames.includes(page)&&!page.startsWith("level:"))return;
+  BE.page=page;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("#navigation").addEventListener("click",event=>{
+  const button=event.target.closest("[data-page]");
+  if(button)navigate(button.dataset.page);
+});
+
+$("#randomBtn").addEventListener("click",randomLevel);
+$("#immersionBtn").addEventListener("click",toggleImmersion);
+
+/* =========================================
+   BE 3.0 — NAVIGATION TRANSLATION
+========================================= */
+
+const navKeys=[
+  "home","levels","map","entities","items",
+  "research","diary","favorites","about","settings"
+];
+
+function updateNavigation(){
+  $$("#navigation [data-page]").forEach(button=>{
+    button.textContent=t(button.dataset.page);
+  });
+}
+
+/* =========================================
+   BE 3.0 — RENDERER
+========================================= */
+
+function render(){
+  const content=$("#content");
+  const page=BE.page;
+
+  if(page==="home")content.innerHTML=homePage();
+  else if(page==="levels"){
+    content.innerHTML=levelsPage();
+    setupLevelFilters();
+  }
+  else if(page.startsWith("level:")){
+    content.innerHTML=detailPage(page.slice(6));
+  }
+  else if(page==="map")content.innerHTML=mapPage();
+  else if(page==="entities"){
+    content.innerHTML=entitiesPage();
+    setupEntityFilters();
+  }
+  else if(page==="items"){
+    content.innerHTML=itemsPage();
+    setupItemFilters();
+  }
+  else if(page==="research")content.innerHTML=researchPage();
+  else if(page==="diary")content.innerHTML=diaryPage();
+  else if(page==="favorites")content.innerHTML=favoritesPage();
+  else if(page==="about")content.innerHTML=aboutPage();
+  else if(page==="settings")content.innerHTML=settingsPage();
+  else content.innerHTML="<h1>Страница не найдена</h1>";
+
+  updateNavigation();
+
+  $$("#navigation [data-page]").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+}
+
+/* =========================================
+   BE 3.0 — ONBOARDING
+========================================= */
+
+function startOnboarding(){
+  const seen=localStorage.getItem("be30_intro_seen");
+  if(!seen)$("#onboarding").classList.remove("hidden");
+}
+
+function finishOnboarding(){
+  localStorage.setItem("be30_intro_seen","1");
+  $("#onboarding").classList.add("hidden");
+}
+
+$("#startExploring").addEventListener("click",()=>{
+  finishOnboarding();
+  navigate("levels");
+});
+
+$("#skipIntro").addEventListener("click",finishOnboarding);
+
+/* =========================================
+   BE 3.0 — HASH ROUTING
+========================================= */
+
+function readHash(){
+  const hash=decodeURIComponent(location.hash.slice(1));
+  if(hash.startsWith("level-")){
+    const id=hash.slice(6);
+    if(getLevel(id)){
+      BE.page="level:"+id;
+      openLevel(id);
+    }
+  }
+}
+
+window.addEventListener("hashchange",readHash);
+
+/* =========================================
+   BE 3.0 — STARTUP
+========================================= */
+
+function initializeBE(){
+  $("#loaderStatus").textContent="Загрузка сохранений...";
+  load();
+
+  if(!Array.isArray(BE.state.favorites))BE.state.favorites=[];
+  if(!Array.isArray(BE.state.discovered))BE.state.discovered=[];
+  if(!Array.isArray(BE.state.completed))BE.state.completed=[];
+  if(!Array.isArray(BE.state.recent))BE.state.recent=[];
+  if(!Array.isArray(BE.state.diary))BE.state.diary=[];
+  if(!Array.isArray(BE.state.achievements))BE.state.achievements=[];
+  if(!Array.isArray(BE.state.reviews))BE.state.reviews=[];
+  if(!Array.isArray(BE.state.suggestions))BE.state.suggestions=[];
+
+  $("#loaderStatus").textContent="Подготовка интерфейса...";
+  applyPerformance();
+  render();
+  readHash();
+
+  setTimeout(()=>{
+    $("#loader").classList.add("hidden");
+    startOnboarding();
+  },350);
+
+  console.info("Backrooms Explorer initialized:",BE.version);
+}
+
+initializeBE();
+
+</script>
+</body>
+</html>
