@@ -1,0 +1,3999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Backrooms Explorer — интерактивная энциклопедия Backrooms">
+<title>Backrooms Explorer — Release 3.0.0</title>
+
+<style>
+/* =========================================
+   BACKROOMS EXPLORER 3.0.0
+   DESIGN SYSTEM
+========================================= */
+
+:root {
+  color-scheme: dark;
+  --bg: #10131b;
+  --surface: rgba(28, 34, 47, .88);
+  --surface-2: rgba(38, 45, 60, .82);
+  --surface-3: rgba(51, 60, 78, .76);
+  --border: rgba(205, 220, 245, .14);
+  --border-light: rgba(225, 237, 255, .3);
+  --text: #edf2fa;
+  --muted: #9ba9bd;
+  --accent: #b8d8f4;
+  --accent-2: #8bb9df;
+  --danger: #e58d91;
+  --warning: #e5c58a;
+  --success: #9ed6b0;
+  --radius: 18px;
+  --radius-small: 12px;
+  --max: 1440px;
+  --shadow: 0 18px 60px rgba(0,0,0,.24);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(80,112,157,.17), transparent 38%),
+    radial-gradient(ellipse at 90% 28%, rgba(107,125,158,.12), transparent 35%),
+    linear-gradient(145deg, #10131b, #151b27 55%, #10141d);
+  background-attachment: fixed;
+}
+
+button, input, textarea, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+img { max-width: 100%; }
+a { color: var(--accent); }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.section { margin-top: 30px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ABSTRACT SVG BACKGROUND */
+
+.background-art {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .58;
+}
+
+.background-art .orbit {
+  fill: none;
+  stroke: rgba(180,210,245,.12);
+  stroke-width: 1;
+}
+
+.background-art .glow {
+  fill: url(#backgroundGlow);
+}
+
+.background-art .grid-lines {
+  stroke: rgba(180,205,235,.045);
+  stroke-width: 1;
+}
+
+/* LIQUID GLASS — WITHOUT BACKDROP BLUR */
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.105),
+      rgba(255,255,255,.025) 42%,
+      rgba(130,170,220,.045));
+  border: 1px solid rgba(220,235,255,.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.17),
+    inset 1px 0 0 rgba(255,255,255,.07),
+    inset -1px 0 0 rgba(160,195,235,.12),
+    0 12px 38px rgba(0,0,0,.2);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.55),
+    rgba(255,255,255,.04) 27%,
+    transparent 55%,
+    rgba(155,205,245,.28)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255,255,255,.035);
+  pointer-events: none;
+}
+
+.glass-button {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(220,235,255,.23);
+  border-radius: 13px;
+  padding: 10px 15px;
+  color: var(--text);
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.035)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    inset 1px 0 0 rgba(255,255,255,.08),
+    0 5px 18px rgba(0,0,0,.16);
+  transition: transform .2s, border-color .2s, background .2s;
+}
+
+.glass-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(195,225,255,.55);
+  background: linear-gradient(
+    145deg,
+    rgba(190,220,255,.2),
+    rgba(255,255,255,.055)
+  );
+}
+
+.glass-button:active { transform: scale(.98); }
+
+.glass-button.primary {
+  color: #101b29;
+  font-weight: 750;
+  border-color: rgba(220,240,255,.7);
+  background: linear-gradient(135deg, #d4e9fb, #94bfe1);
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  width: min(calc(100% - 24px), var(--max));
+  margin: 10px auto 0;
+  border-radius: 18px;
+}
+
+.header-inner {
+  min-height: 68px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: -.6px;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #152132;
+  background: linear-gradient(145deg,#e3f0ff,#8eb7dc);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.brand span { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar { display: none; }
+
+.nav button {
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 11px;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.nav button:hover,
+.nav button.active {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(255,255,255,.07);
+}
+
+.header-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+/* LAYOUT */
+
+.container {
+  width: min(100%, var(--max));
+  min-height: 76vh;
+  margin: auto;
+  padding: 28px 22px 75px;
+}
+
+.page { animation: pageIn .24s ease; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  margin: 0 0 7px;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: -1px;
+}
+
+.page-description {
+  margin: 0 0 23px;
+  color: var(--muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.section-head h2 { margin: 0; font-size: 20px; }
+
+.panel {
+  padding: 19px;
+  border-radius: var(--radius);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px,1fr));
+  gap: 15px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  padding: clamp(25px,5vw,58px);
+  border-radius: 26px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(160,205,245,.2), transparent 42%),
+    linear-gradient(120deg, rgba(30,43,61,.94), rgba(16,21,32,.72));
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  right: -80px;
+  top: -110px;
+  border: 1px solid rgba(210,230,255,.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(210,230,255,.025),
+    0 0 0 80px rgba(210,230,255,.018);
+}
+
+.hero-content { max-width: 720px; }
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 17px 0 12px;
+  font-size: clamp(38px,6vw,66px);
+  line-height: 1.06;
+  letter-spacing: -2px;
+}
+
+.hero p { max-width: 620px; color: #c4d0df; font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+
+/* CARDS */
+
+.card {
+  overflow: hidden;
+  border-radius: 17px;
+  transition: transform .2s, border-color .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-light);
+}
+
+.card-media {
+  position: relative;
+  height: 165px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.card:hover .card-media img { transform: scale(1.04); }
+.card-body { padding: 15px; }
+.card h3 { margin: 8px 0 5px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+.card-meta { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255,255,255,.055);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tag-danger { color: var(--danger); }
+.tag-warning { color: var(--warning); }
+.tag-success { color: var(--success); }
+
+/* INPUTS */
+
+.field {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  color: var(--text);
+  background: rgba(20,27,40,.8);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.field:focus { border-color: var(--accent-2); }
+textarea.field { min-height: 110px; resize: vertical; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0; }
+.toolbar .search { flex: 1; min-width: 190px; }
+.toolbar select { width: auto; min-width: 140px; }
+
+/* PROGRESS */
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#8eb9df,#d0e8ff);
+  transition: width .35s;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.stat-number { font-size: 29px; font-weight: 850; letter-spacing: -1px; }
+.stat-label { color: var(--muted); font-size: 12px; }
+
+/* LEVEL DETAILS */
+
+.detail-hero {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.detail-hero > img {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  opacity: .76;
+}
+
+.detail-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 27px;
+  background: linear-gradient(0deg,rgba(9,13,21,.96),transparent 90%);
+}
+
+.detail-overlay h1 { margin: 8px 0; font-size: clamp(28px,5vw,46px); }
+.detail-text { max-width: 850px; font-size: 14px; line-height: 1.9; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+
+.gallery-item {
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+  cursor: zoom-in;
+}
+
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* MAP */
+
+.map-wrap {
+  overflow: auto;
+  padding: 15px;
+  border-radius: 17px;
+}
+
+.map-svg { display: block; width: 100%; min-width: 650px; }
+.map-node { cursor: pointer; }
+.map-node rect { fill: #29374a; stroke: #8bb9df; stroke-width: 1.5; }
+.map-node:hover rect { fill: #405671; }
+.map-node text { fill: #edf2fa; font-size: 13px; text-anchor: middle; }
+
+/* MODALS */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.82);
+}
+
+.modal-box {
+  width: min(760px,100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 21px;
+  border-radius: 20px;
+}
+
+.modal-full {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #080b12;
+}
+
+.modal-full img {
+  max-width: 100%;
+  max-height: 78vh;
+  margin: auto;
+  object-fit: contain;
+}
+
+/* TOASTS */
+
+.toast-area {
+  position: fixed;
+  right: 17px;
+  bottom: 17px;
+  z-index: 150;
+  display: grid;
+  gap: 8px;
+  width: min(340px,calc(100vw - 34px));
+}
+
+.toast {
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #202b3b;
+  box-shadow: var(--shadow);
+  animation: pageIn .2s;
+}
+
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error { border-left: 3px solid var(--danger); }
+
+/* LOADER AND INTRO */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: #10131b;
+  text-align: center;
+}
+
+.loader-inner { width: min(320px,80vw); }
+.loader-logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+.loader-logo span { color: var(--accent); }
+.loader-bar { height: 3px; margin-top: 22px; overflow: hidden; background: #293346; }
+.loader-bar div {
+  width: 40%;
+  height: 100%;
+  background: var(--accent);
+  animation: loading 1.1s infinite ease-in-out;
+}
+
+@keyframes loading {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(300%); }
+}
+
+.onboarding {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5,8,14,.93);
+}
+
+.onboarding-box {
+  width: min(560px,100%);
+  padding: 30px;
+  border-radius: 23px;
+}
+
+.onboarding-box h1 { margin: 12px 0; font-size: 35px; }
+.onboarding-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-light);
+  border-radius: 15px;
+  color: var(--accent);
+  font-size: 23px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 27px 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer strong { color: var(--accent); }
+
+/* IMMERSION */
+
+body.immersive .header { opacity: .18; transition: opacity .2s; }
+body.immersive .header:hover { opacity: 1; }
+body.immersive .container { max-width: 1080px; }
+body.immersive .detail-hero { min-height: 410px; }
+
+/* ACCESSIBILITY / PERFORMANCE */
+
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.low-performance .card:hover { transform: none; }
+
+@media(max-width: 950px) {
+  .header-inner { flex-wrap: wrap; gap: 8px; }
+  .brand { margin-right: auto; }
+  .nav { order: 3; flex-basis: 100%; }
+}
+
+@media(max-width: 650px) {
+  .container { padding: 18px 12px 55px; }
+  .header { top: 5px; width: calc(100% - 10px); margin-top: 5px; }
+  .header-inner { padding: 9px 11px; }
+  .brand { font-size: 14px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .hero { min-height: 300px; padding: 24px; border-radius: 20px; }
+  .hero h1 { letter-spacing: -1.3px; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .card-media { height: 120px; }
+  .card-body { padding: 10px; }
+  .card h3 { font-size: 14px; }
+  .card p { font-size: 11px; }
+  .stat-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gallery-item { height: 130px; }
+  .panel { padding: 14px; }
+  .toolbar select { flex: 1; }
+  .detail-hero > img { height: 300px; }
+}
+
+@media(max-width: 360px) {
+  .grid, .gallery { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG BACKGROUND -->
+<svg class="background-art" viewBox="0 0 1440 900"
+     preserveAspectRatio="xMidYMid slice"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="backgroundGlow">
+      <stop offset="0" stop-color="#8dbce8" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8dbce8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="backgroundGrid" width="72" height="72"
+             patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" class="grid-lines" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" fill="url(#backgroundGrid)"/>
+  <ellipse class="glow" cx="1120" cy="210" rx="430" ry="330"/>
+  <ellipse class="glow" cx="240" cy="760" rx="350" ry="250"/>
+  <g class="orbit">
+    <circle cx="1120" cy="210" r="150"/>
+    <circle cx="1120" cy="210" r="210"/>
+    <circle cx="1120" cy="210" r="280"/>
+    <path d="M0 610L1440 130M0 760L1440 280"/>
+    <path d="M820 0L1440 620M1020 0L1440 420"/>
+  </g>
+</svg>
+
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">BACKROOMS <span>EXPLORER</span></div>
+    <p class="muted small">INITIALIZING EXPLORATION SYSTEM</p>
+    <div class="loader-bar"><div></div></div>
+    <p id="loaderStatus" class="small muted">Загрузка архива...</p>
+  </div>
+</div>
+
+<div id="app">
+  <header class="header glass">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>BACKROOMS <span>EXPLORER</span></div>
+      </div>
+
+      <nav class="nav" id="navigation">
+        <button data-page="home">Главная</button>
+        <button data-page="levels">Уровни</button>
+        <button data-page="map">Карта</button>
+        <button data-page="entities">Сущности</button>
+        <button data-page="items">Предметы</button>
+        <button data-page="research">Исследование</button>
+        <button data-page="diary">Журнал</button>
+        <button data-page="favorites">Избранное</button>
+        <button data-page="about">О проекте</button>
+        <button data-page="faq">FAQ</button>
+        <button data-page="settings">Настройки</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="glass-button" id="randomBtn" title="Случайный уровень">?</button>
+        <button class="glass-button" id="immersionBtn" title="Погружение">◉</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="content"></main>
+
+  <footer class="footer">
+    BACKROOMS EXPLORER · <strong>RELEASE 3.0.0</strong><br>
+    Independent Backrooms exploration project.<br>
+    Created with curiosity by Matvey.
+  </footer>
+</div>
+
+<div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="modalContent" class="modal-box glass"></div>
+</div>
+
+<div id="onboarding" class="onboarding hidden">
+  <div class="onboarding-box glass">
+    <div class="onboarding-mark">B</div>
+    <div class="eyebrow" style="margin-top:20px">WELCOME TO THE BACKROOMS</div>
+    <h1>Ты уже здесь.</h1>
+    <p class="muted">
+      Backrooms Explorer — интерактивный архив уровней,
+      сущностей и предметов. Исследуй неизвестное,
+      сохраняй открытия и прокладывай собственный путь.
+    </p>
+    <p class="small muted">
+      Независимый фанатский проект Матвея.
+    </p>
+    <div class="actions">
+      <button class="glass-button primary" id="startExploring">
+        Начать исследование
+      </button>
+      <button class="glass-button" id="skipIntro">Пропустить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ЧАСТЬ 2 ПРОДОЛЖАЕТСЯ ЗДЕСЬ -->
+  <script>
+/* =====================================================
+   BACKROOMS EXPLORER 3.0.0
+   PART 2 — DATABASE, SVG ENGINE, PROGRESS & ACHIEVEMENTS
+===================================================== */
+
+/* -----------------------------
+   1. STORAGE SYSTEM
+----------------------------- */
+
+const BE_STORAGE = {
+  progress: "be3_progress",
+  settings: "be3_settings",
+  favorites: "be3_favorites",
+  journal: "be3_journal",
+  achievements: "be3_achievements",
+  visited: "be3_visited",
+  firstVisit: "be3_first_visit"
+};
+
+function beRead(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.warn("BE storage read error:", key, error);
+    return fallback;
+  }
+}
+
+function beWrite(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.warn("BE storage write error:", key, error);
+    return false;
+  }
+}
+
+let beProgress = beRead(BE_STORAGE.progress, {
+  visited: [],
+  currentLevel: null,
+  totalVisits: 0,
+  discoveries: 0,
+  startDate: new Date().toISOString()
+});
+
+let beFavorites = beRead(BE_STORAGE.favorites, []);
+let beVisited = beRead(BE_STORAGE.visited, []);
+let beJournal = beRead(BE_STORAGE.journal, []);
+let beUnlocked = beRead(BE_STORAGE.achievements, []);
+let beSettings = beRead(BE_STORAGE.settings, {
+  animations: true,
+  immersive: false,
+  sound: false,
+  soundVolume: 0.25,
+  language: "ru",
+  compactCards: false,
+  showDescriptions: true
+});
+
+function saveProgress() {
+  beWrite(BE_STORAGE.progress, beProgress);
+  beWrite(BE_STORAGE.visited, beVisited);
+  beWrite(BE_STORAGE.favorites, beFavorites);
+  beWrite(BE_STORAGE.journal, beJournal);
+  beWrite(BE_STORAGE.achievements, beUnlocked);
+  beWrite(BE_STORAGE.settings, beSettings);
+}
+
+/* -----------------------------
+   2. LEVEL DATABASE
+----------------------------- */
+
+/*
+  kind:
+  classic — классический уровень
+  special — особый уровень
+  sublevel — подуровень
+  enigmatic — загадочный уровень
+
+  image:
+  null — использовать индивидуальную SVG-сцену.
+*/
+
+const BE_LEVELS = [
+  {
+    id: "0",
+    number: "0",
+    name: "The Lobby",
+    title: "Лобби",
+    kind: "classic",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Офисное пространство",
+    description: "Первое знакомство с Закулисьем. Бесконечные жёлтые комнаты, старые ковры и гудящие люминесцентные лампы.",
+    atmosphere: "Тишина, повторяющиеся помещения и странное ощущение дежавю.",
+    entities: "Наблюдения редки. Неизвестно, кто или что может находиться за пределами видимости.",
+    exits: "Некоторые переходы могут привести в другие уровни. Найти выход наружу крайне сложно.",
+    image: null,
+    colors: ["#b2a16b","#756e50","#e0c98b"],
+    tags: ["Классика","Офис","Жёлтый"]
+  },
+  {
+    id: "1",
+    number: "1",
+    name: "Habitable Zone",
+    title: "Обитаемая зона",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Подземные склады",
+    description: "Огромные бетонные помещения с колоннами, коробками и редкими источниками света.",
+    atmosphere: "Сырость, гул вентиляции и ощущение заброшенного промышленного объекта.",
+    entities: "Встречи с сущностями возможны. Следует сохранять осторожность.",
+    exits: "Переходы могут обнаруживаться в складских помещениях.",
+    image: null,
+    colors: ["#656b67","#343b3a","#9ca9a2"],
+    tags: ["Склад","Бетон","Туман"]
+  },
+  {
+    id: "2",
+    number: "2",
+    name: "Pipe Dreams",
+    title: "Трубные сны",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Технические коридоры",
+    description: "Длинные узкие коридоры, покрытые трубами, кабелями и техническими конструкциями.",
+    atmosphere: "Жаркий воздух, металлический шум и постоянный гул.",
+    entities: "Встречаются опасные сущности.",
+    exits: "Некоторые технические проходы ведут к другим уровням.",
+    image: null,
+    colors: ["#675c4d","#302f30","#a68c69"],
+    tags: ["Трубы","Техника","Коридоры"]
+  },
+  {
+    id: "3",
+    number: "3",
+    name: "Electrical Station",
+    title: "Электростанция",
+    kind: "classic",
+    danger: "4",
+    className: "Класс 4",
+    environment: "Промышленный комплекс",
+    description: "Сложная сеть помещений с электрическими системами, кабелями и оборудованием.",
+    atmosphere: "Гул трансформаторов и мерцающий свет.",
+    entities: "Могут встречаться в тёмных технических зонах.",
+    exits: "Переходы расположены в глубине комплекса.",
+    image: null,
+    colors: ["#454b4f","#252b32","#a5a8a3"],
+    tags: ["Электричество","Промышленность"]
+  },
+  {
+    id: "4",
+    number: "4",
+    name: "Abandoned Office",
+    title: "Заброшенный офис",
+    kind: "classic",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Офисные помещения",
+    description: "Пустые кабинеты, рабочие столы, перегородки и окна, за которыми нет привычного мира.",
+    atmosphere: "Спокойствие, нарушенное отсутствием людей.",
+    entities: "Относительно редкие встречи.",
+    exits: "Лифты, двери и коридоры могут вести дальше.",
+    image: null,
+    colors: ["#8a8c78","#4e5a50","#c5c5a8"],
+    tags: ["Офис","Пустота"]
+  },
+  {
+    id: "5",
+    number: "5",
+    name: "Terror Hotel",
+    title: "Отель ужасов",
+    kind: "classic",
+    danger: "4",
+    className: "Класс 4",
+    environment: "Старый гостиничный комплекс",
+    description: "Старомодный отель с длинными коридорами, ковровыми дорожками и комнатами.",
+    atmosphere: "Тёплый свет, старинная мебель и тревожная тишина.",
+    entities: "Опасные обитатели могут скрываться в гостиничных помещениях.",
+    exits: "Переходы встречаются в отдельных комнатах и коридорах.",
+    image: null,
+    colors: ["#805d49","#382c2a","#c59b71"],
+    tags: ["Отель","Винтаж","Коридоры"]
+  },
+  {
+    id: "6",
+    number: "6",
+    name: "Lights Out",
+    title: "Выключенный свет",
+    kind: "classic",
+    danger: "5",
+    className: "Класс 5",
+    environment: "Тёмное пространство",
+    description: "Пространство, в котором почти полностью отсутствует освещение.",
+    atmosphere: "Абсолютная темнота и неизвестность.",
+    entities: "Обнаружить опасность заранее крайне сложно.",
+    exits: "Найти переход без ориентиров очень трудно.",
+    image: null,
+    colors: ["#11121b","#252638","#50516b"],
+    tags: ["Темнота","Тишина"]
+  },
+  {
+    id: "7",
+    number: "7",
+    name: "Thalassophobia",
+    title: "Талассофобия",
+    kind: "classic",
+    danger: "5",
+    className: "Класс 5",
+    environment: "Подводное пространство",
+    description: "Огромное водное пространство с неизвестной глубиной и изолированными помещениями.",
+    atmosphere: "Вода, тишина и ощущение огромной пустоты.",
+    entities: "Неизвестные формы жизни могут находиться в глубине.",
+    exits: "Переходы связаны с отдельными участками уровня.",
+    image: null,
+    colors: ["#164b63","#092d43","#5b9db1"],
+    tags: ["Вода","Глубина"]
+  },
+  {
+    id: "8",
+    number: "8",
+    name: "Cave System",
+    title: "Система пещер",
+    kind: "classic",
+    danger: "4",
+    className: "Класс 4",
+    environment: "Подземные пещеры",
+    description: "Запутанная система естественных пещер, тоннелей и каменных залов.",
+    atmosphere: "Капли воды, холодный камень и эхо.",
+    entities: "Встречи возможны в глубоких участках.",
+    exits: "Некоторые тоннели могут привести к другим уровням.",
+    image: null,
+    colors: ["#51463e","#282a2b","#82766a"],
+    tags: ["Пещеры","Камень"]
+  },
+  {
+    id: "9",
+    number: "9",
+    name: "Darkened Suburbs",
+    title: "Затемнённые пригороды",
+    kind: "classic",
+    danger: "4",
+    className: "Класс 4",
+    environment: "Ночной пригород",
+    description: "Пустые дома, улицы и дворы, погружённые в непривычную ночную темноту.",
+    atmosphere: "Тусклые фонари, туман и полное отсутствие движения.",
+    entities: "Могут появляться в домах и на улицах.",
+    exits: "Двери и отдельные здания могут служить переходами.",
+    image: null,
+    colors: ["#333d50","#1b2432","#77859a"],
+    tags: ["Ночь","Улицы","Дома"]
+  },
+  {
+    id: "10",
+    number: "10",
+    name: "The Field of Wheat",
+    title: "Пшеничное поле",
+    kind: "classic",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Бесконечные поля",
+    description: "Пространство, заполненное высокими полями и сельскими пейзажами.",
+    atmosphere: "Ветер, открытое небо и чувство бесконечного пространства.",
+    entities: "Наблюдения зависят от конкретной области.",
+    exits: "Переходы могут быть скрыты среди полей.",
+    image: null,
+    colors: ["#a78b4e","#5e7047","#d4bc79"],
+    tags: ["Поле","Природа"]
+  },
+  {
+    id: "11",
+    number: "11",
+    name: "The Endless City",
+    title: "Бесконечный город",
+    kind: "classic",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Городская среда",
+    description: "Огромный город с улицами, зданиями и инфраструктурой, уходящими далеко за горизонт.",
+    atmosphere: "Пустые дороги и необычная городская тишина.",
+    entities: "Встречи возможны, но многие участки относительно спокойны.",
+    exits: "Переходы могут находиться внутри зданий.",
+    image: null,
+    colors: ["#6f7c83","#394951","#b2b8b4"],
+    tags: ["Город","Улицы"]
+  },
+  {
+    id: "12",
+    number: "12",
+    name: "The Matrix",
+    title: "Матрица",
+    kind: "enigmatic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Нестабильное пространство",
+    description: "Необычное пространство с повторяющимися архитектурными элементами и странной геометрией.",
+    atmosphere: "Ощущение сбоя реальности.",
+    entities: "Данные ограничены.",
+    exits: "Переходы нестабильны.",
+    image: null,
+    colors: ["#344c5b","#1b2935","#7c9ba8"],
+    tags: ["Геометрия","Аномалия"]
+  },
+  {
+    id: "13",
+    number: "13",
+    name: "The Thirteenth Floor",
+    title: "Тринадцатый этаж",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Многоэтажное здание",
+    description: "Повторяющиеся этажи и помещения, в которых трудно определить направление.",
+    atmosphere: "Старые лифты и одинаковые коридоры.",
+    entities: "Неизвестно.",
+    exits: "Лифты и лестницы.",
+    image: null,
+    colors: ["#77736a","#3d4147","#b0a994"],
+    tags: ["Этажи","Лифты"]
+  },
+  {
+    id: "14",
+    number: "14",
+    name: "Military Hospital",
+    title: "Военный госпиталь",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Заброшенный госпиталь",
+    description: "Старые медицинские помещения, пустые палаты и длинные больничные коридоры.",
+    atmosphere: "Холодный свет и стерильная пустота.",
+    entities: "Данные ограничены.",
+    exits: "Переходы могут находиться в палатах.",
+    image: null,
+    colors: ["#8b9994","#46575a","#c2c9bc"],
+    tags: ["Госпиталь","Палаты"]
+  },
+  {
+    id: "19",
+    number: "19",
+    name: "Attic Floor",
+    title: "Чердачный этаж",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Чердачные помещения",
+    description: "Запутанные пространства под крышами, деревянные балки и старые комнаты.",
+    atmosphere: "Пыль, скрип и слабый дневной свет.",
+    entities: "Встречи возможны.",
+    exits: "Люки и проходы между помещениями.",
+    image: null,
+    colors: ["#806a53","#43382f","#b49a78"],
+    tags: ["Чердак","Дерево"]
+  },
+  {
+    id: "21",
+    number: "21",
+    name: "Numbered Doors",
+    title: "Пронумерованные двери",
+    kind: "enigmatic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Коридоры с дверями",
+    description: "Длинные проходы, заполненные дверями с непонятными номерами.",
+    atmosphere: "Повторение и неизвестность.",
+    entities: "Данные ограничены.",
+    exits: "Двери могут вести в разные пространства.",
+    image: null,
+    colors: ["#706c61","#383d42","#a9a18d"],
+    tags: ["Двери","Номера"]
+  },
+  {
+    id: "22",
+    number: "22",
+    name: "The Library",
+    title: "Библиотека",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Библиотечное пространство",
+    description: "Бесконечные ряды книжных полок, читальные залы и тихие помещения.",
+    atmosphere: "Тишина, пыльные книги и мягкое освещение.",
+    entities: "Могут встречаться в отдалённых секциях.",
+    exits: "Переходы скрываются между стеллажами.",
+    image: null,
+    colors: ["#735b46","#3c302a","#b89a72"],
+    tags: ["Книги","Библиотека"]
+  },
+  {
+    id: "23",
+    number: "23",
+    name: "The Hotel",
+    title: "Гостиница",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Гостиничный комплекс",
+    description: "Множество гостиничных номеров, холлов и лестничных площадок.",
+    atmosphere: "Старые ковры и приглушённый свет.",
+    entities: "Данные ограничены.",
+    exits: "Двери номеров и лестницы.",
+    image: null,
+    colors: ["#79634f","#41352e","#c0a27d"],
+    tags: ["Отель","Номера"]
+  },
+  {
+    id: "25",
+    number: "25",
+    name: "The Cinema",
+    title: "Кинотеатр",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Старый кинотеатр",
+    description: "Пустые кинозалы, коридоры и помещения для посетителей.",
+    atmosphere: "Слабый свет экрана и бесконечное ожидание начала фильма.",
+    entities: "Наблюдения редки.",
+    exits: "Переходы могут находиться за экраном и в служебных помещениях.",
+    image: null,
+    colors: ["#574a48","#25242a","#a48a7d"],
+    tags: ["Кино","Залы"]
+  },
+  {
+    id: "27",
+    number: "27",
+    name: "The Wooden Rooms",
+    title: "Деревянные комнаты",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Деревянное здание",
+    description: "Комнаты, лестницы и коридоры, построенные из старого дерева.",
+    atmosphere: "Тёплые оттенки, скрип половиц и тишина.",
+    entities: "Данные ограничены.",
+    exits: "Лестницы и дверные проёмы.",
+    image: null,
+    colors: ["#98744f","#59422f","#d0ae7e"],
+    tags: ["Дерево","Комнаты"]
+  },
+  {
+    id: "28",
+    number: "28",
+    name: "The Warehouse",
+    title: "Склад",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Складские помещения",
+    description: "Большие залы, металлические конструкции и пустые стеллажи.",
+    atmosphere: "Эхо, пыль и далёкий металлический грохот.",
+    entities: "Встречи возможны.",
+    exits: "Переходы в складских секциях.",
+    image: null,
+    colors: ["#656b68","#30383a","#a1a99e"],
+    tags: ["Склад","Стеллажи"]
+  },
+  {
+    id: "31",
+    number: "31",
+    name: "The Arcade",
+    title: "Игровой зал",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Старый игровой зал",
+    description: "Пустые аркадные автоматы, неоновые вывески и длинные игровые помещения.",
+    atmosphere: "Мерцание экранов и электронные звуки.",
+    entities: "Данные ограничены.",
+    exits: "Переходы могут появляться в игровых залах.",
+    image: null,
+    colors: ["#473b67","#25233e","#9c82c4"],
+    tags: ["Аркады","Неон"]
+  },
+  {
+    id: "33",
+    number: "33",
+    name: "The Infinite Mall",
+    title: "Бесконечный торговый центр",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Торговый центр",
+    description: "Пустые магазины, эскалаторы, витрины и длинные торговые галереи.",
+    atmosphere: "Мягкий свет, тишина и ощущение закрытого торгового центра.",
+    entities: "Встречи возможны.",
+    exits: "Эскалаторы и служебные двери.",
+    image: null,
+    colors: ["#85847b","#454d52","#c2bda9"],
+    tags: ["Молл","Магазины"]
+  },
+  {
+    id: "34",
+    number: "34",
+    name: "The Sewers",
+    title: "Канализация",
+    kind: "classic",
+    danger: "4",
+    className: "Класс 4",
+    environment: "Подземные тоннели",
+    description: "Сеть влажных тоннелей и технических каналов.",
+    atmosphere: "Эхо воды и тяжёлый воздух.",
+    entities: "Возможны опасные встречи.",
+    exits: "Технические проходы.",
+    image: null,
+    colors: ["#465c50","#293b36","#849a7b"],
+    tags: ["Тоннели","Вода"]
+  },
+  {
+    id: "36",
+    number: "36",
+    name: "The Abandoned School",
+    title: "Заброшенная школа",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Школьное здание",
+    description: "Пустые классы, школьные коридоры и кабинеты.",
+    atmosphere: "Старые доски, парты и тишина после уроков.",
+    entities: "Данные ограничены.",
+    exits: "Лестницы и школьные двери.",
+    image: null,
+    colors: ["#8b8c79","#51564d","#c5c1a5"],
+    tags: ["Школа","Классы"]
+  },
+  {
+    id: "37",
+    number: "37",
+    name: "Sublimity",
+    title: "Сублимити",
+    kind: "special",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Poolrooms",
+    description: "Голубые бассейны, светлая плитка и переходы между водными залами.",
+    atmosphere: "Тихая вода, отражения и необыкновенно спокойная пустота.",
+    entities: "В некоторых областях наблюдения крайне редки.",
+    exits: "Переходы между бассейнами и коридорами.",
+    image: null,
+    colors: ["#65b7c9","#236a83","#b2e6e7"],
+    tags: ["Poolrooms","Бассейны"]
+  },
+  {
+    id: "38",
+    number: "38",
+    name: "The Greenhouse",
+    title: "Оранжерея",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Заросшие помещения",
+    description: "Большие помещения с растениями, стеклянными потолками и влажным воздухом.",
+    atmosphere: "Зелёный свет, листья и капли воды.",
+    entities: "Данные ограничены.",
+    exits: "Проходы между секциями.",
+    image: null,
+    colors: ["#426d51","#233e35","#a3bd7a"],
+    tags: ["Растения","Стекло"]
+  },
+  {
+    id: "39",
+    number: "39",
+    name: "The Forest",
+    title: "Лес",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Лесное пространство",
+    description: "Необычный лес, в котором деревья и тропы могут повторяться бесконечно.",
+    atmosphere: "Туман, ветер и слабый свет сквозь кроны.",
+    entities: "Могут скрываться среди деревьев.",
+    exits: "Необычные участки леса.",
+    image: null,
+    colors: ["#3e624e","#203b31","#819c75"],
+    tags: ["Лес","Туман"]
+  },
+  {
+    id: "42",
+    number: "42",
+    name: "The Station",
+    title: "Станция",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Железнодорожная станция",
+    description: "Пустые платформы, переходы и станции с неизвестным расписанием.",
+    atmosphere: "Далёкое эхо поездов и холодный свет.",
+    entities: "Возможны встречи.",
+    exits: "Платформы и переходы.",
+    image: null,
+    colors: ["#555f68","#2c3540","#9ba7ad"],
+    tags: ["Станция","Поезда"]
+  },
+  {
+    id: "43",
+    number: "43",
+    name: "The Aquarium",
+    title: "Аквариум",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Водные залы",
+    description: "Большие стеклянные панели, резервуары и пустые залы с голубым освещением.",
+    atmosphere: "Слабый гул воды и отражения на стенах.",
+    entities: "Данные ограничены.",
+    exits: "Переходы между залами.",
+    image: null,
+    colors: ["#236a83","#143a54","#78b9cc"],
+    tags: ["Аквариум","Вода"]
+  },
+  {
+    id: "44",
+    number: "44",
+    name: "The Desert",
+    title: "Пустыня",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Пустынное пространство",
+    description: "Бесконечные песчаные пространства и отдельные архитектурные объекты.",
+    atmosphere: "Жара, ветер и полное отсутствие ориентиров.",
+    entities: "Наблюдения редки.",
+    exits: "Отдельные структуры могут быть переходами.",
+    image: null,
+    colors: ["#b18a58","#74583c","#e1c28b"],
+    tags: ["Песок","Пустыня"]
+  },
+  {
+    id: "45",
+    number: "45",
+    name: "The Infinite Highway",
+    title: "Бесконечное шоссе",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Автомобильная трасса",
+    description: "Длинная дорога, уходящая к горизонту среди пустых пространств.",
+    atmosphere: "Дорожная разметка, ветер и бесконечное движение без машин.",
+    entities: "Данные ограничены.",
+    exits: "Переходы могут находиться вдоль дороги.",
+    image: null,
+    colors: ["#555e66","#292f36","#a0a9ad"],
+    tags: ["Шоссе","Дорога"]
+  },
+  {
+    id: "48",
+    number: "48",
+    name: "The Observatory",
+    title: "Обсерватория",
+    kind: "enigmatic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Астрономический комплекс",
+    description: "Залы с телескопами, окнами и необычным видом на звёздное небо.",
+    atmosphere: "Космическая тишина и далёкий свет.",
+    entities: "Данные ограничены.",
+    exits: "Переходы могут находиться в куполе.",
+    image: null,
+    colors: ["#273653","#111b32","#819bc5"],
+    tags: ["Космос","Звёзды"]
+  },
+  {
+    id: "52",
+    number: "52",
+    name: "The Suburban House",
+    title: "Пригородный дом",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Жилой дом",
+    description: "Пустые жилые комнаты, коридоры и лестницы обычного на первый взгляд дома.",
+    atmosphere: "Домашняя обстановка с ощущением неправильности.",
+    entities: "Данные ограничены.",
+    exits: "Двери и лестничные площадки.",
+    image: null,
+    colors: ["#81776b","#46443f","#b9a991"],
+    tags: ["Дом","Комнаты"]
+  },
+  {
+    id: "53",
+    number: "53",
+    name: "The Playground",
+    title: "Площадка",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Детская площадка",
+    description: "Пустые игровые площадки и яркие конструкции в безлюдном пространстве.",
+    atmosphere: "Необычный контраст между яркими цветами и тишиной.",
+    entities: "Данные ограничены.",
+    exits: "Переходы между игровыми зонами.",
+    image: null,
+    colors: ["#a77b60","#4d5e61","#d3b77e"],
+    tags: ["Площадка","Игры"]
+  },
+  {
+    id: "54",
+    number: "54",
+    name: "The Office Complex",
+    title: "Офисный комплекс",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Офисное здание",
+    description: "Повторяющиеся офисные помещения, переговорные и длинные коридоры.",
+    atmosphere: "Серый свет и монотонность.",
+    entities: "Возможны встречи.",
+    exits: "Лифты и двери.",
+    image: null,
+    colors: ["#7c8588","#414d55","#b2b9b4"],
+    tags: ["Офис","Коридоры"]
+  },
+  {
+    id: "55",
+    number: "55",
+    name: "The Snowfield",
+    title: "Снежное поле",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Заснеженная местность",
+    description: "Белые пространства, снежные поля и отдельные строения на горизонте.",
+    atmosphere: "Холод, снег и почти абсолютная тишина.",
+    entities: "Наблюдения редки.",
+    exits: "Отдельные постройки и необычные участки.",
+    image: null,
+    colors: ["#b9c8d2","#667c91","#e4edf0"],
+    tags: ["Снег","Зима"]
+  },
+  {
+    id: "61",
+    number: "61",
+    name: "The Train",
+    title: "Поезд",
+    kind: "classic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Поезд и вагоны",
+    description: "Состав с повторяющимися вагонами и бесконечными переходами между ними.",
+    atmosphere: "Ритмичный шум и приглушённое освещение.",
+    entities: "Данные ограничены.",
+    exits: "Двери между вагонами.",
+    image: null,
+    colors: ["#596b72","#2b3c43","#a0b6b5"],
+    tags: ["Поезд","Вагоны"]
+  },
+  {
+    id: "63",
+    number: "63",
+    name: "The Glass House",
+    title: "Стеклянный дом",
+    kind: "classic",
+    danger: "2",
+    className: "Класс 2",
+    environment: "Стеклянная архитектура",
+    description: "Комнаты и коридоры, окружённые стеклом и отражениями.",
+    atmosphere: "Свет, отражения и ощущение открытого пространства.",
+    entities: "Данные ограничены.",
+    exits: "Стеклянные двери.",
+    image: null,
+    colors: ["#6f94a2","#344c5b","#b9d9e0"],
+    tags: ["Стекло","Отражения"]
+  },
+  {
+    id: "69",
+    number: "69",
+    name: "The Endless Corridor",
+    title: "Бесконечный коридор",
+    kind: "enigmatic",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Повторяющийся коридор",
+    description: "Длинный коридор, в котором перспектива будто никогда не заканчивается.",
+    atmosphere: "Повторение дверей и одинаковых светильников.",
+    entities: "Данные ограничены.",
+    exits: "Возможны нестабильные переходы.",
+    image: null,
+    colors: ["#7a7770","#3b4147","#b3b0a3"],
+    tags: ["Коридор","Бесконечность"]
+  },
+  {
+    id: "94",
+    number: "94",
+    name: "Motion",
+    title: "Движение",
+    kind: "special",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Сюрреалистичный мир",
+    description: "Необычный уровень, наполненный странными пространствами и изменяющимися окружениями.",
+    atmosphere: "Сказочная, но тревожная атмосфера.",
+    entities: "Встречи зависят от области.",
+    exits: "Переходы могут быть нестабильными.",
+    image: null,
+    colors: ["#6d8191","#34485b","#b5c4c5"],
+    tags: ["Сюрреализм","Особый"]
+  },
+  {
+    id: "188",
+    number: "188",
+    name: "The Windows",
+    title: "Окна",
+    kind: "special",
+    danger: "3",
+    className: "Класс 3",
+    environment: "Повторяющиеся окна и помещения",
+    description: "Необычное пространство с бесконечными рядами окон, за которыми открываются странные виды.",
+    atmosphere: "Повторение, свет и ощущение наблюдения.",
+    entities: "Неизвестно.",
+    exits: "Некоторые окна могут быть связаны с переходами.",
+    image: null,
+    colors: ["#667b88","#2e414d","#b4cbd0"],
+    tags: ["Окна","Повторение"]
+  },
+  {
+    id: "974",
+    number: "974",
+    name: "Kitty's House",
+    title: "Дом Китти",
+    kind: "special",
+    danger: "1",
+    className: "Класс 1",
+    environment: "Уютный дом",
+    description: "Необычное домашнее пространство, отличающееся уютной обстановкой и присутствием кошачьих мотивов.",
+    atmosphere: "Тёплая, спокойная и слегка сюрреалистичная.",
+    entities: "Особые наблюдения связаны с местными обитателями.",
+    exits: "Переходы могут находиться в комнатах.",
+    image: null,
+    colors: ["#a68d77","#61534a","#e0c9a7"],
+    tags: ["Дом","Уют"]
+  },
+  {
+    id: "3999",
+    number: "3999",
+    name: "The End",
+    title: "Конец",
+    kind: "enigmatic",
+    danger: "5",
+    className: "Класс 5",
+    environment: "Компьютерное пространство",
+    description: "Место, связанное с цифровыми образами, архивами и представлением о финале путешествия.",
+    atmosphere: "Старые мониторы, экраны и ощущение последней записи.",
+    entities: "Информация противоречива.",
+    exits: "Переходы неизвестны.",
+    image: null,
+    colors: ["#35465d","#182536","#8ea7c4"],
+    tags: ["Финал","Компьютеры"]
+  },
+  {
+    id: "9223372036854775807",
+    number: "9223372036854775807",
+    name: "The Infinite Staircase",
+    title: "Бесконечная лестница",
+    kind: "enigmatic",
+    danger: "UNKNOWN",
+    className: "Неизвестный класс",
+    environment: "Бесконечная лестничная структура",
+    description: "Последний уровень архива. Невозможная лестница, пролёты которой уходят в пространство, не имеющее видимого конца. Её номер совпадает с максимальным положительным значением знакового 64-битного целого числа.",
+    atmosphere: "Невозможная перспектива, повторяющиеся пролёты, окна и холодный свет. Здесь само понятие расстояния теряет смысл.",
+    entities: "Достоверные сведения отсутствуют.",
+    exits: "Выход не подтверждён. Дальнейший маршрут неизвестен.",
+    image: null,
+    gallery: [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa4m1HNivQU9tSwPD8bH3vf125RhV5y1HgGWBB9cWw-A&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzAWLSoJDjhDmNA8S_eWAQKE21JmvxUcKj3KPAQPxcRQ&s=10"
+    ],
+    colors: ["#555e68","#242b36","#a9b8c6"],
+    tags: ["Последний","Лестница","Особый"]
+  }
+];
+
+if (BE_LEVELS.length !== 46) {
+  console.warn("BE: Проверьте количество уровней:", BE_LEVELS.length);
+}
+
+/* -----------------------------
+   3. LEVEL LOOKUP
+----------------------------- */
+
+function getLevel(id) {
+  return BE_LEVELS.find(level => String(level.id) === String(id));
+}
+
+function getLevelIndex(id) {
+  return BE_LEVELS.findIndex(level => String(level.id) === String(id));
+}
+
+function getRandomLevel() {
+  if (!BE_LEVELS.length) return null;
+  return BE_LEVELS[Math.floor(Math.random() * BE_LEVELS.length)];
+}
+
+function getDangerLabel(level) {
+  if (level.danger === "UNKNOWN") return "Неизвестно";
+
+  const labels = {
+    "1": "Безопасный",
+    "2": "Низкий риск",
+    "3": "Умеренный риск",
+    "4": "Опасный",
+    "5": "Критический"
+  };
+
+  return labels[level.danger] || "Неизвестно";
+}
+
+function getDangerClass(level) {
+  if (level.danger === "UNKNOWN") return "tag-warning";
+  if (Number(level.danger) >= 4) return "tag-danger";
+  if (Number(level.danger) <= 2) return "tag-success";
+  return "tag-warning";
+}
+
+/* -----------------------------
+   4. ORIGINAL SVG GENERATOR
+----------------------------- */
+
+const BE_SVG_SCENES = {
+  office: `
+    <rect width="900" height="520" fill="#b2a16b"/>
+    <path d="M0 0H900V350H0Z" fill="#c1b58b"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#786d52"/>
+    <path d="M0 0L300 90V350L0 350Z" fill="#9c9067"/>
+    <path d="M900 0L610 90V350L900 350Z" fill="#a99b6d"/>
+    <g fill="#e8d99f" opacity=".8">
+      <path d="M270 0H420L455 17H240Z"/>
+      <path d="M500 0H625L650 16H480Z"/>
+      <path d="M80 0H185L200 12H65Z"/>
+    </g>
+    <path d="M450 260L0 350M450 260L900 350" stroke="#d5c38c" stroke-width="3" opacity=".25"/>
+    <g stroke="#514d3d" stroke-width="4" opacity=".6">
+      <path d="M170 0V350M700 0V350"/>
+      <path d="M0 100L300 180M900 100L610 180"/>
+    </g>
+    <g fill="#dfd2a2" opacity=".22">
+      <rect x="350" y="130" width="170" height="85"/>
+      <rect x="60" y="190" width="120" height="70"/>
+    </g>
+  `,
+  warehouse: `
+    <rect width="900" height="520" fill="#41494a"/>
+    <path d="M0 0H900V350H0Z" fill="#69716d"/>
+    <path d="M0 350L450 265L900 350V520H0Z" fill="#30383b"/>
+    <path d="M0 0L220 110V350H0Z" fill="#555e5b"/>
+    <path d="M900 0L680 110V350H900Z" fill="#59625f"/>
+    <g fill="#c6c9b7" opacity=".7">
+      <path d="M350 0H500L515 18H335Z"/>
+      <path d="M100 0H210L225 17H90Z"/>
+      <path d="M650 0H755L770 17H640Z"/>
+    </g>
+    <g fill="#353d3e">
+      <rect x="110" y="160" width="45" height="190"/>
+      <rect x="745" y="150" width="45" height="200"/>
+    </g>
+    <g stroke="#a5aaa1" stroke-width="5" opacity=".45">
+      <path d="M0 200L450 100L900 200"/>
+      <path d="M0 260L450 160L900 260"/>
+    </g>
+    <path d="M450 265V520" stroke="#929a90" stroke-width="3" opacity=".2"/>
+  `,
+  pipes: `
+    <rect width="900" height="520" fill="#403c38"/>
+    <path d="M0 0H900V350H0Z" fill="#625b52"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#2d302f"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M0 90H900" stroke="#a58a6c" stroke-width="24"/>
+      <path d="M0 145H900" stroke="#777b77" stroke-width="13"/>
+      <path d="M0 205H900" stroke="#a68c70" stroke-width="10"/>
+      <path d="M0 260H900" stroke="#4b5353" stroke-width="18"/>
+      <path d="M120 0V350M220 0V350M690 0V350" stroke="#88765f" stroke-width="9"/>
+    </g>
+    <g stroke="#d1b38c" stroke-width="4" opacity=".45">
+      <path d="M0 90L450 0L900 90"/>
+      <path d="M0 205L450 120L900 205"/>
+    </g>
+  `,
+  hotel: `
+    <rect width="900" height="520" fill="#534038"/>
+    <path d="M0 0H900V355H0Z" fill="#86664f"/>
+    <path d="M0 355L450 260L900 355V520H0Z" fill="#5a4035"/>
+    <path d="M0 0L290 110V355H0Z" fill="#77543f"/>
+    <path d="M900 0L610 110V355H900Z" fill="#704c3c"/>
+    <g fill="#f0c98c" opacity=".65">
+      <rect x="340" y="25" width="180" height="9" rx="4"/>
+      <rect x="100" y="35" width="90" height="7" rx="3"/>
+      <rect x="710" y="35" width="90" height="7" rx="3"/>
+    </g>
+    <g fill="#332b2b">
+      <rect x="100" y="130" width="80" height="170"/>
+      <rect x="720" y="130" width="80" height="170"/>
+    </g>
+    <g stroke="#c49b70" stroke-width="3" opacity=".35">
+      <path d="M450 260L0 355M450 260L900 355"/>
+      <path d="M0 100L290 180M900 100L610 180"/>
+    </g>
+  `,
+  dark: `
+    <rect width="900" height="520" fill="#10121b"/>
+    <path d="M0 0H900V350H0Z" fill="#181a26"/>
+    <path d="M0 350L450 250L900 350V520H0Z" fill="#0a0c13"/>
+    <g stroke="#5e6380" stroke-width="3" opacity=".25">
+      <path d="M0 100L450 250L900 100"/>
+      <path d="M0 200L450 250L900 200"/>
+      <path d="M100 0L450 250L800 0"/>
+    </g>
+    <path d="M390 0H510V4H390Z" fill="#b6c4e8" opacity=".45"/>
+    <ellipse cx="450" cy="290" rx="120" ry="45" fill="#48516c" opacity=".13"/>
+  `,
+  water: `
+    <rect width="900" height="520" fill="#174b65"/>
+    <path d="M0 0H900V350H0Z" fill="#28738a"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#15506b"/>
+    <g fill="none" stroke="#a1e0e5" stroke-width="5" opacity=".38">
+      <path d="M0 100H900"/>
+      <path d="M0 180H900"/>
+      <path d="M0 260H900"/>
+    </g>
+    <g fill="#a3dce2" opacity=".23">
+      <rect x="130" y="50" width="170" height="180"/>
+      <rect x="600" y="50" width="170" height="180"/>
+    </g>
+    <path d="M450 260L0 350M450 260L900 350" stroke="#c2f2f1" stroke-width="4" opacity=".35"/>
+  `,
+  cave: `
+    <rect width="900" height="520" fill="#37332f"/>
+    <path d="M0 0Q200 90 350 10T900 20V350H0Z" fill="#61564b"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#272729"/>
+    <g fill="#37312e">
+      <path d="M0 0L110 120L190 0Z"/>
+      <path d="M250 0L340 150L410 0Z"/>
+      <path d="M650 0L750 120L830 0Z"/>
+    </g>
+    <g fill="#a0a18a" opacity=".4">
+      <ellipse cx="450" cy="300" rx="120" ry="30"/>
+    </g>
+  `,
+  city: `
+    <rect width="900" height="520" fill="#303e4c"/>
+    <path d="M0 0H900V350H0Z" fill="#56636a"/>
+    <path d="M0 350L450 270L900 350V520H0Z" fill="#303940"/>
+    <g fill="#39454d">
+      <rect x="30" y="90" width="170" height="260"/>
+      <rect x="700" y="70" width="170" height="280"/>
+      <rect x="250" y="150" width="100" height="200"/>
+      <rect x="560" y="140" width="90" height="210"/>
+    </g>
+    <g fill="#b8c7c5" opacity=".55">
+      <path d="M70 130H100V170H70Z M130 130H160V170H130Z"/>
+      <path d="M740 120H770V160H740Z M800 120H830V160H800Z"/>
+    </g>
+    <path d="M450 270V520" stroke="#d3d1ba" stroke-width="3" opacity=".3"/>
+  `,
+  field: `
+    <rect width="900" height="520" fill="#9a9a75"/>
+    <path d="M0 0H900V280H0Z" fill="#8c9a92"/>
+    <path d="M0 260Q250 220 450 280T900 250V520H0Z" fill="#9b8c4c"/>
+    <g stroke="#c3b36b" stroke-width="4" opacity=".7">
+      <path d="M30 520L150 250M90 520L190 250M180 520L260 250"/>
+      <path d="M700 520L620 250M800 520L690 250M880 520L760 250"/>
+    </g>
+    <path d="M0 270H900" stroke="#d2c78c" stroke-width="3" opacity=".3"/>
+  `,
+  forest: `
+    <rect width="900" height="520" fill="#263d36"/>
+    <path d="M0 0H900V350H0Z" fill="#496657"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#263c31"/>
+    <g fill="#1e342c">
+      <path d="M80 350L110 100L150 350Z"/>
+      <path d="M200 350L240 40L280 350Z"/>
+      <path d="M680 350L720 80L760 350Z"/>
+      <path d="M800 350L840 130L880 350Z"/>
+    </g>
+    <g fill="#6f9872" opacity=".6">
+      <ellipse cx="110" cy="120" rx="85" ry="100"/>
+      <ellipse cx="240" cy="70" rx="90" ry="100"/>
+      <ellipse cx="720" cy="100" rx="90" ry="100"/>
+      <ellipse cx="840" cy="150" rx="75" ry="90"/>
+    </g>
+    <path d="M450 260L0 350M450 260L900 350" stroke="#a8b990" stroke-width="3" opacity=".25"/>
+  `,
+  snow: `
+    <rect width="900" height="520" fill="#71879b"/>
+    <path d="M0 0H900V300H0Z" fill="#a9c1d0"/>
+    <path d="M0 300Q250 240 450 310T900 290V520H0Z" fill="#d9e4e9"/>
+    <path d="M0 360L450 290L900 360" stroke="#ffffff" stroke-width="8" opacity=".35"/>
+    <g fill="#718797">
+      <path d="M100 300L150 200L200 300Z"/>
+      <path d="M700 310L750 210L800 310Z"/>
+    </g>
+    <g fill="#eaf3f5" opacity=".65">
+      <circle cx="130" cy="80" r="3"/>
+      <circle cx="330" cy="160" r="3"/>
+      <circle cx="650" cy="110" r="3"/>
+      <circle cx="810" cy="190" r="3"/>
+    </g>
+  `,
+  stairs: `
+    <rect width="900" height="520" fill="#303a46"/>
+    <path d="M0 0H900V520H0Z" fill="#38424d"/>
+    <path d="M0 520L450 230L900 520Z" fill="#222b36"/>
+    <g fill="#78838b" stroke="#b4c0c8" stroke-width="2">
+      <path d="M300 420L450 340L600 420L450 460Z"/>
+      <path d="M335 380L450 320L565 380L450 420Z"/>
+      <path d="M365 340L450 295L535 340L450 380Z"/>
+      <path d="M390 300L450 270L510 300L450 330Z"/>
+      <path d="M410 265L450 242L490 265L450 290Z"/>
+    </g>
+    <g fill="none" stroke="#d6e1e8" stroke-width="3" opacity=".55">
+      <path d="M300 420L300 520M600 420L600 520"/>
+      <path d="M450 230V0"/>
+    </g>
+    <g fill="#d8e7ee" opacity=".18">
+      <ellipse cx="450" cy="115" rx="180" ry="90"/>
+    </g>
+  `,
+  windows: `
+    <rect width="900" height="520" fill="#536b7a"/>
+    <path d="M0 0H900V350H0Z" fill="#728c9a"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#3e505d"/>
+    <g fill="#192a38" stroke="#c2d5d9" stroke-width="5">
+      <rect x="100" y="55" width="140" height="205"/>
+      <rect x="380" y="55" width="140" height="205"/>
+      <rect x="660" y="55" width="140" height="205"/>
+    </g>
+    <g stroke="#b8d1d6" stroke-width="3" opacity=".8">
+      <path d="M170 55V260M100 155H240"/>
+      <path d="M450 55V260M380 155H520"/>
+      <path d="M730 55V260M660 155H800"/>
+    </g>
+  `,
+  officeSchool: `
+    <rect width="900" height="520" fill="#888b7d"/>
+    <path d="M0 0H900V350H0Z" fill="#a2a28d"/>
+    <path d="M0 350L450 265L900 350V520H0Z" fill="#5d615b"/>
+    <g fill="#4a504e">
+      <rect x="80" y="150" width="150" height="95"/>
+      <rect x="360" y="150" width="180" height="95"/>
+      <rect x="670" y="150" width="150" height="95"/>
+    </g>
+    <g fill="#c8c4aa">
+      <rect x="100" y="175" width="110" height="7"/>
+      <rect x="390" y="175" width="120" height="7"/>
+      <rect x="690" y="175" width="110" height="7"/>
+    </g>
+    <path d="M0 350L450 265L900 350" stroke="#d5d2bb" stroke-width="3" opacity=".2"/>
+  `,
+  cinema: `
+    <rect width="900" height="520" fill="#392f38"/>
+    <path d="M0 0H900V350H0Z" fill="#51424b"/>
+    <path d="M0 350L450 265L900 350V520H0Z" fill="#211f29"/>
+    <rect x="300" y="70" width="300" height="165" fill="#d7c8a4" opacity=".6"/>
+    <rect x="325" y="90" width="250" height="125" fill="#a6b1b2" opacity=".35"/>
+    <g fill="#201d27">
+      <path d="M0 360L120 300L230 350V430H0Z"/>
+      <path d="M900 360L780 300L670 350V430H900Z"/>
+    </g>
+    <path d="M450 265L0 350M450 265L900 350" stroke="#9d7f85" stroke-width="3" opacity=".25"/>
+  `,
+  glass: `
+    <rect width="900" height="520" fill="#496b7a"/>
+    <path d="M0 0H900V350H0Z" fill="#7198a6"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#2e5263"/>
+    <g fill="#b4d9df" opacity=".24" stroke="#d4eff0" stroke-width="5">
+      <path d="M100 50H300V300H100Z"/>
+      <path d="M600 50H800V300H600Z"/>
+    </g>
+    <g stroke="#d4eff0" stroke-width="4" opacity=".5">
+      <path d="M200 50V300M700 50V300"/>
+      <path d="M100 175H300M600 175H800"/>
+    </g>
+  `,
+  desert: `
+    <rect width="900" height="520" fill="#c2a174"/>
+    <path d="M0 0H900V270H0Z" fill="#aab3ae"/>
+    <path d="M0 300Q250 210 450 310T900 280V520H0Z" fill="#b68e57"/>
+    <path d="M0 390Q300 310 500 390T900 360V520H0Z" fill="#d0a66d"/>
+    <g fill="#82745f" opacity=".65">
+      <rect x="620" y="155" width="80" height="135"/>
+      <rect x="640" y="120" width="40" height="35"/>
+    </g>
+  `,
+  generic: `
+    <rect width="900" height="520" fill="#39434f"/>
+    <path d="M0 0H900V350H0Z" fill="#66737c"/>
+    <path d="M0 350L450 260L900 350V520H0Z" fill="#303943"/>
+    <path d="M0 0L300 100V350H0Z" fill="#4e5a64"/>
+    <path d="M900 0L600 100V350H900Z" fill="#53616a"/>
+    <path d="M450 260L0 350M450 260L900 350" stroke="#b5c4c9" stroke-width="3" opacity=".3"/>
+    <g fill="#c7d6dd" opacity=".35">
+      <path d="M360 0H540L550 12H350Z"/>
+    </g>
+  `
+};
+
+function beEscapeSVG(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&apos;"
+  }[char]));
+}
+
+function beSceneForLevel(level) {
+  const id = String(level.id);
+
+  if (id === "0") return "office";
+  if (id === "1" || id === "28") return "warehouse";
+  if (id === "2" || id === "3") return "pipes";
+  if (id === "5" || id === "23") return "hotel";
+  if (id === "6") return "dark";
+  if (id === "7" || id === "37" || id === "43") return "water";
+  if (id === "8") return "cave";
+  if (id === "9" || id === "11") return "city";
+  if (id === "10") return "field";
+  if (id === "19" || id === "27") return "generic";
+  if (id === "22") return "office";
+  if (id === "25") return "cinema";
+  if (id === "31") return "cinema";
+  if (id === "33") return "city";
+  if (id === "34") return "pipes";
+  if (id === "36") return "officeSchool";
+  if (id === "38" || id === "39") return "forest";
+  if (id === "42" || id === "61") return "generic";
+  if (id === "44") return "desert";
+  if (id === "45") return "city";
+  if (id === "48") return "dark";
+  if (id === "52") return "hotel";
+  if (id === "53") return "officeSchool";
+  if (id === "54") return "office";
+  if (id === "55") return "snow";
+  if (id === "63") return "glass";
+  if (id === "69") return "generic";
+  if (id === "94") return "generic";
+  if (id === "188") return "windows";
+  if (id === "974") return "hotel";
+  if (id === "3999") return "dark";
+  if (id === "9223372036854775807") return "stairs";
+
+  return "generic";
+}
+
+function beGenerateSVG(level, variant = 0) {
+  const sceneName = beSceneForLevel(level);
+  const scene = BE_SVG_SCENES[sceneName] || BE_SVG_SCENES.generic;
+  const colors = level.colors || ["#39434f","#202a36","#a5b7c4"];
+
+  const title = beEscapeSVG(level.title || level.name);
+  const number = beEscapeSVG(level.number);
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="900" height="520" viewBox="0 0 900 520">
+    <defs>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+      </linearGradient>
+      <radialGradient id="light">
+        <stop offset="0" stop-color="${colors[2]}" stop-opacity=".3"/>
+        <stop offset="1" stop-color="${colors[2]}" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r=".55" fill="#fff" opacity=".12"/>
+      </pattern>
+    </defs>
+    ${scene}
+    <rect width="900" height="520" fill="url(#light)"/>
+    <rect width="900" height="520" fill="url(#shade)"/>
+    <rect width="900" height="520" fill="url(#grain)" opacity=".3"/>
+    <path d="M0 0H900V520H0Z" fill="none"
+          stroke="${colors[2]}" stroke-opacity=".35" stroke-width="2"/>
+    <g font-family="Arial,sans-serif" fill="#fff">
+      <text x="36" y="450" font-size="15" letter-spacing="4"
+            opacity=".7">BACKROOMS EXPLORER ARCHIVE</text>
+      <text x="36" y="484" font-size="26" font-weight="bold"
+            opacity=".92">${title}</text>
+      <text x="864" y="484" font-size="15" text-anchor="end"
+            opacity=".65">LEVEL ${number}</text>
+    </g>
+  </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* -----------------------------
+   5. IMAGE RESOLUTION
+----------------------------- */
+
+/*
+  Сюда в следующей части подключается карта старых
+  фотографий из исходного проекта.
+
+  Старые адреса не выдумываем и не заменяем.
+*/
+
+const BE_LEGACY_IMAGES = window.BE_LEGACY_IMAGES || {};
+
+function beGetLevelImage(level) {
+  if (!level) return "";
+
+  const legacy = BE_LEGACY_IMAGES[String(level.id)];
+
+  if (legacy && typeof legacy === "string") {
+    return legacy;
+  }
+
+  if (level.gallery && level.gallery.length) {
+    return level.gallery[0];
+  }
+
+  return beGenerateSVG(level);
+}
+
+function beImageFallback(img, levelId) {
+  const level = getLevel(levelId);
+  if (!level) return;
+
+  img.onerror = null;
+  img.src = beGenerateSVG(level);
+}
+
+/* -----------------------------
+   6. VISIT TRACKER
+----------------------------- */
+
+function beVisitLevel(id) {
+  const level = getLevel(id);
+  if (!level) return false;
+
+  const levelId = String(level.id);
+  const now = new Date().toISOString();
+
+  beProgress.currentLevel = levelId;
+  beProgress.totalVisits = (beProgress.totalVisits || 0) + 1;
+
+  if (!beVisited.some(item => String(item.id) === levelId)) {
+    beVisited.unshift({
+      id: levelId,
+      date: now
+    });
+
+    beProgress.visited = beVisited.map(item => String(item.id));
+    beProgress.discoveries = beVisited.length;
+
+    beAddJournalEntry(
+      "Открытие уровня",
+      `Впервые исследован уровень ${level.number}: ${level.title}.`,
+      "discovery"
+    );
+  } else {
+    const record = beVisited.find(item => String(item.id) === levelId);
+    if (record) record.lastVisit = now;
+  }
+
+  beVisited = beVisited.slice(0, 100);
+  saveProgress();
+  beCheckAchievements();
+
+  return true;
+}
+
+function beGetVisitCount() {
+  return beVisited.length;
+}
+
+function beGetTotalVisits() {
+  return beProgress.totalVisits || 0;
+}
+
+/* -----------------------------
+   7. FAVORITES
+----------------------------- */
+
+function beIsFavorite(id) {
+  return beFavorites.map(String).includes(String(id));
+}
+
+function beToggleFavorite(id) {
+  const level = getLevel(id);
+  if (!level) return false;
+
+  const key = String(id);
+
+  if (beIsFavorite(key)) {
+    beFavorites = beFavorites.filter(item => String(item) !== key);
+    beToast("Уровень удалён из избранного");
+  } else {
+    beFavorites.push(key);
+    beToast("Уровень добавлен в избранное", "success");
+  }
+
+  saveProgress();
+  beCheckAchievements();
+
+  return beIsFavorite(key);
+}
+
+/* -----------------------------
+   8. JOURNAL
+----------------------------- */
+
+function beAddJournalEntry(title, text, type = "note") {
+  const entry = {
+    id: "entry_" + Date.now() + "_" + Math.random().toString(36).slice(2,8),
+    title,
+    text,
+    type,
+    date: new Date().toISOString()
+  };
+
+  beJournal.unshift(entry);
+  beJournal = beJournal.slice(0, 200);
+  saveProgress();
+
+  return entry;
+}
+
+function beDeleteJournalEntry(id) {
+  beJournal = beJournal.filter(entry => entry.id !== id);
+  saveProgress();
+}
+
+/* -----------------------------
+   9. ACHIEVEMENTS
+----------------------------- */
+
+const BE_ACHIEVEMENTS = [
+  {
+    id: "first_step",
+    title: "Первый шаг",
+    description: "Впервые открыть уровень.",
+    icon: "◈",
+    hidden: false,
+    condition: () => beGetVisitCount() >= 1
+  },
+  {
+    id: "five_levels",
+    title: "Начинающий исследователь",
+    description: "Исследовать 5 разных уровней.",
+    icon: "⌖",
+    hidden: false,
+    condition: () => beGetVisitCount() >= 5
+  },
+  {
+    id: "ten_levels",
+    title: "Путешественник",
+    description: "Исследовать 10 разных уровней.",
+    icon: "⌁",
+    hidden: false,
+    condition: () => beGetVisitCount() >= 10
+  },
+  {
+    id: "twenty_levels",
+    title: "Опытный исследователь",
+    description: "Исследовать 20 разных уровней.",
+    icon: "◇",
+    hidden: false,
+    condition: () => beGetVisitCount() >= 20
+  },
+  {
+    id: "all_levels",
+    title: "Архивариус",
+    description: "Исследовать все уровни архива.",
+    icon: "▤",
+    hidden: false,
+    condition: () => beGetVisitCount() >= BE_LEVELS.length
+  },
+  {
+    id: "first_favorite",
+    title: "На память",
+    description: "Добавить первый уровень в избранное.",
+    icon: "☆",
+    hidden: false,
+    condition: () => beFavorites.length >= 1
+  },
+  {
+    id: "five_favorites",
+    title: "Коллекционер",
+    description: "Добавить 5 уровней в избранное.",
+    icon: "✧",
+    hidden: false,
+    condition: () => beFavorites.length >= 5
+  },
+  {
+    id: "journal_entry",
+    title: "Первые записи",
+    description: "Создать запись в журнале.",
+    icon: "▧",
+    hidden: false,
+    condition: () => beJournal.some(entry => entry.type === "note")
+  },
+  {
+    id: "ten_entries",
+    title: "Хронист",
+    description: "Собрать 10 записей в журнале.",
+    icon: "▤",
+    hidden: false,
+    condition: () => beJournal.filter(entry => entry.type === "note").length >= 10
+  },
+  {
+    id: "staircase",
+    title: "За пределами счёта",
+    description: "Открыть Бесконечную лестницу.",
+    icon: "∞",
+    hidden: true,
+    condition: () => beVisited.some(item => String(item.id) === "9223372036854775807")
+  },
+  {
+    id: "level_0",
+    title: "Жёлтая память",
+    description: "Исследовать уровень 0.",
+    icon: "▦",
+    hidden: false,
+    condition: () => beVisited.some(item => String(item.id) === "0")
+  },
+  {
+    id: "level_37",
+    title: "Тихая вода",
+    description: "Исследовать уровень 37.",
+    icon: "≈",
+    hidden: true,
+    condition: () => beVisited.some(item => String(item.id) === "37")
+  },
+  {
+    id: "level_188",
+    title: "За окном",
+    description: "Исследовать уровень 188.",
+    icon: "▣",
+    hidden: true,
+    condition: () => beVisited.some(item => String(item.id) === "188")
+  },
+  {
+    id: "level_3999",
+    title: "Последняя запись",
+    description: "Исследовать уровень 3999.",
+    icon: "⌘",
+    hidden: true,
+    condition: () => beVisited.some(item => String(item.id) === "3999")
+  },
+  {
+    id: "ten_visits",
+    title: "Снова и снова",
+    description: "Совершить 10 посещений уровней.",
+    icon: "↻",
+    hidden: false,
+    condition: () => beGetTotalVisits() >= 10
+  },
+  {
+    id: "twentyfive_visits",
+    title: "Привычный маршрут",
+    description: "Совершить 25 посещений уровней.",
+    icon: "⌁",
+    hidden: false,
+    condition: () => beGetTotalVisits() >= 25
+  },
+  {
+    id: "all_favorites",
+    title: "Собственная коллекция",
+    description: "Добавить 10 уровней в избранное.",
+    icon: "✦",
+    hidden: true,
+    condition: () => beFavorites.length >= 10
+  },
+  {
+    id: "night_researcher",
+    title: "Ночной исследователь",
+    description: "Открыть архив в ночное время.",
+    icon: "☾",
+    hidden: true,
+    condition: () => {
+      const hour = new Date().getHours();
+      return hour >= 0 && hour < 5;
+    }
+  },
+  {
+    id: "explorer_25",
+    title: "Двадцать пять открытий",
+    description: "Исследовать 25 разных уровней.",
+    icon: "✧",
+    hidden: false,
+    condition: () => beGetVisitCount() >= 25
+  },
+  {
+    id: "collector_20",
+    title: "Большая коллекция",
+    description: "Добавить 20 уровней в избранное.",
+    icon: "★",
+    hidden: true,
+    condition: () => beFavorites.length >= 20
+  }
+];
+
+function beHasAchievement(id) {
+  return beUnlocked.includes(id);
+}
+
+function beUnlockAchievement(achievement) {
+  if (beHasAchievement(achievement.id)) return;
+
+  beUnlocked.push(achievement.id);
+  saveProgress();
+
+  beToast(
+    "Получено достижение: " + achievement.title,
+    "success"
+  );
+
+  beAddJournalEntry(
+    "Получено достижение",
+    achievement.title + " — " + achievement.description,
+    "achievement"
+  );
+}
+
+function beCheckAchievements() {
+  BE_ACHIEVEMENTS.forEach(achievement => {
+    try {
+      if (!beHasAchievement(achievement.id) && achievement.condition()) {
+        beUnlockAchievement(achievement);
+      }
+    } catch (error) {
+      console.warn("BE achievement error:", achievement.id, error);
+    }
+  });
+}
+
+function beAchievementProgress() {
+  return {
+    unlocked: beUnlocked.length,
+    total: BE_ACHIEVEMENTS.length,
+    percent: Math.round(
+      (beUnlocked.length / BE_ACHIEVEMENTS.length) * 100
+    )
+  };
+}
+
+/* -----------------------------
+   10. SEARCH ENGINE
+----------------------------- */
+
+function beSearchLevels(query, options = {}) {
+  const normalized = String(query || "").trim().toLowerCase();
+
+  let results = [...BE_LEVELS];
+
+  if (normalized) {
+    results = results.filter(level => {
+      const searchable = [
+        level.id,
+        level.number,
+        level.name,
+        level.title,
+        level.description,
+        level.environment,
+        level.className,
+        ...(level.tags || [])
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(normalized);
+    });
+  }
+
+  if (options.danger && options.danger !== "all") {
+    results = results.filter(level => level.danger === options.danger);
+  }
+
+  if (options.kind && options.kind !== "all") {
+    results = results.filter(level => level.kind === options.kind);
+  }
+
+  if (options.favorites) {
+    results = results.filter(level => beIsFavorite(level.id));
+  }
+
+  if (options.visited) {
+    results = results.filter(level =>
+      beVisited.some(item => String(item.id) === String(level.id))
+    );
+  }
+
+  return results;
+}
+
+/* -----------------------------
+   11. EXPORT / IMPORT
+----------------------------- */
+
+function beExportData() {
+  const data = {
+    format: "BE3_BACKUP",
+    version: "3.0.0",
+    exportedAt: new Date().toISOString(),
+    progress: beProgress,
+    visited: beVisited,
+    favorites: beFavorites,
+    journal: beJournal,
+    achievements: beUnlocked,
+    settings: beSettings
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "backrooms-explorer-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+  beToast("Резервная копия создана", "success");
+}
+
+function beImportData(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error("Файл не выбран"));
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      reject(new Error("Файл слишком большой"));
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+
+        if (!data || data.format !== "BE3_BACKUP") {
+          throw new Error("Неверный формат резервной копии");
+        }
+
+        if (!Array.isArray(data.visited) ||
+            !Array.isArray(data.favorites) ||
+            !Array.isArray(data.journal) ||
+            !Array.isArray(data.achievements)) {
+          throw new Error("Повреждённая резервная копия");
+        }
+
+        beProgress = data.progress || beProgress;
+        beVisited = data.visited.filter(item =>
+          getLevel(item.id)
+        );
+        beFavorites = data.favorites.filter(id =>
+          getLevel(id)
+        );
+        beJournal = data.journal;
+        beUnlocked = data.achievements;
+        beSettings = {
+          ...beSettings,
+          ...(data.settings || {})
+        };
+
+        saveProgress();
+        beToast("Данные успешно восстановлены", "success");
+        resolve(true);
+      } catch (error) {
+        beToast(error.message || "Ошибка импорта", "error");
+        reject(error);
+      }
+    };
+
+    reader.onerror = () => {
+      reject(new Error("Не удалось прочитать файл"));
+    };
+
+    reader.readAsText(file);
+  });
+}
+
+/* -----------------------------
+   12. BASIC STATISTICS
+----------------------------- */
+
+function beGetStatistics() {
+  const total = BE_LEVELS.length;
+  const visited = beGetVisitCount();
+
+  return {
+    totalLevels: total,
+    visitedLevels: visited,
+    remainingLevels: Math.max(0, total - visited),
+    completion: Math.round((visited / total) * 100),
+    totalVisits: beGetTotalVisits(),
+    favorites: beFavorites.length,
+    journalEntries: beJournal.length,
+    achievements: beUnlocked.length
+  };
+}
+
+/* -----------------------------
+   13. RANDOM LEVEL
+----------------------------- */
+
+function beRandomLevel() {
+  const level = getRandomLevel();
+
+  if (!level) return;
+
+  if (typeof beOpenLevel === "function") {
+    beOpenLevel(level.id);
+  } else {
+    console.warn("BE: beOpenLevel будет подключён в части 3.");
+  }
+}
+
+/* -----------------------------
+   14. LEGACY DATA COMPATIBILITY
+----------------------------- */
+
+function beMigrateLegacyData() {
+  /*
+    Не удаляем старые ключи и не очищаем localStorage.
+    Здесь можно объединить старые сохранения, когда
+    будет подключена точная схема прежней версии.
+  */
+
+  const legacyFavorites = beRead("be_favorites", null);
+
+  if (Array.isArray(legacyFavorites)) {
+    legacyFavorites.forEach(id => {
+      if (getLevel(id) && !beIsFavorite(id)) {
+        beFavorites.push(String(id));
+      }
+    });
+  }
+
+  const legacyVisited = beRead("be_visited", null);
+
+  if (Array.isArray(legacyVisited)) {
+    legacyVisited.forEach(item => {
+      const id = typeof item === "object" ? item.id : item;
+
+      if (getLevel(id) &&
+          !beVisited.some(entry => String(entry.id) === String(id))) {
+        beVisited.push({
+          id: String(id),
+          date: new Date().toISOString()
+        });
+      }
+    });
+  }
+
+  beProgress.visited = beVisited.map(item => String(item.id));
+  beProgress.discoveries = beVisited.length;
+
+  saveProgress();
+}
+
+beMigrateLegacyData();
+beCheckAchievements();
+
+console.info(
+  "BE 3.0.0 database initialized:",
+  BE_LEVELS.length,
+  "levels"
+);
+
+/* =====================================================
+   END OF PART 2
+   PART 3 WILL CONTINUE INSIDE THIS SCRIPT
+===================================================== */
+    
+/* =====================================================
+   15. BE 3.0 — INTERFACE, PAGES AND NAVIGATION
+===================================================== */
+
+(function () {
+  "use strict";
+
+  let currentLevelId = null;
+  let currentFilter = "all";
+  let currentSearch = "";
+
+  const root = document.getElementById("content")
+    || document.querySelector("main");
+
+  if (!root) {
+    console.error("BE 3.0: не найден контейнер #content");
+    return;
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function getName(level) {
+    return level.name || level.title || `Уровень ${level.id}`;
+  }
+
+  function getDescription(level) {
+    return level.description || level.shortDescription ||
+      "Описание этого уровня пока не добавлено.";
+  }
+
+  function getImage(level) {
+    if (Array.isArray(level.images) && level.images.length) {
+      return level.images[0];
+    }
+
+    return level.image || level.cover || "";
+  }
+
+  function getLevelStatus(level) {
+    const visited = beVisited.some(item =>
+      String(typeof item === "object" ? item.id : item) === String(level.id)
+    );
+
+    return visited ? "Посещён" : "Не исследован";
+  }
+
+  function isFavorite(id) {
+    return beFavorites.some(item => String(item) === String(id));
+  }
+
+  function renderLevelCard(level) {
+    const image = getImage(level);
+    const favorite = isFavorite(level.id);
+
+    return `
+      <article class="card">
+        <div class="card-media">
+          ${
+            image
+              ? `<img src="${esc(image)}" alt="${esc(getName(level))}"
+                   loading="lazy"
+                   onerror="this.style.display='none'">`
+              : `<div class="image-fallback">▧</div>`
+          }
+        </div>
+
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="tag">${esc(level.category || "Уровень")}</span>
+            <span class="tag">${esc(getLevelStatus(level))}</span>
+          </div>
+
+          <h3>${esc(getName(level))}</h3>
+          <p>${esc(getDescription(level).slice(0, 125))}</p>
+
+          <div class="actions">
+            <button class="btn btn-primary btn-small"
+              data-action="open-level"
+              data-id="${esc(level.id)}">
+              Исследовать
+            </button>
+
+            <button class="btn btn-small"
+              data-action="favorite"
+              data-id="${esc(level.id)}"
+              aria-label="Избранное">
+              ${favorite ? "★" : "☆"}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* -----------------------------
+     16. LEVEL CATALOG
+  ----------------------------- */
+
+  function renderLevels() {
+    let levels = BE_LEVELS.slice();
+
+    if (currentSearch.trim()) {
+      const query = currentSearch.toLowerCase();
+
+      levels = levels.filter(level =>
+        [
+          level.id,
+          getName(level),
+          getDescription(level),
+          level.category,
+          level.class,
+          level.danger
+        ].join(" ").toLowerCase().includes(query)
+      );
+    }
+
+    if (currentFilter === "visited") {
+      levels = levels.filter(level =>
+        beVisited.some(item =>
+          String(typeof item === "object" ? item.id : item) === String(level.id)
+        )
+      );
+    }
+
+    if (currentFilter === "favorites") {
+      levels = levels.filter(level => isFavorite(level.id));
+    }
+
+    root.innerHTML = `
+      <section class="page">
+        <h1 class="page-title">Архив уровней</h1>
+        <p class="page-description">
+          Исследуй известные и неизвестные пространства Backrooms.
+        </p>
+
+        <div class="toolbar">
+          <input class="field search"
+            id="beLevelSearch"
+            placeholder="Поиск по уровням..."
+            value="${esc(currentSearch)}">
+
+          <select class="field" id="beLevelFilter">
+            <option value="all" ${currentFilter === "all" ? "selected" : ""}>
+              Все уровни
+            </option>
+            <option value="visited" ${currentFilter === "visited" ? "selected" : ""}>
+              Посещённые
+            </option>
+            <option value="favorites" ${currentFilter === "favorites" ? "selected" : ""}>
+              Избранные
+            </option>
+          </select>
+        </div>
+
+        <div class="section-head">
+          <h2>Найдено: ${levels.length}</h2>
+          <span class="muted small">Всего в базе: ${BE_LEVELS.length}</span>
+        </div>
+
+        <div class="grid">
+          ${
+            levels.length
+              ? levels.map(renderLevelCard).join("")
+              : `<p class="muted">Ничего не найдено.</p>`
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  /* -----------------------------
+     17. OPEN LEVEL
+  ----------------------------- */
+
+  window.beOpenLevel = function (id) {
+    const level = getLevel(id);
+
+    if (!level) {
+      beToast("Уровень не найден", "error");
+      return;
+    }
+
+    currentLevelId = level.id;
+
+    const alreadyVisited = beVisited.some(item =>
+      String(typeof item === "object" ? item.id : item) === String(id)
+    );
+
+    if (!alreadyVisited) {
+      beVisited.push({
+        id: String(id),
+        date: new Date().toISOString()
+      });
+    }
+
+    if (typeof saveProgress === "function") saveProgress();
+    if (typeof beCheckAchievements === "function") beCheckAchievements();
+
+    const images = Array.isArray(level.images)
+      ? level.images
+      : (level.image ? [level.image] : []);
+
+    const connections = Array.isArray(level.connections)
+      ? level.connections
+      : [];
+
+    root.innerHTML = `
+      <section class="page">
+        <button class="btn btn-small"
+          data-action="page"
+          data-page="levels">
+          ← К каталогу
+        </button>
+
+        <div class="detail-hero" style="margin-top:17px">
+          ${
+            getImage(level)
+              ? `<img src="${esc(getImage(level))}"
+                   alt="${esc(getName(level))}"
+                   onerror="this.style.display='none'">`
+              : ""
+          }
+
+          <div class="detail-overlay">
+            <span class="eyebrow">BACKROOMS ARCHIVE</span>
+            <h1>${esc(getName(level))}</h1>
+            <div class="card-meta">
+              <span class="tag">${esc(level.category || "Уровень")}</span>
+              <span class="tag">${esc(level.class || "Класс неизвестен")}</span>
+              <span class="tag">${esc(getLevelStatus(level))}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h2>Описание</h2>
+            <button class="btn btn-small"
+              data-action="favorite"
+              data-id="${esc(level.id)}">
+              ${isFavorite(level.id) ? "★ В избранном" : "☆ В избранное"}
+            </button>
+          </div>
+
+          <div class="panel detail-text">
+            ${esc(level.description || "Описание отсутствует.")}
+          </div>
+        </div>
+
+        ${
+          images.length > 1
+            ? `
+              <div class="section">
+                <h2>Галерея</h2>
+                <div class="gallery">
+                  ${images.map((image, index) => `
+                    <div class="gallery-item">
+                      <img src="${esc(image)}"
+                        alt="Изображение ${index + 1}"
+                        loading="lazy"
+                        data-action="image"
+                        data-image="${esc(image)}">
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `
+            : ""
+        }
+
+        ${
+          connections.length
+            ? `
+              <div class="section">
+                <h2>Связанные уровни</h2>
+                <div class="grid">
+                  ${connections.map(id => {
+                    const connected = getLevel(id);
+
+                    return connected
+                      ? renderLevelCard(connected)
+                      : "";
+                  }).join("")}
+                </div>
+              </div>
+            `
+            : ""
+        }
+
+        <div class="section">
+          <button class="btn btn-primary"
+            data-action="complete"
+            data-id="${esc(level.id)}">
+            Отметить как изученный
+          </button>
+        </div>
+      </section>
+    `;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* -----------------------------
+     18. FAVORITES
+  ----------------------------- */
+
+  function toggleFavorite(id) {
+    const index = beFavorites.findIndex(item =>
+      String(item) === String(id)
+    );
+
+    if (index >= 0) {
+      beFavorites.splice(index, 1);
+      beToast("Удалено из избранного");
+    } else {
+      beFavorites.push(String(id));
+      beToast("Добавлено в избранное", "success");
+    }
+
+    saveProgress();
+
+    if (currentLevelId !== null) {
+      window.beOpenLevel(currentLevelId);
+    } else {
+      renderPage("favorites");
+    }
+  }
+
+  function renderFavorites() {
+    const levels = BE_LEVELS.filter(level => isFavorite(level.id));
+
+    root.innerHTML = `
+      <section class="page">
+        <h1 class="page-title">Избранное</h1>
+        <p class="page-description">Уровни, к которым ты хочешь вернуться.</p>
+
+        <div class="grid">
+          ${
+            levels.length
+              ? levels.map(renderLevelCard).join("")
+              : `<div class="panel muted">Здесь пока пусто.</div>`
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  /* -----------------------------
+     19. JOURNAL
+  ----------------------------- */
+
+  function renderJournal() {
+    root.innerHTML = `
+      <section class="page">
+        <h1 class="page-title">Журнал исследователя</h1>
+        <p class="page-description">
+          Личные заметки и наблюдения во время исследования.
+        </p>
+
+        <div class="panel">
+          <textarea class="field" id="beJournalInput"
+            placeholder="Запиши наблюдение..."></textarea>
+
+          <button class="btn btn-primary"
+            data-action="journal-add"
+            style="margin-top:10px">
+            Добавить запись
+          </button>
+        </div>
+
+        <div class="section">
+          <h2>Записи</h2>
+
+          ${
+            beJournal.length
+              ? [...beJournal].reverse().map((entry, index) => `
+                <article class="panel" style="margin-top:12px">
+                  <p>${esc(entry.text || entry.content || "")}</p>
+                  <div class="muted small">
+                    ${esc(entry.date || "")}
+                  </div>
+                  <button class="btn btn-small btn-danger"
+                    data-action="journal-delete"
+                    data-index="${beJournal.length - 1 - index}">
+                    Удалить
+                  </button>
+                </article>
+              `).join("")
+              : `<p class="muted">Записей пока нет.</p>`
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  /* -----------------------------
+     20. STATISTICS
+  ----------------------------- */
+
+  function renderStatistics() {
+    const stats = beGetStatistics();
+
+    root.innerHTML = `
+      <section class="page">
+        <h1 class="page-title">Исследование</h1>
+        <p class="page-description">
+          Твоя статистика путешествий по Backrooms.
+        </p>
+
+        <div class="stat-grid">
+          <div class="panel">
+            <div class="stat-number">${stats.totalLevels}</div>
+            <div class="stat-label">Всего уровней</div>
+          </div>
+
+          <div class="panel">
+            <div class="stat-number">${stats.visitedLevels}</div>
+            <div class="stat-label">Посещено</div>
+          </div>
+
+          <div class="panel">
+            <div class="stat-number">${stats.favorites}</div>
+            <div class="stat-label">Избранное</div>
+          </div>
+
+          <div class="panel">
+            <div class="stat-number">${stats.achievements}</div>
+            <div class="stat-label">Достижения</div>
+          </div>
+        </div>
+
+        <div class="section panel">
+          <div class="section-head">
+            <h2>Общий прогресс</h2>
+            <strong>${stats.completion}%</strong>
+          </div>
+
+          <div class="progress">
+            <div class="progress-fill"
+              style="width:${stats.completion}%"></div>
+          </div>
+
+          <p class="muted small">
+            Осталось исследовать: ${stats.remainingLevels}
+          </p>
+        </div>
+      </section>
+    `;
+  }
+
+  /* -----------------------------
+     21. PAGE ROUTER
+  ----------------------------- */
+
+  function renderPage(page) {
+    currentLevelId = null;
+
+    const pages = {
+      levels: renderLevels,
+      favorites: renderFavorites,
+      diary: renderJournal,
+      research: renderStatistics,
+
+      home: () => {
+        root.innerHTML = `
+          <section class="page">
+            <div class="hero">
+              <div class="hero-content">
+                <div class="eyebrow">AN EXPLORATION ARCHIVE</div>
+                <h1>BACKROOMS<br>EXPLORER</h1>
+                <p>
+                  Архив неизвестных пространств.
+                  Исследуй уровни, находи связи и сохраняй открытия.
+                </p>
+
+                <div class="actions">
+                  <button class="btn btn-primary"
+                    data-action="page" data-page="levels">
+                    Начать исследование
+                  </button>
+
+                  <button class="btn"
+                    data-action="random">
+                    Случайный уровень
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h2>Твой прогресс</h2>
+              <div id="beHomeStats"></div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <h2>Случайные открытия</h2>
+                <button class="btn btn-small"
+                  data-action="page" data-page="levels">
+                  Все уровни →
+                </button>
+              </div>
+              <div class="grid">
+                ${BE_LEVELS.slice(0, 4).map(renderLevelCard).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+
+        const stats = beGetStatistics();
+        const statsRoot = document.getElementById("beHomeStats");
+
+        if (statsRoot) {
+          statsRoot.innerHTML = `
+            <div class="panel">
+              <div class="section-head">
+                <span>Исследовано ${stats.visitedLevels} из ${stats.totalLevels}</span>
+                <strong>${stats.completion}%</strong>
+              </div>
+              <div class="progress">
+                <div class="progress-fill"
+                  style="width:${stats.completion}%"></div>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      map: () => {
+        root.innerHTML = `
+          <section class="page">
+            <h1 class="page-title">Карта переходов</h1>
+            <p class="page-description">
+              Выбирай уровень, чтобы открыть его описание.
+            </p>
+
+            <div class="map-wrap">
+              <div class="grid">
+                ${BE_LEVELS.map(level => `
+                  <button class="btn"
+                    data-action="open-level"
+                    data-id="${esc(level.id)}">
+                    ${esc(getName(level))}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      entities: () => {
+        const entities = typeof BE_ENTITIES !== "undefined"
+          ? BE_ENTITIES
+          : [];
+
+        root.innerHTML = `
+          <section class="page">
+            <h1 class="page-title">Сущности</h1>
+            <p class="page-description">
+              Обитатели и неизвестные формы жизни Backrooms.
+            </p>
+            <div class="grid">
+              ${entities.map(entity => `
+                <article class="panel">
+                  <h3>${esc(entity.name || entity.title || "Без названия")}</h3>
+                  <p class="muted">
+                    ${esc(entity.description || "Описание отсутствует.")}
+                  </p>
+                </article>
+              `).join("") || `<p class="muted">База сущностей пока пуста.</p>`}
+            </div>
+          </section>
+        `;
+      },
+
+      items: () => {
+        const items = typeof BE_ITEMS !== "undefined"
+          ? BE_ITEMS
+          : [];
+
+        root.innerHTML = `
+          <section class="page">
+            <h1 class="page-title">Предметы</h1>
+            <p class="page-description">
+              Полезные находки и неизвестные объекты.
+            </p>
+            <div class="grid">
+              ${items.map(item => `
+                <article class="panel">
+                  <h3>${esc(item.name || item.title || "Без названия")}</h3>
+                  <p class="muted">
+                    ${esc(item.description || "Описание отсутствует.")}
+                  </p>
+                </article>
+              `).join("") || `<p class="muted">База предметов пока пуста.</p>`}
+            </div>
+          </section>
+        `;
+      },
+
+      settings: () => {
+        root.innerHTML = `
+          <section class="page">
+            <h1 class="page-title">Настройки</h1>
+            <p class="page-description">
+              Управление сохранениями и режимом исследования.
+            </p>
+
+            <div class="panel">
+              <h2>Резервная копия</h2>
+              <p class="muted">
+                Экспортируй прогресс или восстанови его из файла.
+              </p>
+
+              <div class="actions">
+                <button class="btn btn-primary"
+                  data-action="export">
+                  Экспортировать
+                </button>
+
+                <label class="btn">
+                  Импортировать
+                  <input type="file" id="beImportFile"
+                    accept=".json,application/json"
+                    hidden>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel section">
+              <h2>Погружение</h2>
+              <button class="btn"
+                data-action="immersion">
+                Переключить режим погружения
+              </button>
+            </div>
+          </section>
+        `;
+      },
+
+      about: () => {
+        root.innerHTML = `
+          <section class="page">
+            <h1 class="page-title">О проекте</h1>
+            <div class="panel">
+              <h2>Backrooms Explorer 3.0</h2>
+              <p class="muted">
+                Интерактивный архив уровней, сущностей и предметов Backrooms.
+              </p>
+              <p class="small muted">
+                Независимый проект Матвея.
+              </p>
+            </div>
+          </section>
+        `;
+      }
+    };
+
+    (pages[page] || pages.home)();
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === page
+      );
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* -----------------------------
+     22. EVENT HANDLERS
+  ----------------------------- */
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    if (action === "page") {
+      renderPage(button.dataset.page);
+    }
+
+    if (action === "open-level") {
+      window.beOpenLevel(id);
+    }
+
+    if (action === "favorite") {
+      toggleFavorite(id);
+    }
+
+    if (action === "random") {
+      beRandomLevel();
+    }
+
+    if (action === "complete") {
+      if (!beProgress.completed) beProgress.completed = [];
+
+      if (!beProgress.completed.includes(String(id))) {
+        beProgress.completed.push(String(id));
+      }
+
+      saveProgress();
+      beCheckAchievements();
+      beToast("Уровень отмечен как изученный", "success");
+      window.beOpenLevel(id);
+    }
+
+    if (action === "journal-add") {
+      const input = document.getElementById("beJournalInput");
+      const text = input?.value.trim();
+
+      if (!text) {
+        beToast("Сначала напиши заметку", "error");
+        return;
+      }
+
+      beJournal.push({
+        text,
+        date: new Date().toLocaleString("ru-RU")
+      });
+
+      saveProgress();
+      renderPage("diary");
+      beToast("Запись добавлена", "success");
+    }
+
+    if (action === "journal-delete") {
+      const index = Number(button.dataset.index);
+
+      if (Number.isInteger(index) && beJournal[index]) {
+        beJournal.splice(index, 1);
+        saveProgress();
+        renderPage("diary");
+      }
+    }
+
+    if (action === "export") {
+      beExportData();
+    }
+
+    if (action === "immersion") {
+      document.body.classList.toggle("immersive");
+      beToast("Режим погружения переключён");
+    }
+
+    if (action === "image") {
+      const image = button.dataset.image;
+
+      if (image) {
+        modal(`
+          <img src="${esc(image)}" alt="Изображение уровня">
+          <button class="btn" onclick="closeModal()">
+            Закрыть
+          </button>
+        `, true);
+      }
+    }
+  });
+
+  document.addEventListener("input", event => {
+    if (event.target.id === "beLevelSearch") {
+      currentSearch = event.target.value;
+      renderLevels();
+
+      const search = document.getElementById("beLevelSearch");
+      if (search) {
+        search.focus();
+        search.setSelectionRange(
+          currentSearch.length,
+          currentSearch.length
+        );
+      }
+    }
+  });
+
+  document.addEventListener("change", event => {
+    if (event.target.id === "beLevelFilter") {
+      currentFilter = event.target.value;
+      renderLevels();
+    }
+
+    if (event.target.id === "beImportFile") {
+      const file = event.target.files?.[0];
+
+      if (file) {
+        beImportData(file).then(() => {
+          renderPage("home");
+        }).catch(error => {
+          console.error("BE import:", error);
+        });
+      }
+    }
+  });
+
+  /* -----------------------------
+     23. NAVIGATION CONNECTION
+  ----------------------------- */
+
+  document.querySelectorAll("#navigation [data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+      renderPage(button.dataset.page);
+    });
+  });
+
+  document.getElementById("randomBtn")?.addEventListener("click", () => {
+    beRandomLevel();
+  });
+
+  document.getElementById("immersionBtn")?.addEventListener("click", () => {
+    document.body.classList.toggle("immersive");
+    beToast("Режим погружения переключён");
+  });
+
+  document.getElementById("startExploring")?.addEventListener("click", () => {
+    document.getElementById("onboarding")?.classList.add("hidden");
+    renderPage("levels");
+  });
+
+  document.getElementById("skipIntro")?.addEventListener("click", () => {
+    document.getElementById("onboarding")?.classList.add("hidden");
+  });
+
+  /* -----------------------------
+     24. INITIALIZE INTERFACE
+  ----------------------------- */
+
+  renderPage("home");
+
+  document.getElementById("loader")?.classList.add("hidden");
+
+  console.info(
+    "BE 3.0 interface initialized:",
+    BE_LEVELS.length,
+    "levels"
+  );
+
+})();
+
+/* =====================================================
+   BE 3.0 — PART 4
+   MAP, ACHIEVEMENTS, UI POLISH
+===================================================== */
+
+/* -----------------------------
+   25. SVG CONNECTION MAP
+----------------------------- */
+
+window.beRenderMap = function () {
+  const levels = BE_LEVELS || [];
+  const columns = 6;
+  const cellW = 175;
+  const cellH = 105;
+  const padding = 35;
+
+  const rows = Math.ceil(levels.length / columns);
+  const width = padding * 2 + columns * cellW;
+  const height = padding * 2 + rows * cellH;
+
+  const positions = new Map();
+
+  levels.forEach((level, index) => {
+    positions.set(String(level.id), {
+      x: padding + (index % columns) * cellW + cellW / 2,
+      y: padding + Math.floor(index / columns) * cellH + 30
+    });
+  });
+
+  let edges = "";
+
+  levels.forEach(level => {
+    const connections = Array.isArray(level.connections)
+      ? level.connections
+      : [];
+
+    connections.forEach(targetId => {
+      const from = positions.get(String(level.id));
+      const to = positions.get(String(targetId));
+
+      if (!from || !to) return;
+
+      edges += `
+        <line
+          x1="${from.x}" y1="${from.y}"
+          x2="${to.x}" y2="${to.y}"
+          class="be-map-edge"
+        />
+      `;
+    });
+  });
+
+  let nodes = "";
+
+  levels.forEach(level => {
+    const pos = positions.get(String(level.id));
+    const visited = beVisited.some(item =>
+      String(typeof item === "object" ? item.id : item) === String(level.id)
+    );
+
+    nodes += `
+      <g class="be-map-node ${visited ? "visited" : ""}"
+         data-action="open-level"
+         data-id="${esc(level.id)}"
+         tabindex="0"
+         role="button"
+         aria-label="${esc(getName(level))}">
+
+        <rect
+          x="${pos.x - 67}"
+          y="${pos.y - 24}"
+          width="134"
+          height="48"
+          rx="10"
+        />
+
+        <text x="${pos.x}" y="${pos.y - 2}">
+          ${esc(getName(level).slice(0, 17))}
+        </text>
+
+        <text x="${pos.x}" y="${pos.y + 14}"
+          class="be-map-subtitle">
+          ${visited ? "ИССЛЕДОВАН" : "НЕ ИЗУЧЕН"}
+        </text>
+      </g>
+    `;
+  });
+
+  const root = document.querySelector("#content");
+  if (!root) return;
+
+  root.innerHTML = `
+    <section class="page">
+      <div class="eyebrow">EXPLORATION NETWORK</div>
+      <h1 class="page-title">Карта переходов</h1>
+      <p class="page-description">
+        Схема известных связей между уровнями.
+        Нажми на узел, чтобы открыть уровень.
+      </p>
+
+      <div class="panel be-map-legend">
+        <span><i class="be-dot visited"></i> Исследован</span>
+        <span><i class="be-dot"></i> Не исследован</span>
+        <span class="muted small">
+          Показаны только переходы, указанные в базе.
+        </span>
+      </div>
+
+      <div class="map-wrap">
+        <svg class="map-svg be-map"
+          viewBox="0 0 ${width} ${height}"
+          role="group"
+          aria-label="Карта уровней Backrooms">
+
+          <defs>
+            <pattern id="beMapGrid"
+              width="25" height="25"
+              patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="#71845c"
+                opacity=".22"/>
+            </pattern>
+          </defs>
+
+          <rect width="${width}" height="${height}"
+            fill="url(#beMapGrid)"/>
+
+          ${edges}
+          ${nodes}
+        </svg>
+      </div>
+
+      <p class="muted small" style="margin-top:12px">
+        Всего узлов: ${levels.length}
+      </p>
+    </section>
+  `;
+};
+
+/* -----------------------------
+   26. ACHIEVEMENTS PAGE
+----------------------------- */
+
+window.beRenderAchievements = function () {
+  const achievements = [
+    {
+      id: "first",
+      name: "Первый шаг",
+      description: "Посети свой первый уровень.",
+      condition: () => beGetVisitCount() >= 1
+    },
+    {
+      id: "five",
+      name: "Исследователь",
+      description: "Посети 5 разных уровней.",
+      condition: () => beGetVisitCount() >= 5
+    },
+    {
+      id: "ten",
+      name: "Опытный исследователь",
+      description: "Посети 10 разных уровней.",
+      condition: () => beGetVisitCount() >= 10
+    },
+    {
+      id: "twenty",
+      name: "Следопыт",
+      description: "Посети 20 разных уровней.",
+      condition: () => beGetVisitCount() >= 20
+    },
+    {
+      id: "favorites",
+      name: "Коллекционер",
+      description: "Добавь 5 уровней в избранное.",
+      condition: () => beFavorites.length >= 5
+    },
+    {
+      id: "writer",
+      name: "Хронист",
+      description: "Создай 5 записей в дневнике.",
+      condition: () => beJournal.length >= 5
+    },
+    {
+      id: "cartographer",
+      name: "Картограф",
+      description: "Исследуй половину всех уровней.",
+      condition: () =>
+        beGetVisitCount() >= Math.ceil(BE_LEVELS.length / 2)
+    }
+  ];
+
+  const unlocked = achievements.filter(item => item.condition());
+
+  unlocked.forEach(item => {
+    if (!beUnlocked.includes(item.id)) {
+      beUnlocked.push(item.id);
+      beToast("Новое достижение: " + item.name, "success");
+    }
+  });
+
+  saveProgress();
+
+  const root = document.querySelector("#content");
+  if (!root) return;
+
+  root.innerHTML = `
+    <section class="page">
+      <div class="eyebrow">PERSONAL RECORDS</div>
+      <h1 class="page-title">Достижения</h1>
+      <p class="page-description">
+        Награды за исследование неизвестного.
+      </p>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Открыто</h2>
+          <strong>${unlocked.length} / ${achievements.length}</strong>
+        </div>
+
+        <div class="progress">
+          <div class="progress-fill"
+            style="width:${unlocked.length / achievements.length * 100}%">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid be-achievement-grid">
+        ${achievements.map(item => {
+          const active = item.condition();
+
+          return `
+            <article class="panel be-achievement
+              ${active ? "unlocked" : "locked"}">
+
+              <div class="be-achievement-icon">
+                ${active ? "✦" : "◇"}
+              </div>
+
+              <div>
+                <h3>${esc(item.name)}</h3>
+                <p class="muted">${esc(item.description)}</p>
+                <span class="tag">
+                  ${active ? "ОТКРЫТО" : "ЗАКРЫТО"}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+};
+
+/* -----------------------------
+   27. ADD ACHIEVEMENTS TO NAV
+----------------------------- */
+
+(function addAchievementsNavigation() {
+  const nav = document.querySelector("#navigation");
+  if (!nav || nav.querySelector('[data-page="achievements"]')) return;
+
+  const button = document.createElement("button");
+  button.dataset.page = "achievements";
+  button.textContent = "Достижения";
+
+  nav.appendChild(button);
+})();
+
+/* -----------------------------
+   28. CONNECT EXTRA PAGES
+----------------------------- */
+
+document.addEventListener("click", event => {
+  const button = event.target.closest('[data-page="map"]');
+
+  if (button) {
+    window.beRenderMap();
+  }
+});
+
+document.addEventListener("click", event => {
+  const button = event.target.closest('[data-page="achievements"]');
+
+  if (button) {
+    window.beRenderAchievements();
+  }
+});
+
+/* -----------------------------
+   29. ACCESSIBILITY
+----------------------------- */
+
+document.addEventListener("keydown", event => {
+  const node = event.target.closest(".be-map-node");
+
+  if (!node) return;
+
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    node.click();
+  }
+});
+
+/* -----------------------------
+   30. VISUAL POLISH
+----------------------------- */
+
+(function installBEStyles() {
+  const style = document.createElement("style");
+
+  style.textContent = `
+    .be-map {
+      min-width: 850px;
+      background:
+        radial-gradient(ellipse at 50% 40%, #293426 0%, transparent 70%);
+    }
+
+    .be-map-edge {
+      stroke: #91a777;
+      stroke-width: 1.5;
+      opacity: .45;
+    }
+
+    .be-map-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .be-map-node rect {
+      fill: #20291e;
+      stroke: #60744d;
+      stroke-width: 1.2;
+      transition: .18s ease;
+    }
+
+    .be-map-node.visited rect {
+      fill: #34442b;
+      stroke: #b4ce8a;
+    }
+
+    .be-map-node:hover rect,
+    .be-map-node:focus rect {
+      fill: #46583a;
+      stroke: #d0e7a7;
+      stroke-width: 2;
+    }
+
+    .be-map-node text {
+      fill: #e7eadf;
+      font-size: 11px;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .be-map-node .be-map-subtitle {
+      fill: #a9b99a;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .be-map-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 17px;
+      margin-bottom: 14px;
+    }
+
+    .be-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .be-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #53644a;
+    }
+
+    .be-dot.visited {
+      background: #c4d69a;
+    }
+
+    .be-achievement {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: .2s ease;
+    }
+
+    .be-achievement.unlocked {
+      border-color: #71845c;
+    }
+
+    .be-achievement.locked {
+      opacity: .65;
+    }
+
+    .be-achievement-icon {
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 22px;
+      background: var(--surface2);
+    }
+
+    .be-achievement h3 {
+      margin: 0 0 5px;
+    }
+
+    .be-achievement p {
+      margin: 0 0 9px;
+      font-size: 12px;
+    }
+
+    body.immersive .be-map {
+      filter: saturate(.8);
+    }
+
+    @media(max-width:650px) {
+      .be-map-legend {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .be-achievement {
+        padding: 12px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
+
+/* -----------------------------
+   31. FINAL CHECK
+----------------------------- */
+
+console.info("BE 3.0 — PART 4 loaded");
+
