@@ -826,7 +826,75 @@ body.immersive .detail-hero { min-height: 410px; }
 </div>
 
 <!-- ЧАСТЬ 2 ПРОДОЛЖАЕТСЯ ЗДЕСЬ -->
-  <script>
+ <script>
+(() => {
+  function showLoaderError(title, details) {
+    const loader = document.getElementById("loader");
+    if (!loader) return;
+
+    const status = document.getElementById("loaderStatus");
+    if (status) status.textContent = title;
+
+    let info = document.getElementById("loaderErrorInfo");
+
+    if (!info) {
+      info = document.createElement("p");
+      info.id = "loaderErrorInfo";
+      info.style.cssText =
+        "color:#e5c58a;font-size:13px;margin-top:14px;line-height:1.7";
+      loader.querySelector(".loader-inner").appendChild(info);
+    }
+
+    info.textContent = details;
+
+    const bar = loader.querySelector(".loader-bar");
+    if (bar) bar.style.display = "none";
+
+    if (!document.getElementById("loaderRetry")) {
+      const button = document.createElement("button");
+      button.id = "loaderRetry";
+      button.className = "glass-button";
+      button.textContent = "Обновить страницу";
+      button.style.marginTop = "16px";
+      button.onclick = () => location.reload();
+
+      loader.querySelector(".loader-inner").appendChild(button);
+    }
+  }
+
+  window.addEventListener("error", event => {
+    if (event.target !== window) return;
+
+    showLoaderError(
+      "Не удалось запустить архив",
+      event.message + (event.lineno
+        ? " · Строка " + event.lineno
+        : "")
+    );
+  });
+
+  window.addEventListener("unhandledrejection", event => {
+    showLoaderError(
+      "Ошибка загрузки данных",
+      String(event.reason?.message || event.reason)
+    );
+  });
+
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+
+    if (loader && !loader.classList.contains("hidden") &&
+        !loader.dataset.error) {
+      showLoaderError(
+        "Архив не отвечает",
+        "Инициализация не завершилась за 12 секунд. Возможна ошибка системы запуска."
+      );
+      loader.dataset.error = "true";
+    }
+  }, 12000);
+})();
+</script>
+   <script>
 /* =====================================================
    BACKROOMS EXPLORER 3.0.0
    PART 2 — DATABASE, SVG ENGINE, PROGRESS & ACHIEVEMENTS
