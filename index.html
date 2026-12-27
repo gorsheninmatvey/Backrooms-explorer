@@ -2513,7 +2513,17 @@ function beUnlockAchievement(achievement) {
     "achievement"
   );
 }
+function beToast(message, type = "info") {
+  const area = document.getElementById("toastArea");
+  if (!area) return;
 
+  const toast = document.createElement("div");
+  toast.className = "toast " + (type === "success" ? "success" : type === "error" ? "error" : "");
+  toast.textContent = String(message);
+  area.appendChild(toast);
+
+  setTimeout(() => toast.remove(), 3500);
+}
 function beCheckAchievements() {
   BE_ACHIEVEMENTS.forEach(achievement => {
     try {
