@@ -3539,17 +3539,26 @@ console.info(
      24. INITIALIZE INTERFACE
   ----------------------------- */
 
+  try {
   renderPage("home");
+} catch (error) {
+  console.error("BE initialization error:", error);
 
+  root.innerHTML = `
+    <section class="page">
+      <div class="panel">
+        <h1 class="page-title">Ошибка запуска архива</h1>
+        <p>Не удалось загрузить главную страницу.</p>
+        <p id="beInitError" class="muted small"></p>
+      </div>
+    </section>
+  `;
+
+  document.getElementById("beInitError").textContent =
+    error?.message || String(error);
+} finally {
   document.getElementById("loader")?.classList.add("hidden");
-
-  console.info(
-    "BE 3.0 interface initialized:",
-    BE_LEVELS.length,
-    "levels"
-  );
-
-})();
+}
 
 /* =====================================================
    BE 3.0 — PART 4
